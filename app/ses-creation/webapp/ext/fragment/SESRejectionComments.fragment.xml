@@ -1,0 +1,38 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:macros="sap.fe.macros"
+>
+    <VBox
+        core:require="{ handler: 'com/apollo/sescreation/sescreation/ext/fragment/SESRejectionComments'}"
+    >
+        <List
+            id="idRejectionCommentsList"
+            showSeparators="Inner"
+            backgroundDesign="Transparent"
+            items="{RejectionCommentsModel>/comments}"
+        >
+            <!-- <headerToolbar>
+                <OverflowToolbar design="Transparent">
+                    <Title text="Comments ({= ${RejectionCommentsModel>/EntryCollection}.length })" level="H4"/>
+                </OverflowToolbar>
+            </headerToolbar> -->
+
+            <FeedListItem
+                sender="{RejectionCommentsModel>CreaUname}"
+                icon="{RejectionCommentsModel>AuthorPicUrl}"
+                info="{RejectionCommentsModel>Serviceentrysheet}"
+                timestamp="{
+                    path: 'RejectionCommentsModel>CreaDateTime',
+                    type: 'sap.ui.model.type.DateTime',
+                    formatOptions: {
+                        relative: true,
+                        style: 'medium'
+                    }
+                }"
+                text="{RejectionCommentsModel>Comments}"
+                convertLinksToAnchorTags="All"
+            />
+        </List>
+    </VBox>
+</core:FragmentDefinition>

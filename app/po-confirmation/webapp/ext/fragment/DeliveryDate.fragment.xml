@@ -1,0 +1,42 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+>
+    <VBox
+        core:require="{StatusHandler: 'com/apollo/poconfirmation/poconfirmation/ext/fragment/DeliveryDate'}"
+    >
+        <!-- <DatePicker
+            value="{DeliveryDate}"
+            visible="{= !${isConfirmed} }"
+        /> -->
+        <DatePicker
+            value="{DeliverDate}"
+            change="StatusHandler.onDateChange"
+            visible="{= ${isMaterial} &amp;&amp; !${isConfirmed} &amp;&amp; !${isRejected} }"
+        />
+
+        <DateRangeSelection
+            dateValue="{ServicePeriodStartDt}"
+            secondDateValue="{ServicePeriodEndDt}"
+            change="StatusHandler.onRangeChange"
+            visible="{= !${isMaterial} &amp;&amp; !${isConfirmed} &amp;&amp; !${isRejected} }"
+        />
+
+        <!-- <Text
+            text="{DeliveryDate}"
+            visible="{= ${isMaterial} ? ${isConfirmed} : false }"
+        />
+
+        <Text
+            text="{ServicePeriodStartDt} - {ServicePeriodEndDt}"
+            visible="{= !${isMaterial} ? ${isConfirmed} : false }"
+        /> -->
+        <Text
+            text="-"
+            textAlign="Center"
+            visible="{= ${isConfirmed} ||  ${isRejected} }"
+        />
+
+        <!-- <Text text="{DeliveryDate}" visible="{isConfirmed}"></Text> -->
+    </VBox>
+</core:FragmentDefinition>

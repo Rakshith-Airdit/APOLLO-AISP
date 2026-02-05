@@ -1,0 +1,386 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "com.apollo.poconfirmation.poconfirmation",
+    "type": "application",
+    "i18n": {
+      "bundleUrl": "i18n/i18n.properties",
+      "supportedLocales": ["en", "fr"],
+      "fallbackLocale": "en"
+    },
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.20.0",
+      "toolsId": "b045514b-c219-4962-b61a-a2d79f38eebf"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/poconfirmation/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.143.2",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {},
+        "sap.fe.core": {},
+        "sap.fe.macros": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.apollo.poconfirmation.poconfirmation.i18n.i18n",
+          "supportedLocales": ["en", "fr"],
+          "fallbackLocale": "en"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "POHeadersList",
+          "target": "POHeadersList"
+        },
+        {
+          "name": "POHeadersObjectPagePage",
+          "pattern": "POHeaders({POHeadersKey}):?query:",
+          "target": "POHeadersObjectPagePage"
+        },
+        {
+          "name": "POHeaders_to_ItemObjectPage0",
+          "pattern": "POHeaders({POHeadersKey})/to_Item({to_ItemKey}):?query:",
+          "target": "POHeaders_to_ItemObjectPage0"
+        },
+        {
+          "name": "POHeaders_to_reportsObjectPage",
+          "pattern": "POHeaders({POHeadersKey})/to_reports({to_reportsKey}):?query:",
+          "target": "POHeaders_to_reportsObjectPage"
+        },
+        {
+          "name": "POHeaders_to_Item_to_ScheduleObjectPage",
+          "pattern": "POHeaders({POHeadersKey})/to_Item({to_ItemKey})/to_Schedule({to_ScheduleKey}):?query:",
+          "target": "POHeaders_to_Item_to_ScheduleObjectPage"
+        }
+      ],
+      "targets": {
+        "POHeadersList": {
+          "type": "Component",
+          "id": "POHeadersList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/POHeaders",
+              "variantManagement": "Control",
+              "navigation": {
+                "POHeaders": {
+                  "detail": {
+                    "route": "POHeadersObjectPagePage"
+                  }
+                }
+              },
+              "views": {
+                "paths": [
+                  {
+                    "key": "tableView",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionPresentationVariant#tableView"
+                  },
+                  {
+                    "key": "keyReports",
+                    "label": "{i18n>POConfirmation.Confirmed}",
+                    "template": "com.apollo.poconfirmation.poconfirmation.ext.fragment.Reports"
+                  }
+                ],
+                "showCounts": false
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "quickVariantSelection": {
+                      "showCounts": true
+                    },
+                    "selectionMode": "None",
+                    "selectAll": false,
+                    "disableCopyToClipboard": true
+                  },
+                  "columns": {
+                    "Status": {
+                      "header": "Status",
+                      "position": {
+                        "anchor": "DataField::TotalPoAmount",
+                        "placement": "After"
+                      },
+                      "template": "com.apollo.poconfirmation.poconfirmation.ext.fragment.Status"
+                    },
+                    "Flag": {
+                      "header": "Flag",
+                      "position": {
+                        "anchor": "Status",
+                        "placement": "After"
+                      },
+                      "template": "com.apollo.poconfirmation.poconfirmation.ext.fragment.Flag"
+                    }
+                  }
+                },
+                "@com.sap.vocabularies.UI.v1.SelectionFields": {
+                  "filterFields": {
+                    "idDocType": {
+                      "label": "Doc. Type",
+                      "property": "PurchasingDocumentCategory",
+                      "template": "com.apollo.poconfirmation.poconfirmation.ext.fragment.VHDocType",
+                      "required": false,
+                      "position": {
+                        "placement": "After",
+                        "anchor": "CompanyCode"
+                      }
+                    }
+                  }
+                }
+              },
+              "initialLoad": "Enabled"
+            }
+          }
+        },
+        "POHeadersObjectPagePage": {
+          "type": "Component",
+          "id": "POHeadersObjectPagePage",
+          "name": "sap.fe.core.fpm",
+          "options": {
+            "settings": {
+              "navigation": {
+                "to_Item": {
+                  "detail": {
+                    "route": "POHeaders_to_ItemObjectPage0"
+                  }
+                },
+                "to_reports": {
+                  "detail": {
+                    "route": "POHeaders_to_reportsObjectPage"
+                  }
+                }
+              },
+              "contextPath": "/POHeaders",
+              "viewName": "com.apollo.poconfirmation.poconfirmation.ext.view.ObjectPage"
+            }
+          }
+        },
+        "POHeaders_to_ItemObjectPage0": {
+          "type": "Component",
+          "id": "POHeaders_to_ItemObjectPage0",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "navigation": {
+                "to_Schedule": {
+                  "detail": {
+                    "route": "POHeaders_to_Item_to_ScheduleObjectPage"
+                  }
+                }
+              },
+              "contextPath": "/POHeaders/to_Item",
+              "controlConfiguration": {
+                "to_Schedule/@com.sap.vocabularies.UI.v1.LineItem#Schedules": {
+                  "tableSettings": {
+                    "personalization": {
+                      "sort": false,
+                      "column": false,
+                      "filter": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "POHeaders_to_reportsObjectPage": {
+          "type": "Component",
+          "id": "POHeaders_to_reportsObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "navigation": {},
+              "contextPath": "/POHeaders/to_reports",
+              "controlConfiguration": {
+                "Items/@com.sap.vocabularies.UI.v1.LineItem#Confirmed": {
+                  "columns": {
+                    "DeliveryDate1": {
+                      "header": "{i18n>POConfirmation.DeliveredDate}",
+                      "position": {
+                        "anchor": "DeliveryQuantity",
+                        "placement": "After"
+                      },
+                      "template": "com.apollo.poconfirmation.poconfirmation.ext.fragment.ConfirmedDeliveryDate",
+                      "width": "16em"
+                    },
+                    "DeliveryQuantity": {
+                      "header": "{i18n>POConfirmation.DeliveredQuantity}",
+                      "position": {
+                        "anchor": "DataField::OrderedQuantity",
+                        "placement": "After"
+                      },
+                      "template": "com.apollo.poconfirmation.poconfirmation.ext.fragment.ConfirmedDeliveryQuantity",
+                      "width": "7em"
+                    },
+                    "DataField::ScheduleLine": {
+                      "width": "10em"
+                    },
+                    "DataField::UOM": {
+                      "width": "4em"
+                    },
+                    "DataField::PurchasingDocumentItem": {
+                      "width": "10em"
+                    }
+                  },
+                  "actions": {
+                    "idShowMulti": {
+                      "press": ".extension.com.apollo.poconfirmation.poconfirmation.ext.controller.OPExtendReports.onSelectEdit",
+                      "enabled": true,
+                      "requiresSelection": true,
+                      "text": "Show"
+                    }
+                  },
+                  "tableSettings": {
+                    "personalization": {
+                      "column": false,
+                      "filter": false,
+                      "sort": false
+                    },
+                    "disableCopyToClipboard": true
+                  }
+                }
+              },
+              "content": {
+                "header": {
+                  "actions": {
+                    "idEditUI": {
+                      "press": ".extension.com.apollo.poconfirmation.poconfirmation.ext.controller.OPExtendReports.onSelectEdit",
+                      "visible": "{= !${uiModel>/isEditable}}",
+                      "enabled": true,
+                      "text": "{i18n>POConfirmation.Edit}",
+                      "position": {
+                        "placement": "Before",
+                        "anchor": "DeleteAction"
+                      }
+                    },
+                    "idGoBack": {
+                      "press": ".extension.com.apollo.poconfirmation.poconfirmation.ext.controller.OPExtendReports.onPressBack",
+                      "visible": true,
+                      "enabled": true,
+                      "text": "{i18n>POConfirmation.Back}",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "DeleteAction"
+                      }
+                    }
+                  }
+                },
+                "footer": {
+                  "actions": {
+                    "idShowAccept": {
+                      "press": ".extension.com.apollo.poconfirmation.poconfirmation.ext.controller.OPExtendReports.onPressUpdate",
+                      "visible": "{uiModel>/isEditable}",
+                      "enabled": true,
+                      "text": "{i18n>POConfirmation.Update}"
+                    },
+                    "idCancelEdit": {
+                      "press": ".extension.com.apollo.poconfirmation.poconfirmation.ext.controller.OPExtendReports.onSelectCancel",
+                      "visible": "{uiModel>/isEditable}",
+                      "enabled": true,
+                      "text": "{i18n>POConfirmation.Cancel}",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "idShowAccept"
+                      }
+                    }
+                  }
+                }
+              },
+              "editableHeaderContent": false
+            }
+          }
+        },
+        "POHeaders_to_Item_to_ScheduleObjectPage": {
+          "type": "Component",
+          "id": "POHeaders_to_Item_to_ScheduleObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "navigation": {},
+              "contextPath": "/POHeaders/to_Item/to_Schedule"
+            }
+          }
+        }
+      }
+    },
+    "extends": {
+      "extensions": {
+        "sap.ui.controllerExtensions": {
+          "sap.fe.templates.ListReport.ListReportController": {
+            "controllerName": "com.apollo.poconfirmation.poconfirmation.ext.controller.LRExtend"
+          },
+          "sap.fe.templates.ObjectPage.ObjectPageController": {
+            "controllerName": "com.apollo.poconfirmation.poconfirmation.ext.controller.OPExtendReports"
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  }
+}

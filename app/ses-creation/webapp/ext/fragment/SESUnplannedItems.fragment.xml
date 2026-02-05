@@ -1,0 +1,130 @@
+<core:FragmentDefinition
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.ui.table"
+    xmlns:m="sap.m"
+    xmlns:columnmenu="sap.m.table.columnmenu"
+    xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+>
+    <m:VBox
+        core:require="{ handler: 'com/apollo/sescreation/sescreation/ext/fragment/SESUnplannedItems'}"
+    >
+        <Table
+            id="unPlannedItemsTable"
+            rows="{ItemsModel>/unPlannedItems}"
+            selectionMode="None"
+            sort="handler.onSort"
+            ariaLabelledBy="idUnPlannedTableTitile"
+			selectionBehavior="RowSelector"
+        >
+            <rowMode>
+                <rowmodes:Auto
+                    maxRowCount="{= ${ItemsModel>/unPlannedItems} ? ${ItemsModel>/unPlannedItems}.length : 0 }"
+                />
+            </rowMode>
+
+            <extension>
+                <m:OverflowToolbar>
+                    <m:Title
+                        id="idUnPlannedTableTitile"
+                        text="Item Details - UnPlanned"
+                    />
+                    <m:ToolbarSpacer />
+                    <m:Button
+                        icon="sap-icon://action-settings"
+                        press="handler.openPersoDialog"
+                        tooltip="Settings"
+                    />
+                    <m:Button
+                        icon="sap-icon://excel-attachment"
+                        press="handler.onExportUnPlannedItems"
+                        tooltip="Export"
+                    />
+                </m:OverflowToolbar>
+            </extension>
+
+            <dependents>
+                <columnmenu:Menu
+                    id="idUnPlannedItemsMenu"
+                    showTableSettingsButton="true"
+                    tableSettingsPressed="handler.openPersoDialog"
+                />
+            </dependents>
+
+            <columns>
+                <Column
+                    app:p13nKey="mat_col"
+                    sortProperty="Material"
+                    filterProperty="Material"
+                    headerMenu="menu"
+                >
+                    <m:Label text="Material" />
+                    <template>
+                        <m:Text
+                            text="{ItemsModel>Material}"
+                            wrapping="false"
+                        />
+                    </template>
+                </Column>
+
+                <Column
+                    app:p13nKey="desc_col"
+                    sortProperty="MaterialName"
+                    filterProperty="MaterialName"
+                    headerMenu="menu"
+                >
+                    <m:Label text="Description" />
+                    <template>
+                        <m:Text
+                            text="{ItemsModel>MaterialName}"
+                            wrapping="false"
+                        />
+                    </template>
+                </Column>
+
+                <Column
+                    app:p13nKey="qty_col"
+                    sortProperty="OrderQuantity"
+                    hAlign="End"
+                    headerMenu="menu"
+                >
+                    <m:Label text="Quantity" />
+                    <template>
+                        <m:Label
+                            text="{path: 'ItemsModel>OrderQuantity', type: 'sap.ui.model.type.Float'}"
+                        />
+                    </template>
+                </Column>
+
+                <Column
+                    app:p13nKey="price_col"
+                    sortProperty="NetPriceAmount"
+                    hAlign="End"
+                    headerMenu="menu"
+                >
+                    <m:Label text="Price" />
+                    <template>
+                        <m:Text
+                            text="{ItemsModel>NetPriceAmount} {ItemsModel>DocumentCurrency}"
+                        />
+                    </template>
+                </Column>
+
+                <Column
+                    app:p13nKey="status_col"
+                    sortProperty="Status"
+                    filterProperty="Status"
+                    headerMenu="menu"
+                >
+                    <m:Label text="Status" />
+                    <template>
+                        <m:ObjectStatus
+                            text="{ItemsModel>Status}"
+                            state="{= ${ItemsModel>Status} === 'Pending' ? 'Warning' : 'Success' }"
+                        />
+                    </template>
+                </Column>
+            </columns>
+        </Table>
+    </m:VBox>
+</core:FragmentDefinition>

@@ -1,0 +1,507 @@
+{
+  "_version": "1.81.0",
+  "sap.app": {
+    "id": "com.apollo.sescreation.sescreation",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.20.1",
+      "toolsId": "66a74525-5f5a-4a2a-8c93-61fec3e2872c"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/sescreation/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.143.2",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.apollo.sescreation.sescreation.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true,
+          "synchronizationMode": "None"
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "SESHeadersList",
+          "target": "SESHeadersList"
+        },
+        {
+          "pattern": "SESHeaders({key}):?query:",
+          "name": "SESHeadersObjectPage",
+          "target": "SESHeadersObjectPage"
+        },
+        {
+          "name": "SESCreatedHeadersObjectPage",
+          "pattern": "SESCreatedHeaders({SESCreatedHeadersKey}):?query:",
+          "target": "SESCreatedHeadersObjectPage"
+        }
+      ],
+      "targets": {
+        "SESHeadersList": {
+          "type": "Component",
+          "id": "SESHeadersList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/SESHeaders",
+              "variantManagement": "Page",
+              "navigation": {
+                "SESHeaders": {
+                  "detail": {
+                    "route": "SESHeadersObjectPage"
+                  }
+                },
+                "SESCreatedHeaders": {
+                  "detail": {
+                    "route": "SESCreatedHeadersObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "selectionMode": "None",
+                    "quickVariantSelection": {
+                      "hideTableTitle": false
+                    },
+                    "disableCopyToClipboard": true
+                  },
+                  "columns": {
+                    "DataField::PODate": {
+                      "width": "20%",
+                      "horizontalAlign": "Center"
+                    },
+                    "POType": {
+                      "header": "{i18n>poType}",
+                      "width": "20%",
+                      "position": {
+                        "anchor": "DataField::PODate",
+                        "placement": "After"
+                      },
+                      "template": "com.apollo.sescreation.sescreation.ext.fragment.POType",
+                      "horizontalAlign": "Center"
+                    },
+                    "SESStatus": {
+                      "header": "{i18n>status}",
+                      "width": "20%",
+                      "position": {
+                        "anchor": "DataField::CreatedByUser",
+                        "placement": "After"
+                      },
+                      "template": "com.apollo.sescreation.sescreation.ext.fragment.SESStatus",
+                      "horizontalAlign": "Center"
+                    },
+                    "DataField::PurchasingDocument": {
+                      "width": "20%",
+                      "horizontalAlign": "Start"
+                    },
+                    "DataField::CreatedByUser": {
+                      "width": "20%",
+                      "horizontalAlign": "Center"
+                    }
+                  }
+                },
+                "/SESCreatedHeaders/@com.sap.vocabularies.UI.v1.LineItem#tableView": {
+                  "columns": {
+                    "DataField::PurchasingDocument": {
+                      "horizontalAlign": "Begin",
+                      "width": "16.66%"
+                    },
+                    "DataField::ServiceEntrySheet": {
+                      "width": "16.66%",
+                      "horizontalAlign": "Center"
+                    },
+                    "POType": {
+                      "header": "{i18n>poType1}",
+                      "width": "16.66%",
+                      "position": {
+                        "anchor": "DataField::PODate",
+                        "placement": "After"
+                      },
+                      "template": "com.apollo.sescreation.sescreation.ext.fragment.POType",
+                      "horizontalAlign": "Center"
+                    },
+                    "DataField::PODate": {
+                      "width": "16.66%",
+                      "horizontalAlign": "Center"
+                    },
+                    "SESStatus": {
+                      "header": "{i18n>status1}",
+                      "width": "16.66%",
+                      "position": {
+                        "anchor": "DataField::TotalServiceEntrySheetValue",
+                        "placement": "After"
+                      },
+                      "template": "com.apollo.sescreation.sescreation.ext.fragment.SESStatus",
+                      "horizontalAlign": "Center"
+                    },
+                    "DataField::TotalServiceEntrySheetValue": {
+                      "width": "16.66%",
+                      "horizontalAlign": "Center"
+                    }
+                  },
+                  "tableSettings": {
+                    "disableCopyToClipboard": true
+                  }
+                }
+              },
+              "initialLoad": "Enabled",
+              "views": {
+                "paths": [
+                  {
+                    "key": "tableView",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionPresentationVariant#tableView"
+                  },
+                  {
+                    "key": "tableView1",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionPresentationVariant#tableView",
+                    "entitySet": "SESCreatedHeaders"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "SESHeadersObjectPage": {
+          "type": "Component",
+          "id": "SESHeadersObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/SESHeaders",
+              "navigation": {},
+              "content": {
+                "header": {
+                  "facets": {
+                    "SESStatus": {
+                      "template": "com.apollo.sescreation.sescreation.ext.fragment.SESStatus",
+                      "templateEdit": "com.apollo.sescreation.sescreation.ext.fragment.SESStatus",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "SESHeaderSection2"
+                      },
+                      "title": "{i18n>status2}",
+                      "stashed": false,
+                      "requestGroupId": "Heroes",
+                      "flexSettings": {
+                        "designtime": "Default"
+                      }
+                    }
+                  }
+                },
+                "body": {
+                  "sections": {
+                    "SESPlannedItems": {
+                      "template": "com.apollo.sescreation.sescreation.ext.fragment.SESPlannedItems",
+                      "visible": true,
+                      "title": "{i18n>itemDetailsPlanned}",
+                      "position": {
+                        "anchor": "SESUnplannedItems",
+                        "placement": "Before"
+                      }
+                    },
+                    "SESUnplannedItems": {
+                      "template": "com.apollo.sescreation.sescreation.ext.fragment.SESUnplannedItems",
+                      "position": {
+                        "placement": "Before",
+                        "anchor": "SESAttachments"
+                      },
+                      "title": "{i18n>itemDetailsUnplanned}",
+                      "visible": false
+                    },
+                    "SESAttachments": {
+                      "template": "com.apollo.sescreation.sescreation.ext.fragment.SESAttachments",
+                      "position": {
+                        "placement": "Before",
+                        "anchor": "i18nHistory"
+                      },
+                      "title": "{i18n>attachments}"
+                    }
+                  }
+                },
+                "footer": {
+                  "actions": {
+                    "idCancelBtn": {
+                      "press": ".extension.com.apollo.sescreation.sescreation.ext.controller.ObjExt.onPressCancel",
+                      "visible": true,
+                      "enabled": true,
+                      "text": "{i18n>cancel}",
+                      "position": {
+                        "placement": "After"
+                      }
+                    },
+                    "idCreateSES": {
+                      "press": ".extension.com.apollo.sescreation.sescreation.ext.controller.ObjExt.onCreateSES",
+                      "visible": true,
+                      "enabled": "{= (${SelectedItemsModel>/plannedSelectedItems}.length > 0) || (${SelectedItemsModel>/unPlannedSelectedItems}.length > 0) }",
+                      "text": "{i18n>create}",
+                      "position": {
+                        "placement": "Before",
+                        "anchor": "idCancelBtn"
+                      }
+                    }
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "to_seslogs/@com.sap.vocabularies.UI.v1.LineItem#i18nHistory": {
+                  "columns": {
+                    "DataField::ServiceEntrySheet": {
+                      "width": "16.66%",
+                      "horizontalAlign": "Begin"
+                    },
+                    "DataField::PurchasingDocument": {
+                      "width": "16.66%"
+                    },
+                    "DataField::Action": {
+                      "width": "16.66%"
+                    },
+                    "DataField::Comment": {
+                      "width": "16.66%"
+                    },
+                    "DataField::Status": {
+                      "width": "16.66%"
+                    },
+                    "DataField::Amount": {
+                      "width": "16.66%",
+                      "horizontalAlign": "Begin"
+                    }
+                  },
+                  "tableSettings": {
+                    "disableCopyToClipboard": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "SESCreatedHeadersObjectPage": {
+          "type": "Component",
+          "id": "SESCreatedHeadersObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "navigation": {},
+              "contextPath": "/SESCreatedHeaders",
+              "content": {
+                "header": {
+                  "facets": {
+                    "SESCreatedStatus": {
+                      "template": "com.apollo.sescreation.sescreation.ext.fragment.SESCreatedStatus",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "SESCreatedHeaderSection2"
+                      },
+                      "title": "{i18n>status3}",
+                      "stashed": false,
+                      "requestGroupId": "Heroes",
+                      "flexSettings": {
+                        "designtime": "Default"
+                      }
+                    }
+                  }
+                },
+                "body": {
+                  "sections": {
+                    "SESUploadedAttachments": {
+                      "template": "com.apollo.sescreation.sescreation.ext.fragment.SESUploadedAttachments",
+                      "title": "{i18n>attachments1}"
+                    },
+                    "SESRejectionComments": {
+                      "template": "com.apollo.sescreation.sescreation.ext.fragment.SESRejectionComments",
+                      "visible": "{= (${RejectionCommentsModel>/comments}.length > 0) || (${RejectionCommentsModel>/comments}.length > 0) }",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "SESUploadedAttachments"
+                      },
+                      "title": "{i18n>rejectionComments}"
+                    }
+                  }
+                },
+                "footer": {
+                  "actions": {
+                    "idCancelCreatedSES": {
+                      "press": ".extension.com.apollo.sescreation.sescreation.ext.controller.CreatedHeadersObjExt.onPressCancel",
+                      "visible": true,
+                      "enabled": true,
+                      "text": "{i18n>cancel1}"
+                    },
+                    "idSaveSES": {
+                      "press": ".extension.com.apollo.sescreation.sescreation.ext.controller.CreatedHeadersObjExt.onSaveSES",
+                      "visible": false,
+                      "enabled": true,
+                      "text": "{i18n>save}"
+                    },
+                    "idEditSES": {
+                      "press": ".extension.com.apollo.sescreation.sescreation.ext.controller.CreatedHeadersObjExt.onEditSES",
+                      "visible": false,
+                      "enabled": true,
+                      "text": "{i18n>edit}",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "idCancelCreatedSES"
+                      }
+                    }
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "to_sesitem/@com.sap.vocabularies.UI.v1.LineItem#ItemDetailsPlannedSection": {
+                  "columns": {
+                    "DataField::PurchasingDocumentItem": {
+                      "width": "9.09%"
+                    },
+                    "DataField::Material": {
+                      "width": "9.09%"
+                    },
+                    "DataField::OrderQuantity": {
+                      "width": "9.09%"
+                    },
+                    "DataField::ServicedQty": {
+                      "width": "11%"
+                    },
+                    "DataField::RemainingQty": {
+                      "width": "9.09%"
+                    },
+                    "DataField::NetPriceAmount": {
+                      "width": "9.09%"
+                    },
+                    "DataField::ConfirmedQty": {
+                      "width": "9.09%"
+                    },
+                    "DataField::QuantityRequestedForApproval": {
+                      "width": "9.09%"
+                    },
+                    "DataField::NetAmount": {
+                      "width": "9.09%"
+                    },
+                    "ServicePeriod": {
+                      "header": "{i18n>servicePeriod}",
+                      "width": "9.09%",
+                      "position": {
+                        "anchor": "DataField::NetPriceAmount",
+                        "placement": "After"
+                      },
+                      "template": "com.apollo.sescreation.sescreation.ext.fragment.ServicePeriod"
+                    },
+                    "CurrentQuantity": {
+                      "header": "{i18n>currentQuantity}",
+                      "width": "9.09%",
+                      "position": {
+                        "anchor": "ServicePeriod",
+                        "placement": "After"
+                      },
+                      "template": "com.apollo.sescreation.sescreation.ext.fragment.CurrentQuantity"
+                    }
+                  },
+                  "tableSettings": {
+                    "disableCopyToClipboard": true
+                  }
+                },
+                "to_sesitem/@com.sap.vocabularies.UI.v1.LineItem#ItemDetailsUnPlannedSection": {
+                  "tableSettings": {
+                    "disableCopyToClipboard": true
+                  }
+                }
+              },
+              "editableHeaderContent": false
+            }
+          }
+        }
+      }
+    },
+    "extends": {
+      "extensions": {
+        "sap.ui.controllerExtensions": {
+          "sap.fe.templates.ObjectPage.ObjectPageController": {
+            "controllerName": "com.apollo.sescreation.sescreation.ext.controller.ObjExt"
+          },
+          "sap.fe.templates.ObjectPage.ObjectPageController#com.apollo.sescreation.sescreation::SESCreatedHeadersObjectPage": {
+            "controllerName": "com.apollo.sescreation.sescreation.ext.controller.CreatedHeadersObjExt"
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  },
+  "sap.fe": {
+    "app": {
+      "enableLazyLoading": true,
+      "share": {
+        "showSendEmail": false,
+        "teams": {
+          "showMsTeamsOptions": false
+        }
+      }
+    }
+  }
+}

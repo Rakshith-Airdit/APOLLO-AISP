@@ -1,0 +1,252 @@
+<core:FragmentDefinition
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.ui.table"
+    xmlns:m="sap.m"
+    xmlns:columnmenu="sap.m.table.columnmenu"
+    xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+>
+    <m:VBox
+        core:require="{ handler: 'com/apollo/sescreation/sescreation/ext/fragment/SESPlannedItems'}"
+    >
+        <Table
+            id="plannedItemsTable"
+            rows="{ItemsModel>/plannedItems}"
+            selectionMode="MultiToggle"
+            rowSelectionChange="handler.onRowSelect"
+            ariaLabelledBy="idPlannedTableTitile"
+            showNoData="true"
+        >
+            <rowMode>
+                <rowmodes:Auto
+                    maxRowCount="{= ${ItemsModel>/plannedItems} ? ${ItemsModel>/plannedItems}.length : 0 }"
+                />
+            </rowMode>
+
+            <extension>
+                <m:OverflowToolbar>
+                    <m:Title
+                        id="idPlannedTableTitile"
+                        text="Service Items"
+                    />
+                    <m:ToolbarSpacer />
+                    <m:SearchField
+                        id="idPlannedItemsSearch"
+                        width="20rem"
+                        placeholder="Search ..."
+                        search="handler.onSearch"
+                        liveChange="handler.onLiveSearch"
+                    />
+                    <m:Button
+                        icon="sap-icon://action-settings"
+                        press="handler.openPersoDialog"
+                        tooltip="Settings"
+                    />
+                    <m:Button
+                        icon="sap-icon://excel-attachment"
+                        press="handler.onExportPlannedItems"
+                        tooltip="Export"
+                    />
+                </m:OverflowToolbar>
+            </extension>
+
+            <noData>
+                <m:IllustratedMessage
+                    title="No Data"
+                    illustrationType="sapIllus-NoData"
+                    illustrationSize="Small"
+                />
+            </noData>
+
+            <columns>
+                <Column
+                    app:p13nKey="item_no"
+                    filterProperty="PurchasingDocumentItem"
+                    sortProperty="PurchasingDocumentItem"
+                    width="6rem"
+                    headerMenu="plannedTableMenu"
+                >
+                    <m:Label text="Item" />
+                    <template>
+                        <m:Text text="{ItemsModel>PurchasingDocumentItem}" />
+                    </template>
+                </Column>
+
+                <Column
+                    app:p13nKey="service_name"
+                    filterProperty="ServiceDescription"
+                    sortProperty="ServiceDescription"
+                    width="15rem"
+                    headerMenu="plannedTableMenu"
+                >
+                    <m:Label text="Service Name" />
+                    <template>
+                        <m:Text
+                            text="{ItemsModel>Material}-{ItemsModel>MaterialName}"
+                            wrapping="false"
+                        />
+                    </template>
+                </Column>
+
+                <Column
+                    app:p13nKey="ord_qty"
+                    filterProperty="OrderQuantity"
+                    sortProperty="OrderQuantity"
+                    hAlign="End"
+                    headerMenu="plannedTableMenu"
+                >
+                    <m:Label text="Ordered Qty" />
+                    <template>
+                        <m:Text
+                            text="{ItemsModel>OrderQuantity} - {ItemsModel>OrderQuantityUnit}"
+                        />
+                    </template>
+                </Column>
+
+                <Column
+                    app:p13nKey="confrmd_qty"
+                    hAlign="End"
+                    filterProperty="ConfirmedQty"
+                    sortProperty="ConfirmedQty"
+                    headerMenu="plannedTableMenu"
+                >
+                    <m:Label text="Confirmed Qty" />
+                    <template>
+                        <m:Text
+                            text="{ItemsModel>ConfirmedQty} - {ItemsModel>BaseUnit}"
+                        />
+                    </template>
+                </Column>
+
+                <Column
+                    app:p13nKey="serv_qty"
+                    hAlign="End"
+                    filterProperty="ServicedQty"
+                    sortProperty="ServicedQty"
+                    headerMenu="plannedTableMenu"
+                >
+                    <m:Label text="Serviced Qty" />
+                    <template>
+                        <m:Text
+                            text="{ItemsModel>ServicedQty} - {ItemsModel>BaseUnit}"
+                        />
+                    </template>
+                </Column>
+
+                <Column
+                    app:p13nKey="unit_price"
+                    hAlign="End"
+                    filterProperty="NetPriceAmount"
+                    sortProperty="NetPriceAmount"
+                    headerMenu="plannedTableMenu"
+                >
+                    <m:Label text="Unit Price" />
+                    <template>
+                        <m:Text
+                            text="{ItemsModel>NetPriceAmount} {ItemsModel>DocumentCurrency}"
+                        />
+                    </template>
+                </Column>
+
+                <Column
+                    app:p13nKey="req_qty"
+                    hAlign="End"
+                    filterProperty="qtyRequestedForApproval"
+                    sortProperty="qtyRequestedForApproval"
+                    headerMenu="plannedTableMenu"
+                >
+                    <m:Label text="In Approval Quantity" />
+                    <template>
+                        <m:Text
+                            text="{= ${ItemsModel>qtyRequestedForApproval} || 0}"
+                        />
+                    </template>
+                </Column>
+
+                <Column
+                    app:p13nKey="srv_prd"
+                    hAlign="End"
+                    headerMenu="plannedTableMenu"
+                >
+                    <m:Label text="Service Period" />
+                    <template>
+                        <m:DateRangeSelection
+                            enabled="false"
+                            change="handler.handleServicePeriodChange"
+                            minDate="{ItemsModel>PerformancePeriodStartDate}"
+                            maxDate="{ItemsModel>PerformancePeriodEndDate}"
+                            value="{ 
+                                'type': 'sap.ui.model.type.DateInterval', 
+                                'formatOptions': { 'pattern': 'yyyy/MM/dd' },
+                                'parts': [ 
+                                        { 'type': 'sap.ui.model.type.Date', 'path': 'ItemsModel>ServicePeriodStartDate' },
+                                        { 'type': 'sap.ui.model.type.Date', 'path': 'ItemsModel>ServicePeriodEndDate' } 
+                                    ] 
+                                }"
+                        />
+                    </template>
+                </Column>
+
+                <Column
+                    app:p13nKey="cur_qty"
+                    hAlign="End"
+                    headerMenu="plannedTableMenu"
+                >
+                    <m:Label text="Current Qty" />
+                    <template>
+                        <m:Input
+                            enabled="false"
+                            type="Number"
+                            value="{ItemsModel>CurrentQuantity}"
+                            width="100%"
+                            liveChange="handler.onQuantityChange"
+                        />
+                    </template>
+                </Column>
+
+                <Column
+                    app:p13nKey="total_price"
+                    hAlign="End"
+                    filterProperty="NetAmount"
+                    sortProperty="NetAmount"
+                    headerMenu="plannedTableMenu"
+                >
+                    <m:Label text="Total Price" />
+                    <template>
+                        <m:ObjectNumber
+                            number="{ItemsModel>NetAmount}"
+                            unit="{ItemsModel>DocumentCurrency}"
+                        />
+                    </template>
+                </Column>
+            </columns>
+
+            <dependents>
+                <columnmenu:Menu id="plannedTableMenu">
+                    <columnmenu:items>
+                        <columnmenu:ActionItem
+                            icon="sap-icon://sort"
+                            label="Sort"
+                            press="handler.onSort"
+                        />
+                        <columnmenu:ActionItem
+                            icon="sap-icon://settings"
+                            label="Personalize"
+                            press="handler.openPersoDialog"
+                        />
+                    </columnmenu:items>
+                </columnmenu:Menu>
+            </dependents>
+
+            <footer>
+                <m:OverflowToolbar>
+                    <m:ToolbarSpacer />
+                    <m:Text
+                        id="idTotalPrice"
+                        text="Total Service Sheet Value : {= ${ItemsModel>/TotalServiceEntrySheetValue} || 0} {ItemsModel>/plannedItems/0/DocumentCurrency}"
+                    />
+                </m:OverflowToolbar>
+            </footer>
+        </Table>
+    </m:VBox>
+</core:FragmentDefinition>

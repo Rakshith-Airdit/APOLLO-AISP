@@ -1,0 +1,12 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m">
+        <ComboBox
+            id="idDocType"
+            core:require="{handler: 'com/apollo/poconfirmation/poconfirmation/ext/fragment/VHDocType'}"
+            selectedKey="{path: 'filterValues>', type: 'sap.fe.macros.filter.type.Value', formatOptions: { operator: 'com.apollo.poconfirmation.poconfirmation.ext.fragment.VHDocType.filterItems' }}"
+        >
+            <items>
+                <core:Item key="0" text="Scheduling Agreement"/>
+                <core:Item key="1" text="Purchase Order"/>
+            </items>
+        </ComboBox>
+</core:FragmentDefinition>

@@ -1,0 +1,27 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <ResponsivePopover
+        title="{i18n>confirmationLogs}"
+        core:require="{ formatter: 'com/apollo/poconfirmation/poconfirmation/ext/fragment/Status'}"
+        placement="Bottom"
+        contentWidth="260px"
+    >
+        <List
+            items="{logs>/}"
+            noDataText="{i18n>noConfirmations}"
+        >
+            <StandardListItem
+                title="{logs>ConfirmationID}"
+                description="{
+                    path: 'logs>createdAt',
+                    formatter: 'formatter.formatDate'
+                }"
+                icon="sap-icon://order-status"
+                type="Navigation"
+                press="onLogItemPress"
+            />
+        </List>
+    </ResponsivePopover>
+</core:FragmentDefinition>

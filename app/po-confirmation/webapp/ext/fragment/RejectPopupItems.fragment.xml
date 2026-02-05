@@ -1,0 +1,82 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        title="{i18n>POConfirmation.RejectDialogTitle} ({confirmModel>/count})"
+        contentWidth="50%"
+        state="Error"
+        type="Message"
+    >
+        <content>
+            <VBox>
+                <MessageStrip
+                    text="{i18n>POConfirmation.RejectMandatoryMsg}"
+                    type="Error"
+                    showIcon="true"
+                    class="sapUiSmallMarginBottom"
+                />
+                <Table items="{confirmModel>/items}">
+                    <columns>
+                        <Column width="15%">
+                            <Text text="{i18n>POConfirmation.ItemNumber}" />
+                        </Column>
+                        <Column width="20%">
+                            <Text text="{i18n>POConfirmation.Quantity}" />
+                        </Column>
+                        <Column width="25%">
+                            <Text text="{i18n>POConfirmation.DeliveryDate}" />
+                        </Column>
+                        <Column width="40%">
+                            <Text
+                                text="{i18n>POConfirmation.RejectionCommentLabel}"
+                            />
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text
+                                    text="{confirmModel>PurchasingDocumentItem}"
+                                />
+                                <Text
+                                    text="{confirmModel>DeliverQuantity} ({confirmModel>UOM})"
+                                />
+                                <VBox>
+                                    <Text
+                                        text="{confirmModel>DeliveryDate}"
+                                        visible="{= ${confirmModel>ProductType} !== '2' }"
+                                    />
+                                    <Text
+                                        text="{= ${confirmModel>ServicePeriodStartDt} + ' - ' + ${confirmModel>ServicePeriodEndDt} }"
+                                        visible="{= ${confirmModel>ProductType} === '2' }"
+                                    />
+                                </VBox>
+                                <TextArea
+                                    width="100%"
+                                    value="{confirmModel>Comments}"
+                                    placeholder="{i18n>POConfirmation.ReasonPlaceholder}"
+                                    valueState="{= ${confirmModel>Comments} ? 'None' : 'Error' }"
+                                    valueStateText="{i18n>POConfirmation.CommentRequired}"
+                                />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+        <beginButton>
+            <Button
+                text="{i18n>POConfirmation.RejectAll}"
+                type="Reject"
+                press=".onConfirmReject"
+            />
+        </beginButton>
+        <endButton>
+            <Button
+                text="{i18n>POConfirmation.Back}"
+                press=".onCloseDialog"
+            />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

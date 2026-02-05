@@ -1,0 +1,17 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+>
+    <VBox
+        core:require="{ handler: 'com/apollo/poconfirmation/poconfirmation/ext/fragment/Status'}"
+    >
+        <ObjectStatus
+            text="{Status}"
+            inverted="true"
+            active='true'
+            press="handler.onPressRejectStatus"
+            icon="{path:'Status', formatter: 'handler.onFormatStatusIcon'}"
+            state="{path:'Status', formatter: 'handler.onFormatStatusState'}"
+        />
+    </VBox>
+</core:FragmentDefinition>

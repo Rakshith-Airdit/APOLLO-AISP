@@ -1,0 +1,85 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:macros="sap.fe.macros"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:l="sap.ui.layout"
+    xmlns:u="sap.ui.unified"
+>
+    <VBox
+        core:require="{ handler: 'com/apollo/invoicecreation/invoicecreation/ext/fragment/GRNOrderDetails'}"
+    >
+        <f:Form editable="true">
+            <f:layout>
+                <f:ColumnLayout
+                    columnsXL="4"
+                    columnsL="3"
+                    columnsM="2"
+                />
+            </f:layout>
+            <f:formContainers>
+                <f:FormContainer>
+                    <f:formElements>
+                        <f:FormElement label="Invoice Number">
+                            <f:fields>
+                                <Input
+                                    value="45738337"
+                                    required="true"
+                                />
+                            </f:fields>
+                        </f:FormElement>
+
+                        <f:FormElement label="Invoice Date">
+                            <f:fields>
+                                <DatePicker
+                                    value="June 23, 2024"
+                                    required="true"
+                                />
+                            </f:fields>
+                        </f:FormElement>
+
+                        <f:FormElement label="Total Invoice Amount">
+                            <f:fields>
+                                <Input
+                                    value="50,000.00"
+                                    required="true"
+                                />
+                            </f:fields>
+                        </f:FormElement>
+
+                        <!-- Upload Invoice: fields use combined span to fill full row -->
+                        <f:FormElement label="Upload Invoice">
+                            <f:fields>
+                                <u:FileUploader
+                                    placeholder="Browse or drop a file"
+                                    required="true"
+                                    width="100%"
+                                    icon="sap-icon://attachment"
+                                />
+                            </f:fields>
+                        </f:FormElement>
+                    </f:formElements>
+                </f:FormContainer>
+            </f:formContainers>
+        </f:Form>
+
+        <VBox>
+            <HBox justifyContent="End">
+                <HBox class="sapUiSmallMarginBeginEnd" justifyContent="SpaceBetween">
+                    <Label text="Total Invoice Amount:" />
+                    <Title
+                        text="₹ 32,000"
+                        level="H4"
+                    />
+                </HBox>
+                <HBox class="sapUiSmallMarginBeginEnd" justifyContent="SpaceBetween">
+                    <Label text="Total Freight Amount:" />
+                    <Title
+                        text="₹ 500.00"
+                        level="H4"
+                    />
+                </HBox>
+            </HBox>
+        </VBox>
+    </VBox>
+</core:FragmentDefinition>

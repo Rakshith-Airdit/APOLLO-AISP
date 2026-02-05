@@ -1,0 +1,61 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+>
+    <VBox core:require="{ handler: 'com/apollo/sescreation/sescreation/ext/fragment/SESAttachedComments'}" >
+        <!-- <VBox>
+            <HBox alignItems="Start" width="100%">
+                <Avatar
+                    src="sap-icon://person-placeholder"
+                    displaySize="S"
+                    class="sapUiSmallMarginEnd sapUiTinyMarginTop"
+                />
+                <TextArea
+                    id="idAttachedCommentTextArea"
+                    placeholder="Write a comment..."
+                    rows="2"
+                    growing="true"
+                    growingMaxLines="5"
+                    maxLength="200"
+                    width="100%"
+                    liveChange="handler.onCommentLiveChange"
+                >
+                    <layoutData>
+                        <FlexItemData growFactor="1" />
+                    </layoutData>
+                </TextArea>
+            </HBox>
+        </VBox> -->
+
+        <List
+            id="idCommentsList"
+            showSeparators="Inner"
+            backgroundDesign="Transparent"
+            items="{CommentsModel>/comments}"
+            noDataText="No comments yet. Be the first to say something!"
+        >
+            <!-- <headerToolbar>
+                <OverflowToolbar design="Transparent">
+                    <Title text="Comments ({= ${CommentsModel>/EntryCollection}.length })" level="H4"/>
+                </OverflowToolbar>
+            </headerToolbar> -->
+            
+            <FeedListItem
+                sender="{CommentsModel>createdBy}"
+                icon="{CommentsModel>AuthorPicUrl}"
+                info="{CommentsModel>PurchasingDocument}"
+                timestamp="{
+                    path: 'CommentsModel>createdAt',
+                    type: 'sap.ui.model.type.DateTime',
+                    formatOptions: {
+                        relative: true,
+                        style: 'medium'
+                    }
+                }"
+                text="{CommentsModel>CommentMessage}"
+                convertLinksToAnchorTags="All"
+            />
+        </List>
+    </VBox>
+</core:FragmentDefinition>

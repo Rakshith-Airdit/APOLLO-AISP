@@ -1,0 +1,12 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m">
+	 <VBox
+       core:require="{ handler: 'com/apollo/invoicecreation/invoicecreation/ext/fragment/GRNStatus'}"
+    >
+        <ObjectStatus
+            text="{OverallInvoiceStatus}"
+			inverted="true"
+            state="{path:'OverallInvoiceStatus', formatter: 'handler.formatGRNStatus'}"
+            icon="{path:'OverallInvoiceStatus', formatter: 'handler.formatGRNStatusIcon'}"
+        />
+    </VBox>
+</core:FragmentDefinition>

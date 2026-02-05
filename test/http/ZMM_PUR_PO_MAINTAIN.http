@@ -1,0 +1,3514 @@
+@server=http://localhost:4004
+@username=alice
+@password=
+
+
+### VHCompanyCodes
+# @name VHCompanyCodes_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/VHCompanyCodes
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHCompanyCodes
+# @name VHCompanyCodes_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/VHCompanyCodes
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHCompanyCodes-20490209",
+  "CompanyCode": "0209",
+  "CompanyCodeName": "CompanyCodeName-20490209",
+  "Supplier": "r-20490209",
+  "Cnt": 65
+}
+
+
+### VHCompanyCodes
+# @name VHCompanyCodes_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/VHCompanyCodes/VHCompanyCodes-20490209
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHCompanyCodes-20490209",
+  "CompanyCode": "0209",
+  "CompanyCodeName": "CompanyCodeName-20490209",
+  "Supplier": "r-20490209",
+  "Cnt": 65
+}
+
+
+### VHCompanyCodes
+# @name VHCompanyCodes_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/VHCompanyCodes/VHCompanyCodes-20490209
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHCountryRegions
+# @name VHCountryRegions_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/VHCountryRegions
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHCountryRegions
+# @name VHCountryRegions_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/VHCountryRegions
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHCountryRegions-5364423",
+  "AddressCountry": "423",
+  "AddressRegion": "423",
+  "AddressCountryName": "tryName-5364423",
+  "AddressRegionName": "ssRegionName-5364423",
+  "Cnt": 84
+}
+
+
+### VHCountryRegions
+# @name VHCountryRegions_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/VHCountryRegions/VHCountryRegions-5364423
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHCountryRegions-5364423",
+  "AddressCountry": "423",
+  "AddressRegion": "423",
+  "AddressCountryName": "tryName-5364423",
+  "AddressRegionName": "ssRegionName-5364423",
+  "Cnt": 84
+}
+
+
+### VHCountryRegions
+# @name VHCountryRegions_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/VHCountryRegions/VHCountryRegions-5364423
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHCurrencies
+# @name VHCurrencies_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/VHCurrencies
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHCurrencies
+# @name VHCurrencies_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/VHCurrencies
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Currency": "37095",
+  "CurrencyName": "CurrencyName-3337095"
+}
+
+
+### VHCurrencies
+# @name VHCurrencies_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/VHCurrencies/37095
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Currency": "37095",
+  "CurrencyName": "CurrencyName-3337095"
+}
+
+
+### VHCurrencies
+# @name VHCurrencies_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/VHCurrencies/37095
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHPurchaseContractItems
+# @name VHPurchaseContractItems_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/VHPurchaseContractItems
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHPurchaseContractItems
+# @name VHPurchaseContractItems_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/VHPurchaseContractItems
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHPurchaseContractItems-8623153",
+  "PurchaseContract": "ct-8623153",
+  "PurchaseContractItem": "23153",
+  "Supplier": "er-8623153",
+  "SupplierName": "SupplierName-8623153",
+  "Material": "Material-8623153",
+  "MaterialName": "MaterialName-8623153",
+  "Plant": "3153",
+  "PlantName": "PlantName-8623153",
+  "PurchaseContractItemText": "PurchaseContractItemText-8623153",
+  "CreationDate": "2006-03-16T00:00:00.000Z",
+  "Cnt": 19
+}
+
+
+### VHPurchaseContractItems
+# @name VHPurchaseContractItems_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/VHPurchaseContractItems/VHPurchaseContractItems-8623153
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHPurchaseContractItems-8623153",
+  "PurchaseContract": "ct-8623153",
+  "PurchaseContractItem": "23153",
+  "Supplier": "er-8623153",
+  "SupplierName": "SupplierName-8623153",
+  "Material": "Material-8623153",
+  "MaterialName": "MaterialName-8623153",
+  "Plant": "3153",
+  "PlantName": "PlantName-8623153",
+  "PurchaseContractItemText": "PurchaseContractItemText-8623153",
+  "CreationDate": "2006-03-16T00:00:00.000Z",
+  "Cnt": 19
+}
+
+
+### VHPurchaseContractItems
+# @name VHPurchaseContractItems_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/VHPurchaseContractItems/VHPurchaseContractItems-8623153
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHPaymentTerms
+# @name VHPaymentTerms_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/VHPaymentTerms
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHPaymentTerms
+# @name VHPaymentTerms_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/VHPaymentTerms
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PaymentTerms": "6123",
+  "PaymentTermsValidityMonthDay": "23",
+  "DaysFromBaselineDateForPayt1": 520,
+  "DaysFromBaselineDateForPayt2": 604,
+  "DaysFromBaselineDateForPayt3": 372,
+  "CashDiscountPercentageRate1": 11.542,
+  "CashDiscountPercentageRate2": 7.096,
+  "PaymentTermsName": "PaymentTermsName-13806123"
+}
+
+
+### VHPaymentTerms
+# @name VHPaymentTerms_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/VHPaymentTerms(PaymentTerms='6123',PaymentTermsValidityMonthDay='23')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PaymentTerms": "6123",
+  "PaymentTermsValidityMonthDay": "23",
+  "DaysFromBaselineDateForPayt1": 520,
+  "DaysFromBaselineDateForPayt2": 604,
+  "DaysFromBaselineDateForPayt3": 372,
+  "CashDiscountPercentageRate1": 11.542,
+  "CashDiscountPercentageRate2": 7.096,
+  "PaymentTermsName": "PaymentTermsName-13806123"
+}
+
+
+### VHPaymentTerms
+# @name VHPaymentTerms_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/VHPaymentTerms(PaymentTerms='6123',PaymentTermsValidityMonthDay='23')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHIncotermsClassifications
+# @name VHIncotermsClassifications_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/VHIncotermsClassifications
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHIncotermsClassifications
+# @name VHIncotermsClassifications_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/VHIncotermsClassifications
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHIncotermsClassifications-611569",
+  "IncotermsClassification": "569",
+  "IncotermsVersion": "1569",
+  "LocationIsMandatory": "9",
+  "IncotermsClassificationName": "termsClassificationName-611569",
+  "Cnt": 57
+}
+
+
+### VHIncotermsClassifications
+# @name VHIncotermsClassifications_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/VHIncotermsClassifications/VHIncotermsClassifications-611569
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHIncotermsClassifications-611569",
+  "IncotermsClassification": "569",
+  "IncotermsVersion": "1569",
+  "LocationIsMandatory": "9",
+  "IncotermsClassificationName": "termsClassificationName-611569",
+  "Cnt": 57
+}
+
+
+### VHIncotermsClassifications
+# @name VHIncotermsClassifications_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/VHIncotermsClassifications/VHIncotermsClassifications-611569
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHPurchasingGroups
+# @name VHPurchasingGroups_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/VHPurchasingGroups
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHPurchasingGroups
+# @name VHPurchasingGroups_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/VHPurchasingGroups
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingGroup": "029",
+  "PurchasingGroupName": "gGroupName-2417029"
+}
+
+
+### VHPurchasingGroups
+# @name VHPurchasingGroups_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/VHPurchasingGroups/029
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingGroup": "029",
+  "PurchasingGroupName": "gGroupName-2417029"
+}
+
+
+### VHPurchasingGroups
+# @name VHPurchasingGroups_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/VHPurchasingGroups/029
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHSuppliers
+# @name VHSuppliers_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/VHSuppliers
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHSuppliers
+# @name VHSuppliers_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/VHSuppliers
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHSuppliers-26539645",
+  "Supplier": "r-26539645",
+  "SupplierName": "SupplierName-26539645",
+  "CountryKey": "645",
+  "CountryName": "CountryName-26539645",
+  "City": "City-26539645",
+  "PostalCode": "e-26539645",
+  "Region": "645",
+  "RegionName": "RegionName-26539645",
+  "CompanyCode": "9645",
+  "Cnt": 83
+}
+
+
+### VHSuppliers
+# @name VHSuppliers_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/VHSuppliers/VHSuppliers-26539645
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHSuppliers-26539645",
+  "Supplier": "r-26539645",
+  "SupplierName": "SupplierName-26539645",
+  "CountryKey": "645",
+  "CountryName": "CountryName-26539645",
+  "City": "City-26539645",
+  "PostalCode": "e-26539645",
+  "Region": "645",
+  "RegionName": "RegionName-26539645",
+  "CompanyCode": "9645",
+  "Cnt": 83
+}
+
+
+### VHSuppliers
+# @name VHSuppliers_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/VHSuppliers/VHSuppliers-26539645
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHPurchasingOrganizations
+# @name VHPurchasingOrganizations_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/VHPurchasingOrganizations
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHPurchasingOrganizations
+# @name VHPurchasingOrganizations_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/VHPurchasingOrganizations
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHPurchasingOrganizations-31086476",
+  "PurchasingOrganization": "6476",
+  "PurchasingOrganizationName": "izationName-31086476",
+  "Supplier": "r-31086476",
+  "CompanyCode": "6476",
+  "Cnt": 1
+}
+
+
+### VHPurchasingOrganizations
+# @name VHPurchasingOrganizations_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/VHPurchasingOrganizations/VHPurchasingOrganizations-31086476
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHPurchasingOrganizations-31086476",
+  "PurchasingOrganization": "6476",
+  "PurchasingOrganizationName": "izationName-31086476",
+  "Supplier": "r-31086476",
+  "CompanyCode": "6476",
+  "Cnt": 1
+}
+
+
+### VHPurchasingOrganizations
+# @name VHPurchasingOrganizations_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/VHPurchasingOrganizations/VHPurchasingOrganizations-31086476
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHUnitOfMeasures
+# @name VHUnitOfMeasures_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/VHUnitOfMeasures
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHUnitOfMeasures
+# @name VHUnitOfMeasures_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/VHUnitOfMeasures
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHUnitOfMeasures-28064164",
+  "Material": "Material-28064164",
+  "MaterialName": "MaterialName-28064164",
+  "UnitOfMeasure": "164",
+  "UnitOfMeasureName": "UnitOfMeasureName-28064164",
+  "UnitOfMeasureExt": "UnitOfMeasureExt-28064164",
+  "Plant": "4164",
+  "PlantName": "PlantName-28064164",
+  "Cnt": 15
+}
+
+
+### VHUnitOfMeasures
+# @name VHUnitOfMeasures_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/VHUnitOfMeasures/VHUnitOfMeasures-28064164
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHUnitOfMeasures-28064164",
+  "Material": "Material-28064164",
+  "MaterialName": "MaterialName-28064164",
+  "UnitOfMeasure": "164",
+  "UnitOfMeasureName": "UnitOfMeasureName-28064164",
+  "UnitOfMeasureExt": "UnitOfMeasureExt-28064164",
+  "Plant": "4164",
+  "PlantName": "PlantName-28064164",
+  "Cnt": 15
+}
+
+
+### VHUnitOfMeasures
+# @name VHUnitOfMeasures_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/VHUnitOfMeasures/VHUnitOfMeasures-28064164
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### F4WBSElements
+# @name F4WBSElements_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/F4WBSElements
+Authorization: Basic {{username}}:{{password}}
+
+
+### F4WBSElements
+# @name F4WBSElements_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/F4WBSElements
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "WBSElementInternalID": "F4WBSElements-12731474",
+  "ProjectDefinition": "F4WBSElements-12731474",
+  "WBSElementName": "WBSElementName-12731474",
+  "WBSElementShortID": "ShortID-12731474"
+}
+
+
+### F4WBSElements
+# @name F4WBSElements_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/F4WBSElements(WBSElementInternalID='F4WBSElements-12731474',ProjectDefinition='F4WBSElements-12731474')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "WBSElementInternalID": "F4WBSElements-12731474",
+  "ProjectDefinition": "F4WBSElements-12731474",
+  "WBSElementName": "WBSElementName-12731474",
+  "WBSElementShortID": "ShortID-12731474"
+}
+
+
+### F4WBSElements
+# @name F4WBSElements_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/F4WBSElements(WBSElementInternalID='F4WBSElements-12731474',ProjectDefinition='F4WBSElements-12731474')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### F4FunctionalAreas
+# @name F4FunctionalAreas_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/F4FunctionalAreas
+Authorization: Basic {{username}}:{{password}}
+
+
+### F4FunctionalAreas
+# @name F4FunctionalAreas_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/F4FunctionalAreas
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "FunctionalArea": "alAreas-23006803",
+  "FunctionalAreaName": "nctionalAreaName-23006803"
+}
+
+
+### F4FunctionalAreas
+# @name F4FunctionalAreas_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/F4FunctionalAreas/alAreas-23006803
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "FunctionalArea": "alAreas-23006803",
+  "FunctionalAreaName": "nctionalAreaName-23006803"
+}
+
+
+### F4FunctionalAreas
+# @name F4FunctionalAreas_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/F4FunctionalAreas/alAreas-23006803
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### F4TaxCodes
+# @name F4TaxCodes_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/F4TaxCodes
+Authorization: Basic {{username}}:{{password}}
+
+
+### F4TaxCodes
+# @name F4TaxCodes_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/F4TaxCodes
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "TaxCalculationProcedure": "378175",
+  "TaxCode": "75",
+  "TaxCodeName": "TaxCodeName-1378175"
+}
+
+
+### F4TaxCodes
+# @name F4TaxCodes_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/F4TaxCodes(TaxCalculationProcedure='378175',TaxCode='75')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "TaxCalculationProcedure": "378175",
+  "TaxCode": "75",
+  "TaxCodeName": "TaxCodeName-1378175"
+}
+
+
+### F4TaxCodes
+# @name F4TaxCodes_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/F4TaxCodes(TaxCalculationProcedure='378175',TaxCode='75')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### POHeaderLists
+# @name POHeaderLists_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/POHeaderLists
+Authorization: Basic {{username}}:{{password}}
+
+
+### POHeaderLists
+# @name POHeaderLists_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/POHeaderLists
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "POHeaderLists-13230123",
+  "Cnt": 93,
+  "PurchaseOrder": "r-13230123",
+  "PurchaseOrderItem": "30123",
+  "PurchasingDocumentCategory": "3",
+  "PurchasingDocumentType": "0123",
+  "PurgDocumentTypeDescription": "Description-13230123",
+  "Supplier": "r-13230123",
+  "SupplierName": "SupplierName-13230123",
+  "CompanyCode": "0123",
+  "CompanyCodeName": "CompanyCodeName-13230123",
+  "PurchasingOrganization": "0123",
+  "PurchasingOrganizationName": "izationName-13230123",
+  "PurchasingGroup": "123",
+  "PurchasingGroupName": "GroupName-13230123",
+  "EditState": "3",
+  "StatusText": "StatusText-13230123",
+  "StatusKey": "23",
+  "PurchaseOrderNetAmount": 5606383834479186,
+  "Currency": "30123",
+  "Material": "Material-13230123",
+  "MaterialName": "MaterialName-13230123",
+  "NumberOfOverdueItems": 28,
+  "NumberOfItems": 89,
+  "ApprovalStatusText": "lStatusText-13230123",
+  "Approver": "ver-13230123",
+  "ApproverName": "ApproverName-13230123",
+  "LockedByUser": "ser-13230123",
+  "LockedByUserFullName": "LockedByUserFullName-13230123",
+  "OutdatedLockByUser": "ser-13230123",
+  "OutdatedLockByUserFullName": "OutdatedLockByUserFullName-13230123",
+  "WeightedRelevance": 5092814625422507,
+  "IsEditableInFiori": false,
+  "ServicePerformer": "r-13230123",
+  "ServicePerformerName": "ServicePerformerName-13230123"
+}
+
+
+### POHeaderLists
+# @name POHeaderLists_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/POHeaderLists/POHeaderLists-13230123
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "POHeaderLists-13230123",
+  "Cnt": 93,
+  "PurchaseOrder": "r-13230123",
+  "PurchaseOrderItem": "30123",
+  "PurchasingDocumentCategory": "3",
+  "PurchasingDocumentType": "0123",
+  "PurgDocumentTypeDescription": "Description-13230123",
+  "Supplier": "r-13230123",
+  "SupplierName": "SupplierName-13230123",
+  "CompanyCode": "0123",
+  "CompanyCodeName": "CompanyCodeName-13230123",
+  "PurchasingOrganization": "0123",
+  "PurchasingOrganizationName": "izationName-13230123",
+  "PurchasingGroup": "123",
+  "PurchasingGroupName": "GroupName-13230123",
+  "EditState": "3",
+  "StatusText": "StatusText-13230123",
+  "StatusKey": "23",
+  "PurchaseOrderNetAmount": 5606383834479186,
+  "Currency": "30123",
+  "Material": "Material-13230123",
+  "MaterialName": "MaterialName-13230123",
+  "NumberOfOverdueItems": 28,
+  "NumberOfItems": 89,
+  "ApprovalStatusText": "lStatusText-13230123",
+  "Approver": "ver-13230123",
+  "ApproverName": "ApproverName-13230123",
+  "LockedByUser": "ser-13230123",
+  "LockedByUserFullName": "LockedByUserFullName-13230123",
+  "OutdatedLockByUser": "ser-13230123",
+  "OutdatedLockByUserFullName": "OutdatedLockByUserFullName-13230123",
+  "WeightedRelevance": 5092814625422507,
+  "IsEditableInFiori": false,
+  "ServicePerformer": "r-13230123",
+  "ServicePerformerName": "ServicePerformerName-13230123"
+}
+
+
+### POHeaderLists
+# @name POHeaderLists_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/POHeaderLists/POHeaderLists-13230123
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHConditionQuantityUnits
+# @name VHConditionQuantityUnits_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/VHConditionQuantityUnits
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHConditionQuantityUnits
+# @name VHConditionQuantityUnits_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/VHConditionQuantityUnits
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Conditionquantityunit": "205",
+  "Unitofmeasurelongname": "Unitofmeasurelongname-22077205"
+}
+
+
+### VHConditionQuantityUnits
+# @name VHConditionQuantityUnits_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/VHConditionQuantityUnits/205
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Conditionquantityunit": "205",
+  "Unitofmeasurelongname": "Unitofmeasurelongname-22077205"
+}
+
+
+### VHConditionQuantityUnits
+# @name VHConditionQuantityUnits_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/VHConditionQuantityUnits/205
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHOutlineAgreementItems
+# @name VHOutlineAgreementItems_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/VHOutlineAgreementItems
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHOutlineAgreementItems
+# @name VHOutlineAgreementItems_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/VHOutlineAgreementItems
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHOutlineAgreementItems-8410865",
+  "PurchasingDocument": "nt-8410865",
+  "PurchasingDocumentItem": "10865",
+  "PurchasingDocumentCategory": "5",
+  "PurchasingDocumentCategoryName": "PurchasingDocumentCategoryName-8410865",
+  "Supplier": "er-8410865",
+  "SupplierName": "SupplierName-8410865",
+  "CreationDate": "2007-04-16T00:00:00.000Z",
+  "ValidityStartDate": "2012-02-28T00:00:00.000Z",
+  "ValidityEndDate": "2008-11-29T00:00:00.000Z",
+  "Material": "Material-8410865",
+  "MaterialName": "MaterialName-8410865",
+  "Plant": "0865",
+  "PlantName": "PlantName-8410865",
+  "PurchasingDocumentItemText": "PurchasingDocumentItemText-8410865"
+}
+
+
+### VHOutlineAgreementItems
+# @name VHOutlineAgreementItems_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/VHOutlineAgreementItems/VHOutlineAgreementItems-8410865
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHOutlineAgreementItems-8410865",
+  "PurchasingDocument": "nt-8410865",
+  "PurchasingDocumentItem": "10865",
+  "PurchasingDocumentCategory": "5",
+  "PurchasingDocumentCategoryName": "PurchasingDocumentCategoryName-8410865",
+  "Supplier": "er-8410865",
+  "SupplierName": "SupplierName-8410865",
+  "CreationDate": "2007-04-16T00:00:00.000Z",
+  "ValidityStartDate": "2012-02-28T00:00:00.000Z",
+  "ValidityEndDate": "2008-11-29T00:00:00.000Z",
+  "Material": "Material-8410865",
+  "MaterialName": "MaterialName-8410865",
+  "Plant": "0865",
+  "PlantName": "PlantName-8410865",
+  "PurchasingDocumentItemText": "PurchasingDocumentItemText-8410865"
+}
+
+
+### VHOutlineAgreementItems
+# @name VHOutlineAgreementItems_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/VHOutlineAgreementItems/VHOutlineAgreementItems-8410865
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### POHeaders
+# @name POHeaders_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/POHeaders
+Authorization: Basic {{username}}:{{password}}
+
+
+### POHeaders
+# @name POHeaders_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/POHeaders
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "POHeaders-16782456",
+  "PurchaseOrder": "r-16782456",
+  "PurchaseOrderHeaderDraftKey": "haseOrderHeaderDraftKey-16782456",
+  "TwinPurchaseOrderDraftKey": "inPurchaseOrderDraftKey-16782456",
+  "PurchasingDocumentCategory": "6",
+  "PurgDocumentTypeDescription": "Description-16782456",
+  "PurchasingDocumentType": "2456",
+  "CompanyCode": "2456",
+  "CompanyCodeName": "CompanyCodeName-16782456",
+  "PurchasingOrganization": "2456",
+  "PurchasingOrganizationName": "izationName-16782456",
+  "PurchasingGroup": "456",
+  "PurchasingGroupName": "GroupName-16782456",
+  "Supplier": "r-16782456",
+  "SupplierName": "SupplierName-16782456",
+  "Currency": "82456",
+  "ExchangeRate": "ate-16782456",
+  "PaymentTerms": "2456",
+  "PaymentTermsName": "PaymentTermsName-16782456",
+  "CashDiscount1Days": 964,
+  "CashDiscount2Days": 293,
+  "CashDiscount3Days": 437,
+  "CashDiscount1Percent": 42.744,
+  "CashDiscount2Percent": 34.46,
+  "IncotermsClassification": "456",
+  "IncotermsClassificationName": "rmsClassificationName-16782456",
+  "IncotermsTransferLocation": "rmsTransferLocation-16782456",
+  "IncotermsVersion": "2456",
+  "IncotermsVersionName": "IncotermsVersionName-16782456",
+  "IncotermsLocation1": "IncotermsLocation1-16782456",
+  "IncotermsLocation2": "IncotermsLocation2-16782456",
+  "UserName": "ame-16782456",
+  "LockedByUser": "ser-16782456",
+  "LockedByUserFullName": "LockedByUserFullName-16782456",
+  "OutdatedLockByUser": "ser-16782456",
+  "OutdatedLockByUserFullName": "OutdatedLockByUserFullName-16782456",
+  "PurchaseOrderDate": "2019-08-02T00:00:00.000Z",
+  "LastChangeDateTime": "2017-02-05T00:00:00.000Z",
+  "LastChangeUser": "ser-16782456",
+  "InvoicingParty": "y-16782456",
+  "InvoicingPartyName": "InvoicingPartyName-16782456",
+  "NumberOfItems": 96,
+  "NumberOfOverdueItems": 79,
+  "NumberOfDaysInApproval": 22,
+  "ReleaseIsNotCompleted": "6",
+  "IsHeld": "6",
+  "PurchaseOrderNetAmount": 9960732728902.96,
+  "StatusKey": "y-16782456",
+  "StatusText": "StatusText-16782456",
+  "EditState": "6",
+  "IsDraft": true,
+  "HasTwin": true,
+  "ApprovalStatusText": "lStatusText-16782456",
+  "Approver": "ver-16782456",
+  "ApproverName": "ApproverName-16782456",
+  "ApproverNote": "ApproverNote-16782456",
+  "PurchasingDocumentCondition": "n-16782456",
+  "PricingProcedure": "782456",
+  "PurchaseOrderAddressNumber": "r-16782456",
+  "AddressName": "AddressName-16782456",
+  "AddressStreet": "AddressStreet-16782456",
+  "AddressHouseNumber": "r-16782456",
+  "AddressPostalCode": "e-16782456",
+  "AddressCity": "AddressCity-16782456",
+  "AddressPhoneNumber": "AddressPhoneNumber-16782456",
+  "AddressFaxNumber": "AddressFaxNumber-16782456",
+  "AddressRegion": "456",
+  "AddressRegionName": "sRegionName-16782456",
+  "AddressCountry": "456",
+  "AddressCountryName": "AddressCountryName-16782456",
+  "AddressLanguage": "56",
+  "Cnt": 27,
+  "IsEditableInFiori": true,
+  "OutputControlType": "6",
+  "OutputStatusNast": "6",
+  "OutputStatusTextNast": "OutputStatusTextNast-16782456",
+  "OutputStatusTimestampNast": "2015-05-17T00:00:00.000Z",
+  "UxFcSupplier": 54,
+  "UxFcPurchasingOrganization": 3,
+  "UxFcPurchasingGroup": 56,
+  "UxFcCompanyCode": 41,
+  "UxFcCurrency": 76,
+  "UxFcExchangeRate": 25,
+  "UxFcPaymentTerms": 79,
+  "UxFcIncotermsClassification": 53,
+  "UxFcIncotermsTransferLocation": 51,
+  "UxFcIncotermsVersion": 5,
+  "UxFcIncotermsLocation1": 22,
+  "UxFcIncotermsLocation2": 1,
+  "UxFcPaymentTermsDetails": 21,
+  "UxFcAddressDetails": 68,
+  "UxFcInvoicingParty": 62,
+  "UxFcPurchaseOrderDate": 31,
+  "UxFcStatusText": 88,
+  "UxFcApprovalStatusText": 91,
+  "UxFcApproverName": 13,
+  "UxFcPurchaseOrderNetAmount": 42,
+  "UxFcPurchaseOrder": 14,
+  "DraftAdministrativeData": {
+    "Id": "DraftAdministratives-22070007"
+  },
+  "TwinEntity": {
+    "Id": "POHeaders-16782456"
+  }
+}
+
+
+### POHeaders
+# @name POHeaders_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/POHeaders/POHeaders-16782456
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "POHeaders-16782456",
+  "PurchaseOrder": "r-16782456",
+  "PurchaseOrderHeaderDraftKey": "haseOrderHeaderDraftKey-16782456",
+  "TwinPurchaseOrderDraftKey": "inPurchaseOrderDraftKey-16782456",
+  "PurchasingDocumentCategory": "6",
+  "PurgDocumentTypeDescription": "Description-16782456",
+  "PurchasingDocumentType": "2456",
+  "CompanyCode": "2456",
+  "CompanyCodeName": "CompanyCodeName-16782456",
+  "PurchasingOrganization": "2456",
+  "PurchasingOrganizationName": "izationName-16782456",
+  "PurchasingGroup": "456",
+  "PurchasingGroupName": "GroupName-16782456",
+  "Supplier": "r-16782456",
+  "SupplierName": "SupplierName-16782456",
+  "Currency": "82456",
+  "ExchangeRate": "ate-16782456",
+  "PaymentTerms": "2456",
+  "PaymentTermsName": "PaymentTermsName-16782456",
+  "CashDiscount1Days": 964,
+  "CashDiscount2Days": 293,
+  "CashDiscount3Days": 437,
+  "CashDiscount1Percent": 42.744,
+  "CashDiscount2Percent": 34.46,
+  "IncotermsClassification": "456",
+  "IncotermsClassificationName": "rmsClassificationName-16782456",
+  "IncotermsTransferLocation": "rmsTransferLocation-16782456",
+  "IncotermsVersion": "2456",
+  "IncotermsVersionName": "IncotermsVersionName-16782456",
+  "IncotermsLocation1": "IncotermsLocation1-16782456",
+  "IncotermsLocation2": "IncotermsLocation2-16782456",
+  "UserName": "ame-16782456",
+  "LockedByUser": "ser-16782456",
+  "LockedByUserFullName": "LockedByUserFullName-16782456",
+  "OutdatedLockByUser": "ser-16782456",
+  "OutdatedLockByUserFullName": "OutdatedLockByUserFullName-16782456",
+  "PurchaseOrderDate": "2019-08-02T00:00:00.000Z",
+  "LastChangeDateTime": "2017-02-05T00:00:00.000Z",
+  "LastChangeUser": "ser-16782456",
+  "InvoicingParty": "y-16782456",
+  "InvoicingPartyName": "InvoicingPartyName-16782456",
+  "NumberOfItems": 96,
+  "NumberOfOverdueItems": 79,
+  "NumberOfDaysInApproval": 22,
+  "ReleaseIsNotCompleted": "6",
+  "IsHeld": "6",
+  "PurchaseOrderNetAmount": 9960732728902.96,
+  "StatusKey": "y-16782456",
+  "StatusText": "StatusText-16782456",
+  "EditState": "6",
+  "IsDraft": true,
+  "HasTwin": true,
+  "ApprovalStatusText": "lStatusText-16782456",
+  "Approver": "ver-16782456",
+  "ApproverName": "ApproverName-16782456",
+  "ApproverNote": "ApproverNote-16782456",
+  "PurchasingDocumentCondition": "n-16782456",
+  "PricingProcedure": "782456",
+  "PurchaseOrderAddressNumber": "r-16782456",
+  "AddressName": "AddressName-16782456",
+  "AddressStreet": "AddressStreet-16782456",
+  "AddressHouseNumber": "r-16782456",
+  "AddressPostalCode": "e-16782456",
+  "AddressCity": "AddressCity-16782456",
+  "AddressPhoneNumber": "AddressPhoneNumber-16782456",
+  "AddressFaxNumber": "AddressFaxNumber-16782456",
+  "AddressRegion": "456",
+  "AddressRegionName": "sRegionName-16782456",
+  "AddressCountry": "456",
+  "AddressCountryName": "AddressCountryName-16782456",
+  "AddressLanguage": "56",
+  "Cnt": 27,
+  "IsEditableInFiori": true,
+  "OutputControlType": "6",
+  "OutputStatusNast": "6",
+  "OutputStatusTextNast": "OutputStatusTextNast-16782456",
+  "OutputStatusTimestampNast": "2015-05-17T00:00:00.000Z",
+  "UxFcSupplier": 54,
+  "UxFcPurchasingOrganization": 3,
+  "UxFcPurchasingGroup": 56,
+  "UxFcCompanyCode": 41,
+  "UxFcCurrency": 76,
+  "UxFcExchangeRate": 25,
+  "UxFcPaymentTerms": 79,
+  "UxFcIncotermsClassification": 53,
+  "UxFcIncotermsTransferLocation": 51,
+  "UxFcIncotermsVersion": 5,
+  "UxFcIncotermsLocation1": 22,
+  "UxFcIncotermsLocation2": 1,
+  "UxFcPaymentTermsDetails": 21,
+  "UxFcAddressDetails": 68,
+  "UxFcInvoicingParty": 62,
+  "UxFcPurchaseOrderDate": 31,
+  "UxFcStatusText": 88,
+  "UxFcApprovalStatusText": 91,
+  "UxFcApproverName": 13,
+  "UxFcPurchaseOrderNetAmount": 42,
+  "UxFcPurchaseOrder": 14,
+  "DraftAdministrativeData": {
+    "Id": "DraftAdministratives-22070007"
+  },
+  "TwinEntity": {
+    "Id": "POHeaders-16782456"
+  }
+}
+
+
+### POHeaders
+# @name POHeaders_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/POHeaders/POHeaders-16782456
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### POItems
+# @name POItems_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/POItems
+Authorization: Basic {{username}}:{{password}}
+
+
+### POItems
+# @name POItems_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/POItems
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "POItems-26236898",
+  "ParentId": "ParentId-26236898",
+  "PurchaseOrderItemDraftKey": "rchaseOrderItemDraftKey-26236898",
+  "PurchaseOrderHeaderDraftKey": "haseOrderHeaderDraftKey-26236898",
+  "PurchaseOrder": "r-26236898",
+  "PurchaseOrderItem": "36898",
+  "TwinPurchaseOrderItemDraftKey": "rchaseOrderItemDraftKey-26236898",
+  "PurchasingDocumentItemText": "PurchasingDocumentItemText-26236898",
+  "Material": "Material-26236898",
+  "MaterialName": "MaterialName-26236898",
+  "MaterialGroup": "-26236898",
+  "MaterialGroupName": "alGroupName-26236898",
+  "ProductType": "98",
+  "ProductTypeName": "ProductTypeName-26236898",
+  "Plant": "6898",
+  "PlantName": "PlantName-26236898",
+  "PurgDocItemQuantityUnit": "898",
+  "PurgDocItemQuantityUnitName": "cItemQuantityUnitName-26236898",
+  "PurgDocItemQuantity": 6283969648.712,
+  "PurgDocNetPriceAmount": 23586259.054,
+  "PurchaseOrderItemNetAmount": 30552107763.21,
+  "Currency": "36898",
+  "NetPriceIsDerived": "8",
+  "PriceUnit": 67431,
+  "PurchaseOrderPriceUnit": "898",
+  "PurchaseOrderPriceUnitName": "aseOrderPriceUnitName-26236898",
+  "Customer": "r-26236898",
+  "CustomerName": "CustomerName-26236898",
+  "ServicePerformer": "r-26236898",
+  "ServicePerformerName": "ServicePerformerName-26236898",
+  "TaxCode": "98",
+  "TaxCodeName": "TaxCodeName-26236898",
+  "TaxCalculationProcedure": "236898",
+  "TaxJurisdiction": "iction-26236898",
+  "TaxJurisdictionName": "TaxJurisdictionName-26236898",
+  "GoodsReceiptIsExpected": "8",
+  "GoodsReceiptIsNonValuated": "8",
+  "InvoiceIsExpected": "8",
+  "InvoiceIsGoodsReceiptBased": "8",
+  "OverdelivTolrtdLmtRatioInPct": 54.7,
+  "UnlimitedOverdeliveryIsAllowed": "8",
+  "UnderdelivTolrtdLmtRatioInPct": 64.5,
+  "MaterialQtyToBaseQtyNmntr": 4405,
+  "MaterialQtyToBaseQtyDmntr": 85564,
+  "OrdPrcUnitToOrdUnitNmntr": 3792,
+  "OrdPrcUnitToOrdUnitDmmntr": 53860,
+  "PurchasingInfoRecord": "d-26236898",
+  "RefPurchaseOutlineAgreement": "t-26236898",
+  "RefPurchOutlineAgrmtItem": "36898",
+  "PurchasingDocumentItemCategory": "8",
+  "PurgDocItemCategoryName": "ategoryName-26236898",
+  "PurgDocExternalItemCategory": "8",
+  "AccountAssignmentCategory": "8",
+  "AcctAssignmentCategoryName": "ategoryName-26236898",
+  "IsDeleted": "8",
+  "PurgDocEffectiveItemAmount": 50911492639.71,
+  "CostCenter": "r-26236898",
+  "CostCenterName": "tCenterName-26236898",
+  "ControllingArea": "6898",
+  "ProfitCenter": "r-26236898",
+  "ProfitCenterName": "tCenterName-26236898",
+  "WBSElementInternalID": "entInternalID-26236898",
+  "CustProjWorkPackageName": "CustProjWorkPackageName-26236898",
+  "CustomerProjectName": "CustomerProjectName-26236898",
+  "FunctionalArea": "nalArea-26236898",
+  "FunctionalAreaText": "nctionalAreaText-26236898",
+  "SalesOrder": "r-26236898",
+  "SalesOrderItem": "236898",
+  "StorageLocation": "6898",
+  "StorageLocationName": "ionName-26236898",
+  "GLAccount": "t-26236898",
+  "GLAccountName": "AccountName-26236898",
+  "FreeTextInput": "FreeTextInput-26236898",
+  "DeliveryDate": "26236898",
+  "PerformancePeriodStartDate": "2014-05-25",
+  "PerformancePeriodEndDate": "2006-04-06",
+  "IncotermsClassification": "898",
+  "IncotermsClassificationName": "rmsClassificationName-26236898",
+  "IncotermsTransferLocation": "ermsTransferLocation-26236898",
+  "IncotermsVersion": "6898",
+  "IncotermsVersionName": "IncotermsVersionName-26236898",
+  "IncotermsLocation1": "IncotermsLocation1-26236898",
+  "IncotermsLocation2": "IncotermsLocation2-26236898",
+  "IsCompletelyDelivered": "8",
+  "IsFinallyInvoiced": "8",
+  "EditState": "8",
+  "IsDraft": true,
+  "HasTwin": true,
+  "UserName": "ame-26236898",
+  "LastChangeUser": "ser-26236898",
+  "LastChangeDateTime": "2017-07-31T00:00:00.000Z",
+  "DeliveryAddressNumber": "r-26236898",
+  "DeliveryAddressName": "DeliveryAddressName-26236898",
+  "DeliveryAddressStreet": "DeliveryAddressStreet-26236898",
+  "DeliveryAddressHouseNumber": "r-26236898",
+  "DeliveryAddressPostalCode": "e-26236898",
+  "DeliveryAddressCity": "DeliveryAddressCity-26236898",
+  "DeliveryAddressRegion": "898",
+  "DeliveryAddressRegionName": "sRegionName-26236898",
+  "DeliveryAddressCountryKey": "898",
+  "DeliveryAddressCountryName": "DeliveryAddressCountryName-26236898",
+  "PurchasingOrganization": "6898",
+  "PurchasingGroup": "898",
+  "PurchasingDocumentType": "6898",
+  "Supplier": "r-26236898",
+  "ServicePackage": "e-26236898",
+  "OverallLimitAmount": 72920289208.27,
+  "OverallLimitAmountIsUnlimited": "8",
+  "ExpectedOverallLimitAmount": 2217259849.63,
+  "UxFcMaterial": 73,
+  "UxFcMaterialGroup": 64,
+  "UxFcPlant": 20,
+  "UxFcPurgDocItemQuantityUnit": 43,
+  "UxFcPurgDocItemQuantity": 39,
+  "UxFcPurgDocNetPriceAmount": 97,
+  "UxFcPurchaseOrderItemNetAmount": 18,
+  "UxFcPriceUnit": 23,
+  "UxFcPurchaseOrderPriceUnit": 57,
+  "UxFcTaxCode": 48,
+  "UxFcTaxJurisdiction": 9,
+  "UxFcGoodsReceiptIsExpected": 18,
+  "UxFcGoodsReceiptIsNonValuated": 50,
+  "UxFcInvoiceIsExpected": 71,
+  "UxFcInvoiceIsGoodsReceiptBased": 18,
+  "UxFcOverdelivTolrtdLmtRatioInPct": 55,
+  "UxFcUnlimitedOverdeliveryIsAllowed": 95,
+  "UxFcUnderdelivTolrtdLmtRatioInPct": 37,
+  "UxFcPurchasingInfoRecord": 85,
+  "UxFcPurgDocExternalItemCategory": 19,
+  "UxFcAccountAssignmentCategory": 57,
+  "UxFcCostCenter": 6,
+  "UxFcProfitCenter": 42,
+  "UxFcWBSElementInternalID": 74,
+  "UxFcFunctionalArea": 94,
+  "UxFcSalesOrder": 32,
+  "UxFcSalesOrderItem": 80,
+  "UxFcStorageLocation": 24,
+  "UxFcGLAccount": 70,
+  "UxFcDeliveryAddress": 32,
+  "UxFcFreeTextInput": 85,
+  "UxFcDeliveryDate": 44,
+  "UxFcPerformancePeriod": 43,
+  "UxFcIncotermsClassification": 70,
+  "UxFcIncotermsTransferLocation": 35,
+  "UxFcIncotermsVersion": 57,
+  "UxFcIncotermsLocation1": 38,
+  "UxFcIncotermsLocation2": 46,
+  "UxFcIsCompletelyDelivered": 23,
+  "UxFcIsFinallyInvoiced": 76,
+  "UxFcRefPurchaseOutlineAgreement": 49,
+  "UxFcRefPurchOutlineAgrmtItem": 37,
+  "UxFcServicePerformer": 65,
+  "UxFcProductType": 21,
+  "UxFcCustomer": 37,
+  "UxFcOverallLimitAmount": 22,
+  "UxFcOverallLimitAmtIsUnlimited": 62,
+  "UxFcExpectedOverallLimitAmount": 86,
+  "UxFcPurchasingDocumentItemText": 81,
+  "TwinEntity": {
+    "Id": "POItems-26236898"
+  }
+}
+
+
+### POItems
+# @name POItems_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/POItems/POItems-26236898
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "POItems-26236898",
+  "ParentId": "ParentId-26236898",
+  "PurchaseOrderItemDraftKey": "rchaseOrderItemDraftKey-26236898",
+  "PurchaseOrderHeaderDraftKey": "haseOrderHeaderDraftKey-26236898",
+  "PurchaseOrder": "r-26236898",
+  "PurchaseOrderItem": "36898",
+  "TwinPurchaseOrderItemDraftKey": "rchaseOrderItemDraftKey-26236898",
+  "PurchasingDocumentItemText": "PurchasingDocumentItemText-26236898",
+  "Material": "Material-26236898",
+  "MaterialName": "MaterialName-26236898",
+  "MaterialGroup": "-26236898",
+  "MaterialGroupName": "alGroupName-26236898",
+  "ProductType": "98",
+  "ProductTypeName": "ProductTypeName-26236898",
+  "Plant": "6898",
+  "PlantName": "PlantName-26236898",
+  "PurgDocItemQuantityUnit": "898",
+  "PurgDocItemQuantityUnitName": "cItemQuantityUnitName-26236898",
+  "PurgDocItemQuantity": 6283969648.712,
+  "PurgDocNetPriceAmount": 23586259.054,
+  "PurchaseOrderItemNetAmount": 30552107763.21,
+  "Currency": "36898",
+  "NetPriceIsDerived": "8",
+  "PriceUnit": 67431,
+  "PurchaseOrderPriceUnit": "898",
+  "PurchaseOrderPriceUnitName": "aseOrderPriceUnitName-26236898",
+  "Customer": "r-26236898",
+  "CustomerName": "CustomerName-26236898",
+  "ServicePerformer": "r-26236898",
+  "ServicePerformerName": "ServicePerformerName-26236898",
+  "TaxCode": "98",
+  "TaxCodeName": "TaxCodeName-26236898",
+  "TaxCalculationProcedure": "236898",
+  "TaxJurisdiction": "iction-26236898",
+  "TaxJurisdictionName": "TaxJurisdictionName-26236898",
+  "GoodsReceiptIsExpected": "8",
+  "GoodsReceiptIsNonValuated": "8",
+  "InvoiceIsExpected": "8",
+  "InvoiceIsGoodsReceiptBased": "8",
+  "OverdelivTolrtdLmtRatioInPct": 54.7,
+  "UnlimitedOverdeliveryIsAllowed": "8",
+  "UnderdelivTolrtdLmtRatioInPct": 64.5,
+  "MaterialQtyToBaseQtyNmntr": 4405,
+  "MaterialQtyToBaseQtyDmntr": 85564,
+  "OrdPrcUnitToOrdUnitNmntr": 3792,
+  "OrdPrcUnitToOrdUnitDmmntr": 53860,
+  "PurchasingInfoRecord": "d-26236898",
+  "RefPurchaseOutlineAgreement": "t-26236898",
+  "RefPurchOutlineAgrmtItem": "36898",
+  "PurchasingDocumentItemCategory": "8",
+  "PurgDocItemCategoryName": "ategoryName-26236898",
+  "PurgDocExternalItemCategory": "8",
+  "AccountAssignmentCategory": "8",
+  "AcctAssignmentCategoryName": "ategoryName-26236898",
+  "IsDeleted": "8",
+  "PurgDocEffectiveItemAmount": 50911492639.71,
+  "CostCenter": "r-26236898",
+  "CostCenterName": "tCenterName-26236898",
+  "ControllingArea": "6898",
+  "ProfitCenter": "r-26236898",
+  "ProfitCenterName": "tCenterName-26236898",
+  "WBSElementInternalID": "entInternalID-26236898",
+  "CustProjWorkPackageName": "CustProjWorkPackageName-26236898",
+  "CustomerProjectName": "CustomerProjectName-26236898",
+  "FunctionalArea": "nalArea-26236898",
+  "FunctionalAreaText": "nctionalAreaText-26236898",
+  "SalesOrder": "r-26236898",
+  "SalesOrderItem": "236898",
+  "StorageLocation": "6898",
+  "StorageLocationName": "ionName-26236898",
+  "GLAccount": "t-26236898",
+  "GLAccountName": "AccountName-26236898",
+  "FreeTextInput": "FreeTextInput-26236898",
+  "DeliveryDate": "26236898",
+  "PerformancePeriodStartDate": "2014-05-25",
+  "PerformancePeriodEndDate": "2006-04-06",
+  "IncotermsClassification": "898",
+  "IncotermsClassificationName": "rmsClassificationName-26236898",
+  "IncotermsTransferLocation": "ermsTransferLocation-26236898",
+  "IncotermsVersion": "6898",
+  "IncotermsVersionName": "IncotermsVersionName-26236898",
+  "IncotermsLocation1": "IncotermsLocation1-26236898",
+  "IncotermsLocation2": "IncotermsLocation2-26236898",
+  "IsCompletelyDelivered": "8",
+  "IsFinallyInvoiced": "8",
+  "EditState": "8",
+  "IsDraft": true,
+  "HasTwin": true,
+  "UserName": "ame-26236898",
+  "LastChangeUser": "ser-26236898",
+  "LastChangeDateTime": "2017-07-31T00:00:00.000Z",
+  "DeliveryAddressNumber": "r-26236898",
+  "DeliveryAddressName": "DeliveryAddressName-26236898",
+  "DeliveryAddressStreet": "DeliveryAddressStreet-26236898",
+  "DeliveryAddressHouseNumber": "r-26236898",
+  "DeliveryAddressPostalCode": "e-26236898",
+  "DeliveryAddressCity": "DeliveryAddressCity-26236898",
+  "DeliveryAddressRegion": "898",
+  "DeliveryAddressRegionName": "sRegionName-26236898",
+  "DeliveryAddressCountryKey": "898",
+  "DeliveryAddressCountryName": "DeliveryAddressCountryName-26236898",
+  "PurchasingOrganization": "6898",
+  "PurchasingGroup": "898",
+  "PurchasingDocumentType": "6898",
+  "Supplier": "r-26236898",
+  "ServicePackage": "e-26236898",
+  "OverallLimitAmount": 72920289208.27,
+  "OverallLimitAmountIsUnlimited": "8",
+  "ExpectedOverallLimitAmount": 2217259849.63,
+  "UxFcMaterial": 73,
+  "UxFcMaterialGroup": 64,
+  "UxFcPlant": 20,
+  "UxFcPurgDocItemQuantityUnit": 43,
+  "UxFcPurgDocItemQuantity": 39,
+  "UxFcPurgDocNetPriceAmount": 97,
+  "UxFcPurchaseOrderItemNetAmount": 18,
+  "UxFcPriceUnit": 23,
+  "UxFcPurchaseOrderPriceUnit": 57,
+  "UxFcTaxCode": 48,
+  "UxFcTaxJurisdiction": 9,
+  "UxFcGoodsReceiptIsExpected": 18,
+  "UxFcGoodsReceiptIsNonValuated": 50,
+  "UxFcInvoiceIsExpected": 71,
+  "UxFcInvoiceIsGoodsReceiptBased": 18,
+  "UxFcOverdelivTolrtdLmtRatioInPct": 55,
+  "UxFcUnlimitedOverdeliveryIsAllowed": 95,
+  "UxFcUnderdelivTolrtdLmtRatioInPct": 37,
+  "UxFcPurchasingInfoRecord": 85,
+  "UxFcPurgDocExternalItemCategory": 19,
+  "UxFcAccountAssignmentCategory": 57,
+  "UxFcCostCenter": 6,
+  "UxFcProfitCenter": 42,
+  "UxFcWBSElementInternalID": 74,
+  "UxFcFunctionalArea": 94,
+  "UxFcSalesOrder": 32,
+  "UxFcSalesOrderItem": 80,
+  "UxFcStorageLocation": 24,
+  "UxFcGLAccount": 70,
+  "UxFcDeliveryAddress": 32,
+  "UxFcFreeTextInput": 85,
+  "UxFcDeliveryDate": 44,
+  "UxFcPerformancePeriod": 43,
+  "UxFcIncotermsClassification": 70,
+  "UxFcIncotermsTransferLocation": 35,
+  "UxFcIncotermsVersion": 57,
+  "UxFcIncotermsLocation1": 38,
+  "UxFcIncotermsLocation2": 46,
+  "UxFcIsCompletelyDelivered": 23,
+  "UxFcIsFinallyInvoiced": 76,
+  "UxFcRefPurchaseOutlineAgreement": 49,
+  "UxFcRefPurchOutlineAgrmtItem": 37,
+  "UxFcServicePerformer": 65,
+  "UxFcProductType": 21,
+  "UxFcCustomer": 37,
+  "UxFcOverallLimitAmount": 22,
+  "UxFcOverallLimitAmtIsUnlimited": 62,
+  "UxFcExpectedOverallLimitAmount": 86,
+  "UxFcPurchasingDocumentItemText": 81,
+  "TwinEntity": {
+    "Id": "POItems-26236898"
+  }
+}
+
+
+### POItems
+# @name POItems_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/POItems/POItems-26236898
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHConditionTypes
+# @name VHConditionTypes_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/VHConditionTypes
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHConditionTypes
+# @name VHConditionTypes_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/VHConditionTypes
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ConditionType": "5676",
+  "SuperordinateDocument": "VHConditionTypes-14615676",
+  "SuperordinateDocumentItem": "VHConditionTypes-14615676",
+  "ConditionTypeName": "ConditionTypeName-14615676",
+  "PricingElementConditionTypes": {
+    "Id": "POItems-26236898"
+  }
+}
+
+
+### VHConditionTypes
+# @name VHConditionTypes_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/VHConditionTypes(ConditionType='5676',SuperordinateDocument='VHConditionTypes-14615676',SuperordinateDocumentItem='VHConditionTypes-14615676')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ConditionType": "5676",
+  "SuperordinateDocument": "VHConditionTypes-14615676",
+  "SuperordinateDocumentItem": "VHConditionTypes-14615676",
+  "ConditionTypeName": "ConditionTypeName-14615676",
+  "PricingElementConditionTypes": {
+    "Id": "POItems-26236898"
+  }
+}
+
+
+### VHConditionTypes
+# @name VHConditionTypes_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/VHConditionTypes(ConditionType='5676',SuperordinateDocument='VHConditionTypes-14615676',SuperordinateDocumentItem='VHConditionTypes-14615676')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### POPricingElements
+# @name POPricingElements_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/POPricingElements
+Authorization: Basic {{username}}:{{password}}
+
+
+### POPricingElements
+# @name POPricingElements_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/POPricingElements
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "SuperordinateDocument": "POPricingElements-22574146",
+  "SuperordinateDocumentItem": "POPricingElements-22574146",
+  "PricingDocument": "POPricingElements-22574146",
+  "PricingDocumentItem": "574146",
+  "PricingProcedureStep": "146",
+  "PricingProcedureCounter": "146",
+  "ConditionType": "4146",
+  "ConditionTypeName": "ConditionTypeName-22574146",
+  "ConditionCalculationType": "146",
+  "CndnCalculationTypeName": "dnCalculationTypeName-22574146",
+  "ConditionInactiveReason": "6",
+  "ConditionInactiveReasonName": "ConditionInactiveReasonName-22574146",
+  "ConditionIsForStatistics": true,
+  "ConditionClass": "6",
+  "ConditionClassName": "ConditionClassName-22574146",
+  "ConditionCategory": "6",
+  "ConditionCategoryName": "ConditionCategoryName-22574146",
+  "ConditionControl": "6",
+  "ConditionControlName": "ConditionControlName-22574146",
+  "ConditionOrigin": "6",
+  "ConditionOriginName": "ConditionOriginName-22574146",
+  "ConditionIsManuallyChanged": true,
+  "PricingDate": "gDate-22574146",
+  "ConditionIsGroupCondition": "6",
+  "TaxCode": "46",
+  "TaxCodeName": "TaxCodeName-22574146",
+  "ConditionBaseAmount": 697039159515367,
+  "ConditionBaseQuantity": 431808214184153,
+  "ConditionBaseQuantityUnit": "146",
+  "ConditionBaseValue": 218251775294556.38,
+  "ConditionBaseValueIntlUnit": "74146",
+  "ConditionBaseValueUnit": "74146",
+  "ConditionRateAmount": 48.367469325,
+  "ConditionRateValueIntlUnit": "74146",
+  "ConditionCurrency": "74146",
+  "ConditionRateQuantity": 7.011950972,
+  "ConditionRateQuantityUnit": "146",
+  "ConditionQuantity": 36986,
+  "ConditionQuantityUnit": "146",
+  "ConditionRateValue": 60.580394618,
+  "ConditionRateValueUnit": "74146",
+  "ConditionAmount": 5505627089.728,
+  "TransactionCurrency": "74146",
+  "ConditionRoundingOffDiff": 903.179,
+  "CompanyCodeCurrency": "74146",
+  "PriceDetnExchangeRate": "ate-22574146",
+  "ExchangeRateDate": "2007-12-11T00:00:00.000Z",
+  "ConditionRateValue_fc": 81,
+  "ConditionRateValueUnit_fc": 9,
+  "ConditionCurrency_fc": 15,
+  "ConditionAmount_fc": 5,
+  "ConditionQuantity_fc": 34,
+  "ConditionQuantityUnit_fc": 80,
+  "ConditionIsDeletable": 30,
+  "ConditionType_fc": 41,
+  "PricingScaleBasis": "6",
+  "PricingScaleBasisName": "PricingScaleBasisName-22574146",
+  "PricingScaleType": "6",
+  "PricingScaleTypeName": "PricingScaleTypeName-22574146",
+  "ConditionScaleBaseAmount": 1592554494377.506,
+  "ConditionScaleBaseCurrency": "74146",
+  "ConditionScaleBaseQuantity": 1202663165.442,
+  "ConditionScaleQuantityUnit": "146",
+  "ConditionScaleBaseValue": 892298240925450.4,
+  "CndnScaleBaseValIntlUnit": "74146",
+  "ConditionScaleBaseValUnit": "74146"
+}
+
+
+### POPricingElements
+# @name POPricingElements_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/POPricingElements(SuperordinateDocument='POPricingElements-22574146',SuperordinateDocumentItem='POPricingElements-22574146',PricingDocument='POPricingElements-22574146',PricingDocumentItem='574146',PricingProcedureStep='146',PricingProcedureCounter='146')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "SuperordinateDocument": "POPricingElements-22574146",
+  "SuperordinateDocumentItem": "POPricingElements-22574146",
+  "PricingDocument": "POPricingElements-22574146",
+  "PricingDocumentItem": "574146",
+  "PricingProcedureStep": "146",
+  "PricingProcedureCounter": "146",
+  "ConditionType": "4146",
+  "ConditionTypeName": "ConditionTypeName-22574146",
+  "ConditionCalculationType": "146",
+  "CndnCalculationTypeName": "dnCalculationTypeName-22574146",
+  "ConditionInactiveReason": "6",
+  "ConditionInactiveReasonName": "ConditionInactiveReasonName-22574146",
+  "ConditionIsForStatistics": true,
+  "ConditionClass": "6",
+  "ConditionClassName": "ConditionClassName-22574146",
+  "ConditionCategory": "6",
+  "ConditionCategoryName": "ConditionCategoryName-22574146",
+  "ConditionControl": "6",
+  "ConditionControlName": "ConditionControlName-22574146",
+  "ConditionOrigin": "6",
+  "ConditionOriginName": "ConditionOriginName-22574146",
+  "ConditionIsManuallyChanged": true,
+  "PricingDate": "gDate-22574146",
+  "ConditionIsGroupCondition": "6",
+  "TaxCode": "46",
+  "TaxCodeName": "TaxCodeName-22574146",
+  "ConditionBaseAmount": 697039159515367,
+  "ConditionBaseQuantity": 431808214184153,
+  "ConditionBaseQuantityUnit": "146",
+  "ConditionBaseValue": 218251775294556.38,
+  "ConditionBaseValueIntlUnit": "74146",
+  "ConditionBaseValueUnit": "74146",
+  "ConditionRateAmount": 48.367469325,
+  "ConditionRateValueIntlUnit": "74146",
+  "ConditionCurrency": "74146",
+  "ConditionRateQuantity": 7.011950972,
+  "ConditionRateQuantityUnit": "146",
+  "ConditionQuantity": 36986,
+  "ConditionQuantityUnit": "146",
+  "ConditionRateValue": 60.580394618,
+  "ConditionRateValueUnit": "74146",
+  "ConditionAmount": 5505627089.728,
+  "TransactionCurrency": "74146",
+  "ConditionRoundingOffDiff": 903.179,
+  "CompanyCodeCurrency": "74146",
+  "PriceDetnExchangeRate": "ate-22574146",
+  "ExchangeRateDate": "2007-12-11T00:00:00.000Z",
+  "ConditionRateValue_fc": 81,
+  "ConditionRateValueUnit_fc": 9,
+  "ConditionCurrency_fc": 15,
+  "ConditionAmount_fc": 5,
+  "ConditionQuantity_fc": 34,
+  "ConditionQuantityUnit_fc": 80,
+  "ConditionIsDeletable": 30,
+  "ConditionType_fc": 41,
+  "PricingScaleBasis": "6",
+  "PricingScaleBasisName": "PricingScaleBasisName-22574146",
+  "PricingScaleType": "6",
+  "PricingScaleTypeName": "PricingScaleTypeName-22574146",
+  "ConditionScaleBaseAmount": 1592554494377.506,
+  "ConditionScaleBaseCurrency": "74146",
+  "ConditionScaleBaseQuantity": 1202663165.442,
+  "ConditionScaleQuantityUnit": "146",
+  "ConditionScaleBaseValue": 892298240925450.4,
+  "CndnScaleBaseValIntlUnit": "74146",
+  "ConditionScaleBaseValUnit": "74146"
+}
+
+
+### POPricingElements
+# @name POPricingElements_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/POPricingElements(SuperordinateDocument='POPricingElements-22574146',SuperordinateDocumentItem='POPricingElements-22574146',PricingDocument='POPricingElements-22574146',PricingDocumentItem='574146',PricingProcedureStep='146',PricingProcedureCounter='146')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### DraftAdministratives
+# @name DraftAdministratives_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/DraftAdministratives
+Authorization: Basic {{username}}:{{password}}
+
+
+### DraftAdministratives
+# @name DraftAdministratives_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/DraftAdministratives
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "DraftAdministratives-22070007",
+  "EntityName": "EntityName-22070007",
+  "CreatedAt": "2007-03-27T00:00:00.000Z",
+  "CreatedBy": "dBy-22070007",
+  "LastChangedAt": "2023-10-30T00:00:00.000Z",
+  "LastChangedBy": "dBy-22070007",
+  "ExclusiveSince": "2018-07-02T00:00:00.000Z",
+  "ExclusiveBy": "eBy-22070007"
+}
+
+
+### DraftAdministratives
+# @name DraftAdministratives_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/DraftAdministratives/DraftAdministratives-22070007
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "DraftAdministratives-22070007",
+  "EntityName": "EntityName-22070007",
+  "CreatedAt": "2007-03-27T00:00:00.000Z",
+  "CreatedBy": "dBy-22070007",
+  "LastChangedAt": "2023-10-30T00:00:00.000Z",
+  "LastChangedBy": "dBy-22070007",
+  "ExclusiveSince": "2018-07-02T00:00:00.000Z",
+  "ExclusiveBy": "eBy-22070007"
+}
+
+
+### DraftAdministratives
+# @name DraftAdministratives_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/DraftAdministratives/DraftAdministratives-22070007
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHMaterialGroups
+# @name VHMaterialGroups_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/VHMaterialGroups
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHMaterialGroups
+# @name VHMaterialGroups_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/VHMaterialGroups
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "MaterialGroup": "-15369510",
+  "MaterialGroupName": "alGroupName-15369510"
+}
+
+
+### VHMaterialGroups
+# @name VHMaterialGroups_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/VHMaterialGroups/-15369510
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "MaterialGroup": "-15369510",
+  "MaterialGroupName": "alGroupName-15369510"
+}
+
+
+### VHMaterialGroups
+# @name VHMaterialGroups_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/VHMaterialGroups/-15369510
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHPlants
+# @name VHPlants_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/VHPlants
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHPlants
+# @name VHPlants_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/VHPlants
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHPlants-3667990",
+  "Plant": "7990",
+  "PlantName": "PlantName-3667990",
+  "PurchasingOrganization": "7990",
+  "Material": "Material-3667990",
+  "Cnt": 74
+}
+
+
+### VHPlants
+# @name VHPlants_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/VHPlants/VHPlants-3667990
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHPlants-3667990",
+  "Plant": "7990",
+  "PlantName": "PlantName-3667990",
+  "PurchasingOrganization": "7990",
+  "Material": "Material-3667990",
+  "Cnt": 74
+}
+
+
+### VHPlants
+# @name VHPlants_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/VHPlants/VHPlants-3667990
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHMaterials
+# @name VHMaterials_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/VHMaterials
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHMaterials
+# @name VHMaterials_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/VHMaterials
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Material": "VHMaterials-11906204",
+  "Plant": "6204",
+  "MaterialName": "MaterialName-11906204",
+  "PlantName": "PlantName-11906204",
+  "MaterialGroup": "-11906204",
+  "MaterialGroupName": "alGroupName-11906204"
+}
+
+
+### VHMaterials
+# @name VHMaterials_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/VHMaterials(Material='VHMaterials-11906204',Plant='6204')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Material": "VHMaterials-11906204",
+  "Plant": "6204",
+  "MaterialName": "MaterialName-11906204",
+  "PlantName": "PlantName-11906204",
+  "MaterialGroup": "-11906204",
+  "MaterialGroupName": "alGroupName-11906204"
+}
+
+
+### VHMaterials
+# @name VHMaterials_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/VHMaterials(Material='VHMaterials-11906204',Plant='6204')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHProductTypes
+# @name VHProductTypes_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/VHProductTypes
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHProductTypes
+# @name VHProductTypes_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/VHProductTypes
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHProductTypes-30788421",
+  "ProductType": "ProductType-30788421",
+  "ProductTypeName": "ProductTypeName-30788421"
+}
+
+
+### VHProductTypes
+# @name VHProductTypes_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/VHProductTypes/VHProductTypes-30788421
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHProductTypes-30788421",
+  "ProductType": "ProductType-30788421",
+  "ProductTypeName": "ProductTypeName-30788421"
+}
+
+
+### VHProductTypes
+# @name VHProductTypes_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/VHProductTypes/VHProductTypes-30788421
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHIncotermsVersions
+# @name VHIncotermsVersions_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/VHIncotermsVersions
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHIncotermsVersions
+# @name VHIncotermsVersions_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/VHIncotermsVersions
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "IncotermsVersion": "3913",
+  "IncotermsVersionName": "IncotermsVersionName-7573913"
+}
+
+
+### VHIncotermsVersions
+# @name VHIncotermsVersions_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/VHIncotermsVersions/3913
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "IncotermsVersion": "3913",
+  "IncotermsVersionName": "IncotermsVersionName-7573913"
+}
+
+
+### VHIncotermsVersions
+# @name VHIncotermsVersions_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/VHIncotermsVersions/3913
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHServicePerformers
+# @name VHServicePerformers_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/VHServicePerformers
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHServicePerformers
+# @name VHServicePerformers_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/VHServicePerformers
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHServicePerformers-2174826",
+  "ServicePerformer": "er-2174826",
+  "ServicePerformerName": "ServicePerformerName-2174826",
+  "FirstName": "FirstName-2174826",
+  "LastName": "LastName-2174826",
+  "Supplier": "er-2174826",
+  "SupplierName": "SupplierName-2174826"
+}
+
+
+### VHServicePerformers
+# @name VHServicePerformers_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/VHServicePerformers/VHServicePerformers-2174826
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHServicePerformers-2174826",
+  "ServicePerformer": "er-2174826",
+  "ServicePerformerName": "ServicePerformerName-2174826",
+  "FirstName": "FirstName-2174826",
+  "LastName": "LastName-2174826",
+  "Supplier": "er-2174826",
+  "SupplierName": "SupplierName-2174826"
+}
+
+
+### VHServicePerformers
+# @name VHServicePerformers_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/VHServicePerformers/VHServicePerformers-2174826
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHStorageLocations
+# @name VHStorageLocations_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/VHStorageLocations
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHStorageLocations
+# @name VHStorageLocations_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/VHStorageLocations
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHStorageLocations-10538080",
+  "Plant": "8080",
+  "StorageLocation": "8080",
+  "StorageLocationName": "ionName-10538080",
+  "Cnt": 46
+}
+
+
+### VHStorageLocations
+# @name VHStorageLocations_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/VHStorageLocations/VHStorageLocations-10538080
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHStorageLocations-10538080",
+  "Plant": "8080",
+  "StorageLocation": "8080",
+  "StorageLocationName": "ionName-10538080",
+  "Cnt": 46
+}
+
+
+### VHStorageLocations
+# @name VHStorageLocations_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/VHStorageLocations/VHStorageLocations-10538080
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### UserDetails
+# @name UserDetails_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/UserDetails
+Authorization: Basic {{username}}:{{password}}
+
+
+### UserDetails
+# @name UserDetails_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/UserDetails
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "User": "ils-26951019",
+  "PurchaseOrder": "s-26951019",
+  "UserFullName": "UserFullName-26951019",
+  "UserMobile": "UserMobile-26951019",
+  "UserPhone": "UserPhone-26951019",
+  "UserEmail": "UserEmail-26951019",
+  "UserCompany": "UserCompany-26951019",
+  "UserCompanyPostCode": "e-26951019",
+  "UserCompanyCity": "UserCompanyCity-26951019",
+  "UserCompanyStreet": "UserCompanyStreet-26951019",
+  "UserCompanyHousenumber": "r-26951019",
+  "UserCompanyRegion": "019",
+  "UserCompanyCountry": "019",
+  "UserDepartment": "UserDepartment-26951019"
+}
+
+
+### UserDetails
+# @name UserDetails_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/UserDetails(User='ils-26951019',PurchaseOrder='s-26951019')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "User": "ils-26951019",
+  "PurchaseOrder": "s-26951019",
+  "UserFullName": "UserFullName-26951019",
+  "UserMobile": "UserMobile-26951019",
+  "UserPhone": "UserPhone-26951019",
+  "UserEmail": "UserEmail-26951019",
+  "UserCompany": "UserCompany-26951019",
+  "UserCompanyPostCode": "e-26951019",
+  "UserCompanyCity": "UserCompanyCity-26951019",
+  "UserCompanyStreet": "UserCompanyStreet-26951019",
+  "UserCompanyHousenumber": "r-26951019",
+  "UserCompanyRegion": "019",
+  "UserCompanyCountry": "019",
+  "UserDepartment": "UserDepartment-26951019"
+}
+
+
+### UserDetails
+# @name UserDetails_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/UserDetails(User='ils-26951019',PurchaseOrder='s-26951019')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHInforecords
+# @name VHInforecords_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/VHInforecords
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHInforecords
+# @name VHInforecords_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/VHInforecords
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingInforecord": "s-15013810",
+  "PurchasingOrganization": "3810",
+  "PurchasingInforecordCategory": "0",
+  "Plant": "3810",
+  "Supplier": "r-15013810",
+  "SupplierName": "SupplierName-15013810",
+  "PurchasingOrganizationName": "izationName-15013810",
+  "PlantName": "PlantName-15013810",
+  "Material": "Material-15013810",
+  "MaterialName": "MaterialName-15013810",
+  "Materialgroup": "-15013810"
+}
+
+
+### VHInforecords
+# @name VHInforecords_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/VHInforecords(PurchasingInforecord='s-15013810',PurchasingOrganization='3810',PurchasingInforecordCategory='0',Plant='3810')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingInforecord": "s-15013810",
+  "PurchasingOrganization": "3810",
+  "PurchasingInforecordCategory": "0",
+  "Plant": "3810",
+  "Supplier": "r-15013810",
+  "SupplierName": "SupplierName-15013810",
+  "PurchasingOrganizationName": "izationName-15013810",
+  "PlantName": "PlantName-15013810",
+  "Material": "Material-15013810",
+  "MaterialName": "MaterialName-15013810",
+  "Materialgroup": "-15013810"
+}
+
+
+### VHInforecords
+# @name VHInforecords_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/VHInforecords(PurchasingInforecord='s-15013810',PurchasingOrganization='3810',PurchasingInforecordCategory='0',Plant='3810')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### POCreateRefDocs
+# @name POCreateRefDocs_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/POCreateRefDocs
+Authorization: Basic {{username}}:{{password}}
+
+
+### POCreateRefDocs
+# @name POCreateRefDocs_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/POCreateRefDocs
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "POCreateRefDocs-5754885",
+  "PurchaseOrder": "er-5754885",
+  "PurchaseOrderItem": "54885",
+  "PurchasingDocumentCategory": "5",
+  "PurchasingInfoRecord": "rd-5754885",
+  "PurchasingInfoRecordCategory": "5",
+  "Material": "Material-5754885",
+  "MaterialName": "MaterialName-5754885",
+  "MaterialGroup": "p-5754885",
+  "MaterialGroupName": "ialGroupName-5754885",
+  "Supplier": "er-5754885",
+  "SupplierName": "SupplierName-5754885",
+  "PurchasingDocumentType": "4885",
+  "PurchasingDocumentItemText": "PurchasingDocumentItemText-5754885",
+  "PurchasingDocumentItemQuantity": 1890156289370570,
+  "PurchaseOrderItemQuantityUnit": "885",
+  "PurgDocNetPriceAmount": 7791840548201486,
+  "IsDeleted": "5",
+  "Currency": "54885",
+  "PriceUnit": 41595,
+  "PurchaseOrderPriceUnit": "885",
+  "PurchaseOrderPriceUnitName": "haseOrderPriceUnitName-5754885",
+  "Plant": "4885",
+  "PlantName": "PlantName-5754885",
+  "PurchasingOrganization": "4885",
+  "PurchasingGroup": "885",
+  "PurchasingGroupName": "gGroupName-5754885",
+  "CompanyCode": "4885",
+  "WBSElementInternalID": "-5754885",
+  "CustomerProjectName": "CustomerProjectName-5754885",
+  "CostCenter": "er-5754885",
+  "CostCenterName": "stCenterName-5754885",
+  "ControllingArea": "4885",
+  "SalesOrder": "er-5754885",
+  "SalesOrderItem": "754885",
+  "GLAccount": "nt-5754885",
+  "GLAccountName": "LAccountName-5754885",
+  "ServicePerformer": "er-5754885",
+  "ServicePerformerName": "ServicePerformerName-5754885",
+  "Cnt": 16
+}
+
+
+### POCreateRefDocs
+# @name POCreateRefDocs_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/POCreateRefDocs/POCreateRefDocs-5754885
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "POCreateRefDocs-5754885",
+  "PurchaseOrder": "er-5754885",
+  "PurchaseOrderItem": "54885",
+  "PurchasingDocumentCategory": "5",
+  "PurchasingInfoRecord": "rd-5754885",
+  "PurchasingInfoRecordCategory": "5",
+  "Material": "Material-5754885",
+  "MaterialName": "MaterialName-5754885",
+  "MaterialGroup": "p-5754885",
+  "MaterialGroupName": "ialGroupName-5754885",
+  "Supplier": "er-5754885",
+  "SupplierName": "SupplierName-5754885",
+  "PurchasingDocumentType": "4885",
+  "PurchasingDocumentItemText": "PurchasingDocumentItemText-5754885",
+  "PurchasingDocumentItemQuantity": 1890156289370570,
+  "PurchaseOrderItemQuantityUnit": "885",
+  "PurgDocNetPriceAmount": 7791840548201486,
+  "IsDeleted": "5",
+  "Currency": "54885",
+  "PriceUnit": 41595,
+  "PurchaseOrderPriceUnit": "885",
+  "PurchaseOrderPriceUnitName": "haseOrderPriceUnitName-5754885",
+  "Plant": "4885",
+  "PlantName": "PlantName-5754885",
+  "PurchasingOrganization": "4885",
+  "PurchasingGroup": "885",
+  "PurchasingGroupName": "gGroupName-5754885",
+  "CompanyCode": "4885",
+  "WBSElementInternalID": "-5754885",
+  "CustomerProjectName": "CustomerProjectName-5754885",
+  "CostCenter": "er-5754885",
+  "CostCenterName": "stCenterName-5754885",
+  "ControllingArea": "4885",
+  "SalesOrder": "er-5754885",
+  "SalesOrderItem": "754885",
+  "GLAccount": "nt-5754885",
+  "GLAccountName": "LAccountName-5754885",
+  "ServicePerformer": "er-5754885",
+  "ServicePerformerName": "ServicePerformerName-5754885",
+  "Cnt": 16
+}
+
+
+### POCreateRefDocs
+# @name POCreateRefDocs_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/POCreateRefDocs/POCreateRefDocs-5754885
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHSalesOrderItems
+# @name VHSalesOrderItems_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/VHSalesOrderItems
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHSalesOrderItems
+# @name VHSalesOrderItems_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/VHSalesOrderItems
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHSalesOrderItems-24447211",
+  "SalesOrder": "r-24447211",
+  "SalesOrderItem": "447211",
+  "SalesOrderCreatedByUser": "ser-24447211",
+  "Material": "Material-24447211",
+  "ProductionPlant": "7211",
+  "SalesOrderItemText": "SalesOrderItemText-24447211",
+  "SalesOrderSoldToParty": "y-24447211",
+  "SalesOrderSalesOrganization": "7211",
+  "SalesOrderDistributionChannel": "11",
+  "SalesOrderOrganizationDivision": "11",
+  "SalesGroup": "211",
+  "SalesOffice": "7211",
+  "Cnt": 27
+}
+
+
+### VHSalesOrderItems
+# @name VHSalesOrderItems_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/VHSalesOrderItems/VHSalesOrderItems-24447211
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHSalesOrderItems-24447211",
+  "SalesOrder": "r-24447211",
+  "SalesOrderItem": "447211",
+  "SalesOrderCreatedByUser": "ser-24447211",
+  "Material": "Material-24447211",
+  "ProductionPlant": "7211",
+  "SalesOrderItemText": "SalesOrderItemText-24447211",
+  "SalesOrderSoldToParty": "y-24447211",
+  "SalesOrderSalesOrganization": "7211",
+  "SalesOrderDistributionChannel": "11",
+  "SalesOrderOrganizationDivision": "11",
+  "SalesGroup": "211",
+  "SalesOffice": "7211",
+  "Cnt": 27
+}
+
+
+### VHSalesOrderItems
+# @name VHSalesOrderItems_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/VHSalesOrderItems/VHSalesOrderItems-24447211
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### F4CostCenters
+# @name F4CostCenters_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/F4CostCenters
+Authorization: Basic {{username}}:{{password}}
+
+
+### F4CostCenters
+# @name F4CostCenters_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/F4CostCenters
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "CostCenter": "s-25497781",
+  "ControllingArea": "7781",
+  "CompanyCode": "7781",
+  "CostCenterCategory": "1",
+  "PersonResponsible": "Responsible-25497781",
+  "UserResponsible": "ble-25497781",
+  "CostCenterName": "tCenterName-25497781",
+  "Language": "1",
+  "ValidFrom": "2017-12-23T00:00:00.000Z",
+  "ValidTo": "2023-12-03T00:00:00.000Z"
+}
+
+
+### F4CostCenters
+# @name F4CostCenters_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/F4CostCenters(CostCenter='s-25497781',ControllingArea='7781')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "CostCenter": "s-25497781",
+  "ControllingArea": "7781",
+  "CompanyCode": "7781",
+  "CostCenterCategory": "1",
+  "PersonResponsible": "Responsible-25497781",
+  "UserResponsible": "ble-25497781",
+  "CostCenterName": "tCenterName-25497781",
+  "Language": "1",
+  "ValidFrom": "2017-12-23T00:00:00.000Z",
+  "ValidTo": "2023-12-03T00:00:00.000Z"
+}
+
+
+### F4CostCenters
+# @name F4CostCenters_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/F4CostCenters(CostCenter='s-25497781',ControllingArea='7781')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### F4GeneralLedgerAccounts
+# @name F4GeneralLedgerAccounts_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/F4GeneralLedgerAccounts
+Authorization: Basic {{username}}:{{password}}
+
+
+### F4GeneralLedgerAccounts
+# @name F4GeneralLedgerAccounts_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/F4GeneralLedgerAccounts
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "CompanyCode": "9008",
+  "ChartOfAccounts": "9008",
+  "ReconciliationID": "8",
+  "GroupAccountNumber": "er-2729008",
+  "AlternativeAccountNumber": "er-2729008",
+  "GLAccountName": "LAccountName-2729008",
+  "GLAccount": "nt-2729008",
+  "GeneralLedgerAccountDescription": "GeneralLedgerAccountDescription-2729008"
+}
+
+
+### F4GeneralLedgerAccounts
+# @name F4GeneralLedgerAccounts_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/F4GeneralLedgerAccounts(CompanyCode='9008',ChartOfAccounts='9008')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "CompanyCode": "9008",
+  "ChartOfAccounts": "9008",
+  "ReconciliationID": "8",
+  "GroupAccountNumber": "er-2729008",
+  "AlternativeAccountNumber": "er-2729008",
+  "GLAccountName": "LAccountName-2729008",
+  "GLAccount": "nt-2729008",
+  "GeneralLedgerAccountDescription": "GeneralLedgerAccountDescription-2729008"
+}
+
+
+### F4GeneralLedgerAccounts
+# @name F4GeneralLedgerAccounts_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/F4GeneralLedgerAccounts(CompanyCode='9008',ChartOfAccounts='9008')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### F4TaxJurisdictions
+# @name F4TaxJurisdictions_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/F4TaxJurisdictions
+Authorization: Basic {{username}}:{{password}}
+
+
+### F4TaxJurisdictions
+# @name F4TaxJurisdictions_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/F4TaxJurisdictions
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "TaxJurisdictionCalcProcedure": "191043",
+  "TaxJurisdiction": "ctions-21191043",
+  "TaxJurisdictionName": "TaxJurisdictionName-21191043"
+}
+
+
+### F4TaxJurisdictions
+# @name F4TaxJurisdictions_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/F4TaxJurisdictions(TaxJurisdictionCalcProcedure='191043',TaxJurisdiction='ctions-21191043')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "TaxJurisdictionCalcProcedure": "191043",
+  "TaxJurisdiction": "ctions-21191043",
+  "TaxJurisdictionName": "TaxJurisdictionName-21191043"
+}
+
+
+### F4TaxJurisdictions
+# @name F4TaxJurisdictions_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/F4TaxJurisdictions(TaxJurisdictionCalcProcedure='191043',TaxJurisdiction='ctions-21191043')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHWBSElements
+# @name VHWBSElements_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/VHWBSElements
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHWBSElements
+# @name VHWBSElements_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/VHWBSElements
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "WBSElement": "VHWBSElements-25449745",
+  "PurchasingOrganization": "9745",
+  "WBSElementInternalID": "ementInternalID-25449745",
+  "CustomerProjectName": "CustomerProjectName-25449745",
+  "CompanyCode": "9745",
+  "CustProjWorkPackageName": "CustProjWorkPackageName-25449745"
+}
+
+
+### VHWBSElements
+# @name VHWBSElements_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/VHWBSElements(WBSElement='VHWBSElements-25449745',PurchasingOrganization='9745')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "WBSElement": "VHWBSElements-25449745",
+  "PurchasingOrganization": "9745",
+  "WBSElementInternalID": "ementInternalID-25449745",
+  "CustomerProjectName": "CustomerProjectName-25449745",
+  "CompanyCode": "9745",
+  "CustProjWorkPackageName": "CustProjWorkPackageName-25449745"
+}
+
+
+### VHWBSElements
+# @name VHWBSElements_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/VHWBSElements(WBSElement='VHWBSElements-25449745',PurchasingOrganization='9745')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHPOCreateRefDocs
+# @name VHPOCreateRefDocs_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/VHPOCreateRefDocs
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHPOCreateRefDocs
+# @name VHPOCreateRefDocs_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/VHPOCreateRefDocs
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHPOCreateRefDocs-8661629",
+  "PurchaseOrder": "er-8661629",
+  "PurchaseOrderItem": "61629",
+  "PurchasingDocumentCategory": "9",
+  "PurchasingInfoRecord": "rd-8661629",
+  "PurchasingInfoRecordCategory": "9",
+  "Material": "Material-8661629",
+  "MaterialName": "MaterialName-8661629",
+  "MaterialGroup": "p-8661629",
+  "MaterialGroupName": "ialGroupName-8661629",
+  "Supplier": "er-8661629",
+  "SupplierName": "SupplierName-8661629",
+  "SupplierAddressCountry": "629",
+  "SupplierAddressCountryName": "SupplierAddressCountryName-8661629",
+  "SupplierAddressCity": "SupplierAddressCity-8661629",
+  "PurchasingDocumentItemText": "PurchasingDocumentItemText-8661629",
+  "PurchasingDocumentItemQuantity": 1410305572171406,
+  "PurchaseOrderItemQuantityUnit": "629",
+  "PurgDocNetPriceAmount": 7780782372753797,
+  "IsDeleted": "9",
+  "Currency": "61629",
+  "PriceUnit": 839,
+  "PurchaseOrderPriceUnit": "629",
+  "PurchaseOrderPriceUnitName": "haseOrderPriceUnitName-8661629",
+  "Plant": "1629",
+  "PlantName": "PlantName-8661629",
+  "PurchasingOrganization": "1629",
+  "PurchasingOrganizationName": "nizationName-8661629",
+  "PurchasingGroup": "629",
+  "PurchasingGroupName": "gGroupName-8661629",
+  "CompanyCode": "1629",
+  "CompanyCodeName": "CompanyCodeName-8661629",
+  "WBSElementInternalID": "-8661629",
+  "CustomerProjectName": "CustomerProjectName-8661629",
+  "CostCenter": "er-8661629",
+  "CostCenterName": "stCenterName-8661629",
+  "ControllingArea": "1629",
+  "SalesOrder": "er-8661629",
+  "SalesOrderItem": "661629",
+  "SalesOrderCreatedByUser": "User-8661629",
+  "SalesOrderSoldToParty": "ty-8661629",
+  "SalesOrderSalesOrganization": "1629",
+  "SalesOrderDistributionChannel": "29",
+  "SalesOrderOrganizationDivision": "29",
+  "ServicePerformer": "er-8661629",
+  "ServicePerformerName": "ServicePerformerName-8661629",
+  "Cnt": 12
+}
+
+
+### VHPOCreateRefDocs
+# @name VHPOCreateRefDocs_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/VHPOCreateRefDocs/VHPOCreateRefDocs-8661629
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHPOCreateRefDocs-8661629",
+  "PurchaseOrder": "er-8661629",
+  "PurchaseOrderItem": "61629",
+  "PurchasingDocumentCategory": "9",
+  "PurchasingInfoRecord": "rd-8661629",
+  "PurchasingInfoRecordCategory": "9",
+  "Material": "Material-8661629",
+  "MaterialName": "MaterialName-8661629",
+  "MaterialGroup": "p-8661629",
+  "MaterialGroupName": "ialGroupName-8661629",
+  "Supplier": "er-8661629",
+  "SupplierName": "SupplierName-8661629",
+  "SupplierAddressCountry": "629",
+  "SupplierAddressCountryName": "SupplierAddressCountryName-8661629",
+  "SupplierAddressCity": "SupplierAddressCity-8661629",
+  "PurchasingDocumentItemText": "PurchasingDocumentItemText-8661629",
+  "PurchasingDocumentItemQuantity": 1410305572171406,
+  "PurchaseOrderItemQuantityUnit": "629",
+  "PurgDocNetPriceAmount": 7780782372753797,
+  "IsDeleted": "9",
+  "Currency": "61629",
+  "PriceUnit": 839,
+  "PurchaseOrderPriceUnit": "629",
+  "PurchaseOrderPriceUnitName": "haseOrderPriceUnitName-8661629",
+  "Plant": "1629",
+  "PlantName": "PlantName-8661629",
+  "PurchasingOrganization": "1629",
+  "PurchasingOrganizationName": "nizationName-8661629",
+  "PurchasingGroup": "629",
+  "PurchasingGroupName": "gGroupName-8661629",
+  "CompanyCode": "1629",
+  "CompanyCodeName": "CompanyCodeName-8661629",
+  "WBSElementInternalID": "-8661629",
+  "CustomerProjectName": "CustomerProjectName-8661629",
+  "CostCenter": "er-8661629",
+  "CostCenterName": "stCenterName-8661629",
+  "ControllingArea": "1629",
+  "SalesOrder": "er-8661629",
+  "SalesOrderItem": "661629",
+  "SalesOrderCreatedByUser": "User-8661629",
+  "SalesOrderSoldToParty": "ty-8661629",
+  "SalesOrderSalesOrganization": "1629",
+  "SalesOrderDistributionChannel": "29",
+  "SalesOrderOrganizationDivision": "29",
+  "ServicePerformer": "er-8661629",
+  "ServicePerformerName": "ServicePerformerName-8661629",
+  "Cnt": 12
+}
+
+
+### VHPOCreateRefDocs
+# @name VHPOCreateRefDocs_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/VHPOCreateRefDocs/VHPOCreateRefDocs-8661629
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHAcctAssgmtCategories
+# @name VHAcctAssgmtCategories_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/VHAcctAssgmtCategories
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHAcctAssgmtCategories
+# @name VHAcctAssgmtCategories_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/VHAcctAssgmtCategories
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "AccountAssignmentCategory": "7",
+  "AcctAssignmentCategoryName": "ategoryName-12135387"
+}
+
+
+### VHAcctAssgmtCategories
+# @name VHAcctAssgmtCategories_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/VHAcctAssgmtCategories/7
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "AccountAssignmentCategory": "7",
+  "AcctAssignmentCategoryName": "ategoryName-12135387"
+}
+
+
+### VHAcctAssgmtCategories
+# @name VHAcctAssgmtCategories_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/VHAcctAssgmtCategories/7
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHItemCategories
+# @name VHItemCategories_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/VHItemCategories
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHItemCategories
+# @name VHItemCategories_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/VHItemCategories
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHItemCategories-6829228",
+  "PurchasingDocumentItemCategory": "8",
+  "PurgDocItemCategoryName": "CategoryName-6829228",
+  "PurgDocExternalItemCategory": "8"
+}
+
+
+### VHItemCategories
+# @name VHItemCategories_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/VHItemCategories/VHItemCategories-6829228
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHItemCategories-6829228",
+  "PurchasingDocumentItemCategory": "8",
+  "PurgDocItemCategoryName": "CategoryName-6829228",
+  "PurgDocExternalItemCategory": "8"
+}
+
+
+### VHItemCategories
+# @name VHItemCategories_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/VHItemCategories/VHItemCategories-6829228
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### TaxJurisdictionSearchHelps
+# @name TaxJurisdictionSearchHelps_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/TaxJurisdictionSearchHelps
+Authorization: Basic {{username}}:{{password}}
+
+
+### TaxJurisdictionSearchHelps
+# @name TaxJurisdictionSearchHelps_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/TaxJurisdictionSearchHelps
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "TaxJurisdiction": "hHelps-12009818",
+  "Country": "818",
+  "Region": "818",
+  "ZipCode": "e-12009818",
+  "City": "City-12009818",
+  "County": "County-12009818"
+}
+
+
+### TaxJurisdictionSearchHelps
+# @name TaxJurisdictionSearchHelps_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/TaxJurisdictionSearchHelps/hHelps-12009818
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "TaxJurisdiction": "hHelps-12009818",
+  "Country": "818",
+  "Region": "818",
+  "ZipCode": "e-12009818",
+  "City": "City-12009818",
+  "County": "County-12009818"
+}
+
+
+### TaxJurisdictionSearchHelps
+# @name TaxJurisdictionSearchHelps_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/TaxJurisdictionSearchHelps/hHelps-12009818
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHCustomers
+# @name VHCustomers_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/VHCustomers
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHCustomers
+# @name VHCustomers_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/VHCustomers
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Customer": "s-15655951",
+  "CustomerName": "CustomerName-15655951"
+}
+
+
+### VHCustomers
+# @name VHCustomers_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/VHCustomers/s-15655951
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Customer": "s-15655951",
+  "CustomerName": "CustomerName-15655951"
+}
+
+
+### VHCustomers
+# @name VHCustomers_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/VHCustomers/s-15655951
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHConditionRateValueUnits
+# @name VHConditionRateValueUnits_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/VHConditionRateValueUnits
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHConditionRateValueUnits
+# @name VHConditionRateValueUnits_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/VHConditionRateValueUnits
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ConditionCalculationType": "224",
+  "ConditionRateValueUnit": "61224",
+  "ConditionRateValueUnitName": "ConditionRateValueUnitName-7261224"
+}
+
+
+### VHConditionRateValueUnits
+# @name VHConditionRateValueUnits_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/VHConditionRateValueUnits(ConditionCalculationType='224',ConditionRateValueUnit='61224')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ConditionCalculationType": "224",
+  "ConditionRateValueUnit": "61224",
+  "ConditionRateValueUnitName": "ConditionRateValueUnitName-7261224"
+}
+
+
+### VHConditionRateValueUnits
+# @name VHConditionRateValueUnits_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/VHConditionRateValueUnits(ConditionCalculationType='224',ConditionRateValueUnit='61224')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__Currencies
+# @name SAP__Currencies_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/SAP__Currencies
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__Currencies
+# @name SAP__Currencies_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/SAP__Currencies
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "CurrencyCode": "21411",
+  "ISOCode": "411",
+  "Text": "Text-6821411",
+  "DecimalPlaces": 23
+}
+
+
+### SAP__Currencies
+# @name SAP__Currencies_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/SAP__Currencies/21411
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "CurrencyCode": "21411",
+  "ISOCode": "411",
+  "Text": "Text-6821411",
+  "DecimalPlaces": 23
+}
+
+
+### SAP__Currencies
+# @name SAP__Currencies_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/SAP__Currencies/21411
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__UnitsOfMeasure
+# @name SAP__UnitsOfMeasure_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/SAP__UnitsOfMeasure
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__UnitsOfMeasure
+# @name SAP__UnitsOfMeasure_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/SAP__UnitsOfMeasure
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "UnitCode": "051",
+  "ISOCode": "051",
+  "ExternalCode": "051",
+  "Text": "Text-13275051",
+  "DecimalPlaces": 2
+}
+
+
+### SAP__UnitsOfMeasure
+# @name SAP__UnitsOfMeasure_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/SAP__UnitsOfMeasure/051
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "UnitCode": "051",
+  "ISOCode": "051",
+  "ExternalCode": "051",
+  "Text": "Text-13275051",
+  "DecimalPlaces": 2
+}
+
+
+### SAP__UnitsOfMeasure
+# @name SAP__UnitsOfMeasure_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/SAP__UnitsOfMeasure/051
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__MyDocumentDescriptions
+# @name SAP__MyDocumentDescriptions_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/SAP__MyDocumentDescriptions
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__MyDocumentDescriptions
+# @name SAP__MyDocumentDescriptions_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/SAP__MyDocumentDescriptions
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "22901570-9931-40c6-8942-06e47cc199c0",
+  "CreatedBy": "edBy-2290157",
+  "CreatedAt": "2022-06-27T00:00:00.000Z",
+  "FileName": "FileName-2290157",
+  "Title": "Title-2290157",
+  "Format": {
+    "Id": "10537511-6d6c-4a1a-b615-653d00ca235d"
+  },
+  "Signature": {
+    "Id": "82806100-939f-4a01-9265-d39dccc59dd8"
+  },
+  "PDFStandard": {
+    "Id": "24770973-83fa-4bbf-a50a-58347bcf5cf6"
+  },
+  "Hierarchy": {
+    "Id": "13095284-47da-475f-af76-927c830aee7f"
+  },
+  "Header": {
+    "Id": "18898683-7947-4479-b5a1-eb024728d42f"
+  },
+  "Footer": {
+    "Id": "14139638-fab5-4dfa-bc17-bd0948328c44"
+  }
+}
+
+
+### SAP__MyDocumentDescriptions
+# @name SAP__MyDocumentDescriptions_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/SAP__MyDocumentDescriptions/22901570-9931-40c6-8942-06e47cc199c0
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "22901570-9931-40c6-8942-06e47cc199c0",
+  "CreatedBy": "edBy-2290157",
+  "CreatedAt": "2022-06-27T00:00:00.000Z",
+  "FileName": "FileName-2290157",
+  "Title": "Title-2290157",
+  "Format": {
+    "Id": "10537511-6d6c-4a1a-b615-653d00ca235d"
+  },
+  "Signature": {
+    "Id": "82806100-939f-4a01-9265-d39dccc59dd8"
+  },
+  "PDFStandard": {
+    "Id": "24770973-83fa-4bbf-a50a-58347bcf5cf6"
+  },
+  "Hierarchy": {
+    "Id": "13095284-47da-475f-af76-927c830aee7f"
+  },
+  "Header": {
+    "Id": "18898683-7947-4479-b5a1-eb024728d42f"
+  },
+  "Footer": {
+    "Id": "14139638-fab5-4dfa-bc17-bd0948328c44"
+  }
+}
+
+
+### SAP__MyDocumentDescriptions
+# @name SAP__MyDocumentDescriptions_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/SAP__MyDocumentDescriptions/22901570-9931-40c6-8942-06e47cc199c0
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__FormatSet
+# @name SAP__FormatSet_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/SAP__FormatSet
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__FormatSet
+# @name SAP__FormatSet_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/SAP__FormatSet
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "10537511-6d6c-4a1a-b615-653d00ca235d",
+  "FitToPage": {
+    "ErrorRecoveryBehavior": "10537511",
+    "IsEnabled": false,
+    "MinimumFontSize": 6
+  },
+  "FontSize": 50,
+  "Orientation": "n-10537511",
+  "PaperSize": "e-10537511",
+  "BorderSize": 14,
+  "MarginSize": 49,
+  "FontName": "FontName-10537511",
+  "Padding": 32
+}
+
+
+### SAP__FormatSet
+# @name SAP__FormatSet_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/SAP__FormatSet/10537511-6d6c-4a1a-b615-653d00ca235d
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "10537511-6d6c-4a1a-b615-653d00ca235d",
+  "FitToPage": {
+    "ErrorRecoveryBehavior": "10537511",
+    "IsEnabled": false,
+    "MinimumFontSize": 6
+  },
+  "FontSize": 50,
+  "Orientation": "n-10537511",
+  "PaperSize": "e-10537511",
+  "BorderSize": 14,
+  "MarginSize": 49,
+  "FontName": "FontName-10537511",
+  "Padding": 32
+}
+
+
+### SAP__FormatSet
+# @name SAP__FormatSet_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/SAP__FormatSet/10537511-6d6c-4a1a-b615-653d00ca235d
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__TableColumnsSet
+# @name SAP__TableColumnsSet_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/SAP__TableColumnsSet
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__TableColumnsSet
+# @name SAP__TableColumnsSet_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/SAP__TableColumnsSet
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "31276457-bf7e-4ec7-a459-8215323806ab",
+  "Name": "SAP__TableColumnsSet-31276457",
+  "Header": "SAP__TableColumnsSet-31276457",
+  "HorizontalAlignment": "t-31276457"
+}
+
+
+### SAP__TableColumnsSet
+# @name SAP__TableColumnsSet_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/SAP__TableColumnsSet(Id=31276457-bf7e-4ec7-a459-8215323806ab,Name='SAP__TableColumnsSet-31276457',Header='SAP__TableColumnsSet-31276457')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "31276457-bf7e-4ec7-a459-8215323806ab",
+  "Name": "SAP__TableColumnsSet-31276457",
+  "Header": "SAP__TableColumnsSet-31276457",
+  "HorizontalAlignment": "t-31276457"
+}
+
+
+### SAP__TableColumnsSet
+# @name SAP__TableColumnsSet_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/SAP__TableColumnsSet(Id=31276457-bf7e-4ec7-a459-8215323806ab,Name='SAP__TableColumnsSet-31276457',Header='SAP__TableColumnsSet-31276457')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__CoverPageSet
+# @name SAP__CoverPageSet_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/SAP__CoverPageSet
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__CoverPageSet
+# @name SAP__CoverPageSet_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/SAP__CoverPageSet
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Title": "SAP__CoverPageSet-28064709",
+  "Id": "28064709-bcf9-4bb0-9a25-de3325444920",
+  "Name": "SAP__CoverPageSet-28064709",
+  "Value": "Value-28064709"
+}
+
+
+### SAP__CoverPageSet
+# @name SAP__CoverPageSet_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/SAP__CoverPageSet(Title='SAP__CoverPageSet-28064709',Id=28064709-bcf9-4bb0-9a25-de3325444920,Name='SAP__CoverPageSet-28064709')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Title": "SAP__CoverPageSet-28064709",
+  "Id": "28064709-bcf9-4bb0-9a25-de3325444920",
+  "Name": "SAP__CoverPageSet-28064709",
+  "Value": "Value-28064709"
+}
+
+
+### SAP__CoverPageSet
+# @name SAP__CoverPageSet_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/SAP__CoverPageSet(Title='SAP__CoverPageSet-28064709',Id=28064709-bcf9-4bb0-9a25-de3325444920,Name='SAP__CoverPageSet-28064709')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__SignatureSet
+# @name SAP__SignatureSet_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/SAP__SignatureSet
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__SignatureSet
+# @name SAP__SignatureSet_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/SAP__SignatureSet
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "82806100-939f-4a01-9265-d39dccc59dd8",
+  "DoSign": true,
+  "Reason": "Reason-8280610"
+}
+
+
+### SAP__SignatureSet
+# @name SAP__SignatureSet_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/SAP__SignatureSet/82806100-939f-4a01-9265-d39dccc59dd8
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "82806100-939f-4a01-9265-d39dccc59dd8",
+  "DoSign": true,
+  "Reason": "Reason-8280610"
+}
+
+
+### SAP__SignatureSet
+# @name SAP__SignatureSet_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/SAP__SignatureSet/82806100-939f-4a01-9265-d39dccc59dd8
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__PDFStandardSet
+# @name SAP__PDFStandardSet_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/SAP__PDFStandardSet
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__PDFStandardSet
+# @name SAP__PDFStandardSet_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/SAP__PDFStandardSet
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "24770973-83fa-4bbf-a50a-58347bcf5cf6",
+  "UsePDFAConformance": false,
+  "DoEnableAccessibility": false
+}
+
+
+### SAP__PDFStandardSet
+# @name SAP__PDFStandardSet_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/SAP__PDFStandardSet/24770973-83fa-4bbf-a50a-58347bcf5cf6
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "24770973-83fa-4bbf-a50a-58347bcf5cf6",
+  "UsePDFAConformance": false,
+  "DoEnableAccessibility": false
+}
+
+
+### SAP__PDFStandardSet
+# @name SAP__PDFStandardSet_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/SAP__PDFStandardSet/24770973-83fa-4bbf-a50a-58347bcf5cf6
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__HierarchySet
+# @name SAP__HierarchySet_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/SAP__HierarchySet
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__HierarchySet
+# @name SAP__HierarchySet_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/SAP__HierarchySet
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "13095284-47da-475f-af76-927c830aee7f",
+  "DistanceFromRootElement": "DistanceFromRootElement-13095284",
+  "DrillStateElement": "DrillStateElement-13095284"
+}
+
+
+### SAP__HierarchySet
+# @name SAP__HierarchySet_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/SAP__HierarchySet/13095284-47da-475f-af76-927c830aee7f
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "13095284-47da-475f-af76-927c830aee7f",
+  "DistanceFromRootElement": "DistanceFromRootElement-13095284",
+  "DrillStateElement": "DrillStateElement-13095284"
+}
+
+
+### SAP__HierarchySet
+# @name SAP__HierarchySet_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/SAP__HierarchySet/13095284-47da-475f-af76-927c830aee7f
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__PDFHeaderSet
+# @name SAP__PDFHeaderSet_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/SAP__PDFHeaderSet
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__PDFHeaderSet
+# @name SAP__PDFHeaderSet_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/SAP__PDFHeaderSet
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "18898683-7947-4479-b5a1-eb024728d42f",
+  "Right": {
+    "Type": "Type-18898683"
+  },
+  "Left": {
+    "Type": "Type-18898683"
+  },
+  "Center": {
+    "Type": "Type-18898683"
+  }
+}
+
+
+### SAP__PDFHeaderSet
+# @name SAP__PDFHeaderSet_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/SAP__PDFHeaderSet/18898683-7947-4479-b5a1-eb024728d42f
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "18898683-7947-4479-b5a1-eb024728d42f",
+  "Right": {
+    "Type": "Type-18898683"
+  },
+  "Left": {
+    "Type": "Type-18898683"
+  },
+  "Center": {
+    "Type": "Type-18898683"
+  }
+}
+
+
+### SAP__PDFHeaderSet
+# @name SAP__PDFHeaderSet_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/SAP__PDFHeaderSet/18898683-7947-4479-b5a1-eb024728d42f
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__PDFFooterSet
+# @name SAP__PDFFooterSet_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/SAP__PDFFooterSet
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__PDFFooterSet
+# @name SAP__PDFFooterSet_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/SAP__PDFFooterSet
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "14139638-fab5-4dfa-bc17-bd0948328c44",
+  "Right": {
+    "Type": "Type-14139638"
+  },
+  "Left": {
+    "Type": "Type-14139638"
+  },
+  "Center": {
+    "Type": "Type-14139638"
+  }
+}
+
+
+### SAP__PDFFooterSet
+# @name SAP__PDFFooterSet_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/SAP__PDFFooterSet/14139638-fab5-4dfa-bc17-bd0948328c44
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "14139638-fab5-4dfa-bc17-bd0948328c44",
+  "Right": {
+    "Type": "Type-14139638"
+  },
+  "Left": {
+    "Type": "Type-14139638"
+  },
+  "Center": {
+    "Type": "Type-14139638"
+  }
+}
+
+
+### SAP__PDFFooterSet
+# @name SAP__PDFFooterSet_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/SAP__PDFFooterSet/14139638-fab5-4dfa-bc17-bd0948328c44
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__ValueHelpSet
+# @name SAP__ValueHelpSet_GET
+GET {{server}}/odata/v4/zmm-pur-po-maintain/SAP__ValueHelpSet
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__ValueHelpSet
+# @name SAP__ValueHelpSet_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/SAP__ValueHelpSet
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "VALUEHELP": "SAP__ValueHelpSet-26882205",
+  "FIELD_VALUE": "E-26882205",
+  "DESCRIPTION": "DESCRIPTION-26882205"
+}
+
+
+### SAP__ValueHelpSet
+# @name SAP__ValueHelpSet_PATCH
+PATCH {{server}}/odata/v4/zmm-pur-po-maintain/SAP__ValueHelpSet/SAP__ValueHelpSet-26882205
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "VALUEHELP": "SAP__ValueHelpSet-26882205",
+  "FIELD_VALUE": "E-26882205",
+  "DESCRIPTION": "DESCRIPTION-26882205"
+}
+
+
+### SAP__ValueHelpSet
+# @name SAP__ValueHelpSet_DELETE
+DELETE {{server}}/odata/v4/zmm-pur-po-maintain/SAP__ValueHelpSet/SAP__ValueHelpSet-26882205
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### Edit
+# @name Edit_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/Edit
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "Id-27164533"
+}
+
+
+### Copy
+# @name Copy_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/Copy
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "Id-18475840"
+}
+
+
+### Prepare
+# @name Prepare_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/Prepare
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "Id-8166726"
+}
+
+
+### POCreateItem
+# @name POCreateItem_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/POCreateItem
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Key": "Key-11059580"
+}
+
+
+### POEdit
+# @name POEdit_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/POEdit
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchaseOrder": "r-24667186"
+}
+
+
+### POActivate
+# @name POActivate_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/POActivate
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Key": "Key-30864045"
+}
+
+
+### POClear
+# @name POClear_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/POClear
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Key": "Key-15611980"
+}
+
+
+### PODelete
+# @name PODelete_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/PODelete
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Key": "Key-22335360"
+}
+
+
+### POCreate
+# @name POCreate_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/POCreate
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{}
+
+
+### POPrepare
+# @name POPrepare_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/POPrepare
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Key": "Key-4449627"
+}
+
+
+### POCreateWithRefInit
+# @name POCreateWithRefInit_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/POCreateWithRefInit
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{}
+
+
+### PODeleteItem
+# @name PODeleteItem_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/PODeleteItem
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Key": "Key-7279272"
+}
+
+
+### POCreateInitCheck
+# @name POCreateInitCheck_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/POCreateInitCheck
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{}
+
+
+### POUndoDeleteItem
+# @name POUndoDeleteItem_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/POUndoDeleteItem
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Key": "Key-11818750"
+}
+
+
+### POEditInitCheck
+# @name POEditInitCheck_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/POEditInitCheck
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchaseOrder": "er-6475913"
+}
+
+
+### POCopy
+# @name POCopy_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/POCopy
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchaseOrder": "r-16162596"
+}
+
+
+### Activate
+# @name Activate_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/Activate
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "Id-13555949"
+}
+
+
+### POCreateWithRefCopyDoc
+# @name POCreateWithRefCopyDoc_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/POCreateWithRefCopyDoc
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchaseOrder": "r-22130753",
+  "PurchaseOrderItem": "30753",
+  "PurchasingInfoRecord": "d-22130753",
+  "PurchasingOrganization": "0753",
+  "PurchasingInfoRecordCategory": "3",
+  "Plant": "0753",
+  "Key": "Key-22130753"
+}
+
+
+### POFeatureCheck
+# @name POFeatureCheck_POST
+POST {{server}}/odata/v4/zmm-pur-po-maintain/POFeatureCheck
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "Id-7732922"
+}

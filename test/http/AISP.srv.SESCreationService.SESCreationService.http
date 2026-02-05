@@ -1,0 +1,1172 @@
+@server=http://localhost:4004
+@username=alice
+@password=
+
+
+### RejectionComments
+# @name RejectionComments_GET
+GET {{server}}/odata/v4/sescreation/RejectionComments
+Authorization: Basic {{username}}:{{password}}
+
+
+### RejectionComments
+# @name RejectionComments_POST
+POST {{server}}/odata/v4/sescreation/RejectionComments
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Serviceentrysheet": "ts-6534167",
+  "CreaDateTime": "2013-02-04T00:00:00.000Z",
+  "CreaUname": "name-6534167",
+  "top_wi_id": "i_id-6534167",
+  "Comments": "Comments-6534167"
+}
+
+
+### RejectionComments
+# @name RejectionComments_PATCH
+PATCH {{server}}/odata/v4/sescreation/RejectionComments/ts-6534167
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Serviceentrysheet": "ts-6534167",
+  "CreaDateTime": "2013-02-04T00:00:00.000Z",
+  "CreaUname": "name-6534167",
+  "top_wi_id": "i_id-6534167",
+  "Comments": "Comments-6534167"
+}
+
+
+### RejectionComments
+# @name RejectionComments_DELETE
+DELETE {{server}}/odata/v4/sescreation/RejectionComments/ts-6534167
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SESHeaders
+# @name SESHeaders_GET
+GET {{server}}/odata/v4/sescreation/SESHeaders
+Authorization: Basic {{username}}:{{password}}
+
+
+### SESHeaders
+# @name SESHeaders_POST
+POST {{server}}/odata/v4/sescreation/SESHeaders
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingDocument": "s-26788288",
+  "PurchasingDocumentCategory": "8",
+  "PurchasingDocumentType": "8288",
+  "POType": "-26788288",
+  "TotalOrderQty": 4600528355.481,
+  "TotalServicedQty": 4736793723.111,
+  "Status": "-26788288",
+  "CompanyCode": "8288",
+  "CompanyCodeName": "CompanyCodeName-26788288",
+  "Country": "288",
+  "TaxReturnCountry": "288",
+  "CreationDate": "2004-07-28",
+  "LastChangeDateTime": "2017-08-17T00:00:00.000Z",
+  "CreatedByUser": "ser-26788288",
+  "BuyerEmail": "BuyerEmail-26788288",
+  "Supplier": "r-26788288",
+  "SupplierFullName": "SupplierFullName-26788288",
+  "SupplierAccountGroup": "8288",
+  "EmailAddress": "EmailAddress-26788288",
+  "PurchasingOrganization": "8288",
+  "PurchasingGroup": "288",
+  "DocumentCurrency": "88288",
+  "PODate": "2016-02-11",
+  "Language": "88",
+  "ValidityStartDate": "2015-06-04",
+  "ValidityEndDate": "2000-06-23",
+  "Incoterm": "288",
+  "IncotermText": "IncotermText-26788288",
+  "PurchasingProcessingStatus": "88",
+  "to_sesitem": [
+    {
+      "PurchasingDocument": "s-30077198",
+      "PurchasingDocumentItem": "77198",
+      "PurchasingDocumentCategory": "8",
+      "PurchasingDocumentDeletionCode": "8",
+      "Material": "Material-30077198",
+      "MaterialName": "MaterialName-30077198",
+      "CompanyCode": "7198",
+      "Plant": "7198",
+      "ServiceType": "-30077198",
+      "ServicedQty": 5735845447.391,
+      "RemainingQty": 10131889993.743,
+      "Status": "-30077198",
+      "StorageLocation": "7198",
+      "MaterialGroup": "-30077198",
+      "OrderQuantityUnit": "198",
+      "NetPriceQuantity": 69967,
+      "DocumentCurrency": "77198",
+      "ProductType": "98",
+      "MaterialType": "7198",
+      "IncotermsClassification": "198",
+      "SupplierConfirmationControlKey": "7198",
+      "BaseUnit": "198",
+      "PurchasingDocumentItemCategory": "8",
+      "OverallLimitAmount": 45448434.343,
+      "OrderPriceUnit": "198",
+      "AccountAssignmentCategory": "8",
+      "NetAmount": 2298360828.622,
+      "OrderQuantity": 5986959416.958,
+      "ConfirmedQty": 5417584614.967,
+      "NetPriceAmount": 89715039.5,
+      "TargetAmount": 7768220820.258,
+      "IsOrderAcknRqd": true,
+      "StockType": "8",
+      "TaxCode": "98",
+      "CostCenter": "r-30077198",
+      "GLAccount": "t-30077198",
+      "CreationTime": "22:59:53",
+      "CreationDate": "2001-07-15",
+      "to_seshead": {
+        "PurchasingDocument": "s-26788288"
+      }
+    },
+    {
+      "PurchasingDocument": "s-30077199",
+      "PurchasingDocumentItem": "77199",
+      "PurchasingDocumentCategory": "9",
+      "PurchasingDocumentDeletionCode": "9",
+      "Material": "Material-30077199",
+      "MaterialName": "MaterialName-30077199",
+      "CompanyCode": "7199",
+      "Plant": "7199",
+      "ServiceType": "-30077199",
+      "ServicedQty": 3494900422.771,
+      "RemainingQty": 7311062724.632,
+      "Status": "-30077199",
+      "StorageLocation": "7199",
+      "MaterialGroup": "-30077199",
+      "OrderQuantityUnit": "199",
+      "NetPriceQuantity": 48740,
+      "DocumentCurrency": "77199",
+      "ProductType": "99",
+      "MaterialType": "7199",
+      "IncotermsClassification": "199",
+      "SupplierConfirmationControlKey": "7199",
+      "BaseUnit": "199",
+      "PurchasingDocumentItemCategory": "9",
+      "OverallLimitAmount": 3000998691.746,
+      "OrderPriceUnit": "199",
+      "AccountAssignmentCategory": "9",
+      "NetAmount": 5058519166.896,
+      "OrderQuantity": 2998646255.012,
+      "ConfirmedQty": 114607850.708,
+      "NetPriceAmount": 57498316.035,
+      "TargetAmount": 7274149777.907,
+      "IsOrderAcknRqd": false,
+      "StockType": "9",
+      "TaxCode": "99",
+      "CostCenter": "r-30077199",
+      "GLAccount": "t-30077199",
+      "CreationTime": "22:59:53",
+      "CreationDate": "2017-09-15",
+      "to_seshead": {
+        "PurchasingDocument": "s-26788288"
+      }
+    }
+  ]
+}
+
+
+### SESHeaders
+# @name SESHeaders_PATCH
+PATCH {{server}}/odata/v4/sescreation/SESHeaders/s-26788288
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingDocument": "s-26788288",
+  "PurchasingDocumentCategory": "8",
+  "PurchasingDocumentType": "8288",
+  "POType": "-26788288",
+  "TotalOrderQty": 4600528355.481,
+  "TotalServicedQty": 4736793723.111,
+  "Status": "-26788288",
+  "CompanyCode": "8288",
+  "CompanyCodeName": "CompanyCodeName-26788288",
+  "Country": "288",
+  "TaxReturnCountry": "288",
+  "CreationDate": "2004-07-28",
+  "LastChangeDateTime": "2017-08-17T00:00:00.000Z",
+  "CreatedByUser": "ser-26788288",
+  "BuyerEmail": "BuyerEmail-26788288",
+  "Supplier": "r-26788288",
+  "SupplierFullName": "SupplierFullName-26788288",
+  "SupplierAccountGroup": "8288",
+  "EmailAddress": "EmailAddress-26788288",
+  "PurchasingOrganization": "8288",
+  "PurchasingGroup": "288",
+  "DocumentCurrency": "88288",
+  "PODate": "2016-02-11",
+  "Language": "88",
+  "ValidityStartDate": "2015-06-04",
+  "ValidityEndDate": "2000-06-23",
+  "Incoterm": "288",
+  "IncotermText": "IncotermText-26788288",
+  "PurchasingProcessingStatus": "88",
+  "to_sesitem": [
+    {
+      "PurchasingDocument": "s-30077198",
+      "PurchasingDocumentItem": "77198",
+      "PurchasingDocumentCategory": "8",
+      "PurchasingDocumentDeletionCode": "8",
+      "Material": "Material-30077198",
+      "MaterialName": "MaterialName-30077198",
+      "CompanyCode": "7198",
+      "Plant": "7198",
+      "ServiceType": "-30077198",
+      "ServicedQty": 5735845447.391,
+      "RemainingQty": 10131889993.743,
+      "Status": "-30077198",
+      "StorageLocation": "7198",
+      "MaterialGroup": "-30077198",
+      "OrderQuantityUnit": "198",
+      "NetPriceQuantity": 69967,
+      "DocumentCurrency": "77198",
+      "ProductType": "98",
+      "MaterialType": "7198",
+      "IncotermsClassification": "198",
+      "SupplierConfirmationControlKey": "7198",
+      "BaseUnit": "198",
+      "PurchasingDocumentItemCategory": "8",
+      "OverallLimitAmount": 45448434.343,
+      "OrderPriceUnit": "198",
+      "AccountAssignmentCategory": "8",
+      "NetAmount": 2298360828.622,
+      "OrderQuantity": 5986959416.958,
+      "ConfirmedQty": 5417584614.967,
+      "NetPriceAmount": 89715039.5,
+      "TargetAmount": 7768220820.258,
+      "IsOrderAcknRqd": true,
+      "StockType": "8",
+      "TaxCode": "98",
+      "CostCenter": "r-30077198",
+      "GLAccount": "t-30077198",
+      "CreationTime": "22:59:53",
+      "CreationDate": "2001-07-15",
+      "to_seshead": {
+        "PurchasingDocument": "s-26788288"
+      }
+    },
+    {
+      "PurchasingDocument": "s-30077199",
+      "PurchasingDocumentItem": "77199",
+      "PurchasingDocumentCategory": "9",
+      "PurchasingDocumentDeletionCode": "9",
+      "Material": "Material-30077199",
+      "MaterialName": "MaterialName-30077199",
+      "CompanyCode": "7199",
+      "Plant": "7199",
+      "ServiceType": "-30077199",
+      "ServicedQty": 3494900422.771,
+      "RemainingQty": 7311062724.632,
+      "Status": "-30077199",
+      "StorageLocation": "7199",
+      "MaterialGroup": "-30077199",
+      "OrderQuantityUnit": "199",
+      "NetPriceQuantity": 48740,
+      "DocumentCurrency": "77199",
+      "ProductType": "99",
+      "MaterialType": "7199",
+      "IncotermsClassification": "199",
+      "SupplierConfirmationControlKey": "7199",
+      "BaseUnit": "199",
+      "PurchasingDocumentItemCategory": "9",
+      "OverallLimitAmount": 3000998691.746,
+      "OrderPriceUnit": "199",
+      "AccountAssignmentCategory": "9",
+      "NetAmount": 5058519166.896,
+      "OrderQuantity": 2998646255.012,
+      "ConfirmedQty": 114607850.708,
+      "NetPriceAmount": 57498316.035,
+      "TargetAmount": 7274149777.907,
+      "IsOrderAcknRqd": false,
+      "StockType": "9",
+      "TaxCode": "99",
+      "CostCenter": "r-30077199",
+      "GLAccount": "t-30077199",
+      "CreationTime": "22:59:53",
+      "CreationDate": "2017-09-15",
+      "to_seshead": {
+        "PurchasingDocument": "s-26788288"
+      }
+    }
+  ]
+}
+
+
+### SESHeaders
+# @name SESHeaders_DELETE
+DELETE {{server}}/odata/v4/sescreation/SESHeaders/s-26788288
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SESItems
+# @name SESItems_GET
+GET {{server}}/odata/v4/sescreation/SESItems
+Authorization: Basic {{username}}:{{password}}
+
+
+### SESItems
+# @name SESItems_POST
+POST {{server}}/odata/v4/sescreation/SESItems
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingDocument": "s-30077198",
+  "PurchasingDocumentItem": "77198",
+  "PurchasingDocumentCategory": "8",
+  "PurchasingDocumentDeletionCode": "8",
+  "Material": "Material-30077198",
+  "MaterialName": "MaterialName-30077198",
+  "CompanyCode": "7198",
+  "Plant": "7198",
+  "ServiceType": "-30077198",
+  "ServicedQty": 5735845447.391,
+  "RemainingQty": 10131889993.743,
+  "Status": "-30077198",
+  "StorageLocation": "7198",
+  "MaterialGroup": "-30077198",
+  "OrderQuantityUnit": "198",
+  "NetPriceQuantity": 69967,
+  "DocumentCurrency": "77198",
+  "ProductType": "98",
+  "MaterialType": "7198",
+  "IncotermsClassification": "198",
+  "SupplierConfirmationControlKey": "7198",
+  "BaseUnit": "198",
+  "PurchasingDocumentItemCategory": "8",
+  "OverallLimitAmount": 45448434.343,
+  "OrderPriceUnit": "198",
+  "AccountAssignmentCategory": "8",
+  "NetAmount": 2298360828.622,
+  "OrderQuantity": 5986959416.958,
+  "ConfirmedQty": 5417584614.967,
+  "NetPriceAmount": 89715039.5,
+  "TargetAmount": 7768220820.258,
+  "IsOrderAcknRqd": true,
+  "StockType": "8",
+  "TaxCode": "98",
+  "CostCenter": "r-30077198",
+  "GLAccount": "t-30077198",
+  "CreationTime": "22:59:53",
+  "CreationDate": "2001-07-15",
+  "to_seshead": {
+    "PurchasingDocument": "s-26788288"
+  }
+}
+
+
+### SESItems
+# @name SESItems_PATCH
+PATCH {{server}}/odata/v4/sescreation/SESItems(PurchasingDocument='s-30077198',PurchasingDocumentItem='77198')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingDocument": "s-30077198",
+  "PurchasingDocumentItem": "77198",
+  "PurchasingDocumentCategory": "8",
+  "PurchasingDocumentDeletionCode": "8",
+  "Material": "Material-30077198",
+  "MaterialName": "MaterialName-30077198",
+  "CompanyCode": "7198",
+  "Plant": "7198",
+  "ServiceType": "-30077198",
+  "ServicedQty": 5735845447.391,
+  "RemainingQty": 10131889993.743,
+  "Status": "-30077198",
+  "StorageLocation": "7198",
+  "MaterialGroup": "-30077198",
+  "OrderQuantityUnit": "198",
+  "NetPriceQuantity": 69967,
+  "DocumentCurrency": "77198",
+  "ProductType": "98",
+  "MaterialType": "7198",
+  "IncotermsClassification": "198",
+  "SupplierConfirmationControlKey": "7198",
+  "BaseUnit": "198",
+  "PurchasingDocumentItemCategory": "8",
+  "OverallLimitAmount": 45448434.343,
+  "OrderPriceUnit": "198",
+  "AccountAssignmentCategory": "8",
+  "NetAmount": 2298360828.622,
+  "OrderQuantity": 5986959416.958,
+  "ConfirmedQty": 5417584614.967,
+  "NetPriceAmount": 89715039.5,
+  "TargetAmount": 7768220820.258,
+  "IsOrderAcknRqd": true,
+  "StockType": "8",
+  "TaxCode": "98",
+  "CostCenter": "r-30077198",
+  "GLAccount": "t-30077198",
+  "CreationTime": "22:59:53",
+  "CreationDate": "2001-07-15",
+  "to_seshead": {
+    "PurchasingDocument": "s-26788288"
+  }
+}
+
+
+### SESItems
+# @name SESItems_DELETE
+DELETE {{server}}/odata/v4/sescreation/SESItems(PurchasingDocument='s-30077198',PurchasingDocumentItem='77198')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SESStatusValueHelp
+# @name SESStatusValueHelp_GET
+GET {{server}}/odata/v4/sescreation/SESStatusValueHelp
+Authorization: Basic {{username}}:{{password}}
+
+
+### SESStatusValueHelp
+# @name SESStatusValueHelp_POST
+POST {{server}}/odata/v4/sescreation/SESStatusValueHelp
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "code": "SESStatusValueHelp-24698010",
+  "description": "description-24698010"
+}
+
+
+### SESStatusValueHelp
+# @name SESStatusValueHelp_PATCH
+PATCH {{server}}/odata/v4/sescreation/SESStatusValueHelp/SESStatusValueHelp-24698010
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "code": "SESStatusValueHelp-24698010",
+  "description": "description-24698010"
+}
+
+
+### SESStatusValueHelp
+# @name SESStatusValueHelp_DELETE
+DELETE {{server}}/odata/v4/sescreation/SESStatusValueHelp/SESStatusValueHelp-24698010
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SESPOTypeValueHelp
+# @name SESPOTypeValueHelp_GET
+GET {{server}}/odata/v4/sescreation/SESPOTypeValueHelp
+Authorization: Basic {{username}}:{{password}}
+
+
+### SESPOTypeValueHelp
+# @name SESPOTypeValueHelp_POST
+POST {{server}}/odata/v4/sescreation/SESPOTypeValueHelp
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "code": "SESPOTypeValueHelp-26801298",
+  "description": "description-26801298"
+}
+
+
+### SESPOTypeValueHelp
+# @name SESPOTypeValueHelp_PATCH
+PATCH {{server}}/odata/v4/sescreation/SESPOTypeValueHelp/SESPOTypeValueHelp-26801298
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "code": "SESPOTypeValueHelp-26801298",
+  "description": "description-26801298"
+}
+
+
+### SESPOTypeValueHelp
+# @name SESPOTypeValueHelp_DELETE
+DELETE {{server}}/odata/v4/sescreation/SESPOTypeValueHelp/SESPOTypeValueHelp-26801298
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SESCreatedHeaders
+# @name SESCreatedHeaders_GET
+GET {{server}}/odata/v4/sescreation/SESCreatedHeaders
+Authorization: Basic {{username}}:{{password}}
+
+
+### SESCreatedHeaders
+# @name SESCreatedHeaders_POST
+POST {{server}}/odata/v4/sescreation/SESCreatedHeaders
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingDocument": "s-16582111",
+  "ID": "16582111-29df-4968-9ac8-8c17b41f7db4",
+  "PurchasingDocumentCategory": "1",
+  "PurchasingDocumentType": "2111",
+  "POType": "-16582111",
+  "TotalOrderQty": 3571744986.7,
+  "TotalServicedQty": 6239911904.386,
+  "Status": "-16582111",
+  "CompanyCode": "2111",
+  "CompanyCodeName": "CompanyCodeName-16582111",
+  "Country": "111",
+  "TaxReturnCountry": "111",
+  "CreationDate": "2005-09-22",
+  "LastChangeDateTime": "2008-02-07T00:00:00.000Z",
+  "CreatedByUser": "ser-16582111",
+  "BuyerEmail": "BuyerEmail-16582111",
+  "Supplier": "r-16582111",
+  "SupplierFullName": "SupplierFullName-16582111",
+  "SupplierAccountGroup": "2111",
+  "EmailAddress": "EmailAddress-16582111",
+  "PurchasingOrganization": "2111",
+  "PurchasingGroup": "111",
+  "DocumentCurrency": "82111",
+  "PODate": "2009-06-17",
+  "Language": "11",
+  "ValidityStartDate": "2006-03-27",
+  "ValidityEndDate": "2006-01-22",
+  "Incoterm": "111",
+  "IncotermText": "IncotermText-16582111",
+  "PurchasingProcessingStatus": "11",
+  "to_sesitem": [
+    {
+      "PurchasingDocument": "s-25964905",
+      "PurchasingDocumentItem": "64905",
+      "PurchasingDocumentCategory": "5",
+      "PurchasingDocumentDeletionCode": "5",
+      "Material": "Material-25964905",
+      "MaterialName": "MaterialName-25964905",
+      "CompanyCode": "4905",
+      "Plant": "4905",
+      "ServiceType": "-25964905",
+      "ServicedQty": 8954195380.949,
+      "RemainingQty": 31269561410.164,
+      "Status": "-25964905",
+      "StorageLocation": "4905",
+      "MaterialGroup": "-25964905",
+      "OrderQuantityUnit": "905",
+      "NetPriceQuantity": 74240,
+      "DocumentCurrency": "64905",
+      "ProductType": "05",
+      "MaterialType": "4905",
+      "IncotermsClassification": "905",
+      "SupplierConfirmationControlKey": "4905",
+      "BaseUnit": "905",
+      "PurchasingDocumentItemCategory": "5",
+      "OverallLimitAmount": 6220792815.115,
+      "OrderPriceUnit": "905",
+      "AccountAssignmentCategory": "5",
+      "NetAmount": 8340902565.065,
+      "OrderQuantity": 882628328.109,
+      "ConfirmedQty": 1871197786.855,
+      "NetPriceAmount": 54257144.46,
+      "TargetAmount": 7352432554.205,
+      "IsOrderAcknRqd": false,
+      "StockType": "5",
+      "TaxCode": "05",
+      "CostCenter": "r-25964905",
+      "GLAccount": "t-25964905",
+      "CreationTime": "22:59:53",
+      "CreationDate": "2001-09-01",
+      "to_seshead": {
+        "ID": "16582111-29df-4968-9ac8-8c17b41f7db4",
+        "PurchasingDocument": "s-16582111"
+      }
+    },
+    {
+      "PurchasingDocument": "s-25964906",
+      "PurchasingDocumentItem": "64906",
+      "PurchasingDocumentCategory": "6",
+      "PurchasingDocumentDeletionCode": "6",
+      "Material": "Material-25964906",
+      "MaterialName": "MaterialName-25964906",
+      "CompanyCode": "4906",
+      "Plant": "4906",
+      "ServiceType": "-25964906",
+      "ServicedQty": 1262167994.468,
+      "RemainingQty": 16393010958.487,
+      "Status": "-25964906",
+      "StorageLocation": "4906",
+      "MaterialGroup": "-25964906",
+      "OrderQuantityUnit": "906",
+      "NetPriceQuantity": 45023,
+      "DocumentCurrency": "64906",
+      "ProductType": "06",
+      "MaterialType": "4906",
+      "IncotermsClassification": "906",
+      "SupplierConfirmationControlKey": "4906",
+      "BaseUnit": "906",
+      "PurchasingDocumentItemCategory": "6",
+      "OverallLimitAmount": 4757655660.814,
+      "OrderPriceUnit": "906",
+      "AccountAssignmentCategory": "6",
+      "NetAmount": 101297311.537,
+      "OrderQuantity": 1698171161.243,
+      "ConfirmedQty": 6654385009.709,
+      "NetPriceAmount": 25103305.098,
+      "TargetAmount": 9734074653.558,
+      "IsOrderAcknRqd": true,
+      "StockType": "6",
+      "TaxCode": "06",
+      "CostCenter": "r-25964906",
+      "GLAccount": "t-25964906",
+      "CreationTime": "22:59:53",
+      "CreationDate": "2003-02-21",
+      "to_seshead": {
+        "ID": "16582111-29df-4968-9ac8-8c17b41f7db4",
+        "PurchasingDocument": "s-16582111"
+      }
+    }
+  ],
+  "createdAt": "2006-07-18T00:00:00.000Z",
+  "createdBy": "createdBy.9veu7@example.com",
+  "modifiedAt": "2018-06-13T00:00:00.000Z",
+  "modifiedBy": "modifiedBy.9veu7@example.net"
+}
+
+
+### SESCreatedHeaders
+# @name SESCreatedHeaders_PATCH
+PATCH {{server}}/odata/v4/sescreation/SESCreatedHeaders(ID=c6839f97-dd71-4340-988c-05089ee6c829,PurchasingDocument='1500000391')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingDocument": "s-16582111",
+  "ID": "16582111-29df-4968-9ac8-8c17b41f7db4",
+  "PurchasingDocumentCategory": "1",
+  "PurchasingDocumentType": "2111",
+  "POType": "-16582111",
+  "TotalOrderQty": 3571744986.7,
+  "TotalServicedQty": 6239911904.386,
+  "Status": "-16582111",
+  "CompanyCode": "2111",
+  "CompanyCodeName": "CompanyCodeName-16582111",
+  "Country": "111",
+  "TaxReturnCountry": "111",
+  "CreationDate": "2005-09-22",
+  "LastChangeDateTime": "2008-02-07T00:00:00.000Z",
+  "CreatedByUser": "ser-16582111",
+  "BuyerEmail": "BuyerEmail-16582111",
+  "Supplier": "r-16582111",
+  "SupplierFullName": "SupplierFullName-16582111",
+  "SupplierAccountGroup": "2111",
+  "EmailAddress": "EmailAddress-16582111",
+  "PurchasingOrganization": "2111",
+  "PurchasingGroup": "111",
+  "DocumentCurrency": "82111",
+  "PODate": "2009-06-17",
+  "Language": "11",
+  "ValidityStartDate": "2006-03-27",
+  "ValidityEndDate": "2006-01-22",
+  "Incoterm": "111",
+  "IncotermText": "IncotermText-16582111",
+  "PurchasingProcessingStatus": "11",
+  "to_sesitem": [
+    {
+      "PurchasingDocument": "s-25964905",
+      "PurchasingDocumentItem": "64905",
+      "PurchasingDocumentCategory": "5",
+      "PurchasingDocumentDeletionCode": "5",
+      "Material": "Material-25964905",
+      "MaterialName": "MaterialName-25964905",
+      "CompanyCode": "4905",
+      "Plant": "4905",
+      "ServiceType": "-25964905",
+      "ServicedQty": 8954195380.949,
+      "RemainingQty": 31269561410.164,
+      "Status": "-25964905",
+      "StorageLocation": "4905",
+      "MaterialGroup": "-25964905",
+      "OrderQuantityUnit": "905",
+      "NetPriceQuantity": 74240,
+      "DocumentCurrency": "64905",
+      "ProductType": "05",
+      "MaterialType": "4905",
+      "IncotermsClassification": "905",
+      "SupplierConfirmationControlKey": "4905",
+      "BaseUnit": "905",
+      "PurchasingDocumentItemCategory": "5",
+      "OverallLimitAmount": 6220792815.115,
+      "OrderPriceUnit": "905",
+      "AccountAssignmentCategory": "5",
+      "NetAmount": 8340902565.065,
+      "OrderQuantity": 882628328.109,
+      "ConfirmedQty": 1871197786.855,
+      "NetPriceAmount": 54257144.46,
+      "TargetAmount": 7352432554.205,
+      "IsOrderAcknRqd": false,
+      "StockType": "5",
+      "TaxCode": "05",
+      "CostCenter": "r-25964905",
+      "GLAccount": "t-25964905",
+      "CreationTime": "22:59:53",
+      "CreationDate": "2001-09-01",
+      "to_seshead": {
+        "ID": "16582111-29df-4968-9ac8-8c17b41f7db4",
+        "PurchasingDocument": "s-16582111"
+      }
+    },
+    {
+      "PurchasingDocument": "s-25964906",
+      "PurchasingDocumentItem": "64906",
+      "PurchasingDocumentCategory": "6",
+      "PurchasingDocumentDeletionCode": "6",
+      "Material": "Material-25964906",
+      "MaterialName": "MaterialName-25964906",
+      "CompanyCode": "4906",
+      "Plant": "4906",
+      "ServiceType": "-25964906",
+      "ServicedQty": 1262167994.468,
+      "RemainingQty": 16393010958.487,
+      "Status": "-25964906",
+      "StorageLocation": "4906",
+      "MaterialGroup": "-25964906",
+      "OrderQuantityUnit": "906",
+      "NetPriceQuantity": 45023,
+      "DocumentCurrency": "64906",
+      "ProductType": "06",
+      "MaterialType": "4906",
+      "IncotermsClassification": "906",
+      "SupplierConfirmationControlKey": "4906",
+      "BaseUnit": "906",
+      "PurchasingDocumentItemCategory": "6",
+      "OverallLimitAmount": 4757655660.814,
+      "OrderPriceUnit": "906",
+      "AccountAssignmentCategory": "6",
+      "NetAmount": 101297311.537,
+      "OrderQuantity": 1698171161.243,
+      "ConfirmedQty": 6654385009.709,
+      "NetPriceAmount": 25103305.098,
+      "TargetAmount": 9734074653.558,
+      "IsOrderAcknRqd": true,
+      "StockType": "6",
+      "TaxCode": "06",
+      "CostCenter": "r-25964906",
+      "GLAccount": "t-25964906",
+      "CreationTime": "22:59:53",
+      "CreationDate": "2003-02-21",
+      "to_seshead": {
+        "ID": "16582111-29df-4968-9ac8-8c17b41f7db4",
+        "PurchasingDocument": "s-16582111"
+      }
+    }
+  ],
+  "createdAt": "2006-07-18T00:00:00.000Z",
+  "createdBy": "createdBy.9veu7@example.com",
+  "modifiedAt": "2018-06-13T00:00:00.000Z",
+  "modifiedBy": "modifiedBy.9veu7@example.net"
+}
+
+
+### SESCreatedHeaders
+# @name SESCreatedHeaders_DELETE
+DELETE {{server}}/odata/v4/sescreation/SESCreatedHeaders(ID=16582111-29df-4968-9ac8-8c17b41f7db4,PurchasingDocument='s-16582111')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SESCreatedItems
+# @name SESCreatedItems_GET
+GET {{server}}/odata/v4/sescreation/SESCreatedItems
+Authorization: Basic {{username}}:{{password}}
+
+
+### SESCreatedItems
+# @name SESCreatedItems_POST
+POST {{server}}/odata/v4/sescreation/SESCreatedItems
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingDocument": "s-25964905",
+  "PurchasingDocumentItem": "64905",
+  "PurchasingDocumentCategory": "5",
+  "PurchasingDocumentDeletionCode": "5",
+  "Material": "Material-25964905",
+  "MaterialName": "MaterialName-25964905",
+  "CompanyCode": "4905",
+  "Plant": "4905",
+  "ServiceType": "-25964905",
+  "ServicedQty": 8954195380.949,
+  "RemainingQty": 31269561410.164,
+  "Status": "-25964905",
+  "StorageLocation": "4905",
+  "MaterialGroup": "-25964905",
+  "OrderQuantityUnit": "905",
+  "NetPriceQuantity": 74240,
+  "DocumentCurrency": "64905",
+  "ProductType": "05",
+  "MaterialType": "4905",
+  "IncotermsClassification": "905",
+  "SupplierConfirmationControlKey": "4905",
+  "BaseUnit": "905",
+  "PurchasingDocumentItemCategory": "5",
+  "OverallLimitAmount": 6220792815.115,
+  "OrderPriceUnit": "905",
+  "AccountAssignmentCategory": "5",
+  "NetAmount": 8340902565.065,
+  "OrderQuantity": 882628328.109,
+  "ConfirmedQty": 1871197786.855,
+  "NetPriceAmount": 54257144.46,
+  "TargetAmount": 7352432554.205,
+  "IsOrderAcknRqd": false,
+  "StockType": "5",
+  "TaxCode": "05",
+  "CostCenter": "r-25964905",
+  "GLAccount": "t-25964905",
+  "CreationTime": "22:59:53",
+  "CreationDate": "2001-09-01",
+  "to_seshead": {
+    "ID": "16582111-29df-4968-9ac8-8c17b41f7db4",
+    "PurchasingDocument": "s-16582111"
+  }
+}
+
+
+### SESCreatedItems
+# @name SESCreatedItems_PATCH
+PATCH {{server}}/odata/v4/sescreation/SESCreatedItems(PurchasingDocument='s-25964905',PurchasingDocumentItem='64905')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingDocument": "s-25964905",
+  "PurchasingDocumentItem": "64905",
+  "PurchasingDocumentCategory": "5",
+  "PurchasingDocumentDeletionCode": "5",
+  "Material": "Material-25964905",
+  "MaterialName": "MaterialName-25964905",
+  "CompanyCode": "4905",
+  "Plant": "4905",
+  "ServiceType": "-25964905",
+  "ServicedQty": 8954195380.949,
+  "RemainingQty": 31269561410.164,
+  "Status": "-25964905",
+  "StorageLocation": "4905",
+  "MaterialGroup": "-25964905",
+  "OrderQuantityUnit": "905",
+  "NetPriceQuantity": 74240,
+  "DocumentCurrency": "64905",
+  "ProductType": "05",
+  "MaterialType": "4905",
+  "IncotermsClassification": "905",
+  "SupplierConfirmationControlKey": "4905",
+  "BaseUnit": "905",
+  "PurchasingDocumentItemCategory": "5",
+  "OverallLimitAmount": 6220792815.115,
+  "OrderPriceUnit": "905",
+  "AccountAssignmentCategory": "5",
+  "NetAmount": 8340902565.065,
+  "OrderQuantity": 882628328.109,
+  "ConfirmedQty": 1871197786.855,
+  "NetPriceAmount": 54257144.46,
+  "TargetAmount": 7352432554.205,
+  "IsOrderAcknRqd": false,
+  "StockType": "5",
+  "TaxCode": "05",
+  "CostCenter": "r-25964905",
+  "GLAccount": "t-25964905",
+  "CreationTime": "22:59:53",
+  "CreationDate": "2001-09-01",
+  "to_seshead": {
+    "ID": "16582111-29df-4968-9ac8-8c17b41f7db4",
+    "PurchasingDocument": "s-16582111"
+  }
+}
+
+
+### SESCreatedItems
+# @name SESCreatedItems_DELETE
+DELETE {{server}}/odata/v4/sescreation/SESCreatedItems(PurchasingDocument='s-25964905',PurchasingDocumentItem='64905')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SESRejectedComments
+# @name SESRejectedComments_GET
+GET {{server}}/odata/v4/sescreation/SESRejectedComments
+Authorization: Basic {{username}}:{{password}}
+
+
+### SESRejectedComments
+# @name SESRejectedComments_POST
+POST {{server}}/odata/v4/sescreation/SESRejectedComments
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Serviceentrysheet": "s-27285109",
+  "ID": "27285109-a350-4641-b6ad-968f8bfb79f9",
+  "CreaDateTime": "2012-12-20T00:00:00.000Z",
+  "CreaUname": "ame-27285109",
+  "top_wi_id": "_id-27285109",
+  "Comments": "Comments-27285109",
+  "createdAt": "2020-09-22T00:00:00.000Z",
+  "createdBy": "createdBy.g8tbp@example.net",
+  "modifiedAt": "2020-04-29T00:00:00.000Z",
+  "modifiedBy": "modifiedBy.g8tbp@example.org"
+}
+
+
+### SESRejectedComments
+# @name SESRejectedComments_PATCH
+PATCH {{server}}/odata/v4/sescreation/SESRejectedComments(ID=27285109-a350-4641-b6ad-968f8bfb79f9,Serviceentrysheet='s-27285109')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Serviceentrysheet": "s-27285109",
+  "ID": "27285109-a350-4641-b6ad-968f8bfb79f9",
+  "CreaDateTime": "2012-12-20T00:00:00.000Z",
+  "CreaUname": "ame-27285109",
+  "top_wi_id": "_id-27285109",
+  "Comments": "Comments-27285109",
+  "createdAt": "2020-09-22T00:00:00.000Z",
+  "createdBy": "createdBy.g8tbp@example.net",
+  "modifiedAt": "2020-04-29T00:00:00.000Z",
+  "modifiedBy": "modifiedBy.g8tbp@example.org"
+}
+
+
+### SESRejectedComments
+# @name SESRejectedComments_DELETE
+DELETE {{server}}/odata/v4/sescreation/SESRejectedComments(ID=27285109-a350-4641-b6ad-968f8bfb79f9,Serviceentrysheet='s-27285109')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SESAttachments
+# @name SESAttachments_GET
+GET {{server}}/odata/v4/sescreation/SESAttachments
+Authorization: Basic {{username}}:{{password}}
+
+
+### SESAttachments
+# @name SESAttachments_POST
+POST {{server}}/odata/v4/sescreation/SESAttachments
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "23059903-c8fd-4ccd-b4fa-f87b1fa764e5",
+  "application": "RFQ",
+  "applicationPrimaryKey": "23059903-c8fd-4ccd-b4fa-f87b1fa764e5"
+}
+
+### SESAttachments
+# @name SESAttachments_PUT
+PUT {{server}}/odata/v4/sescreation/SESAttachments('23059903-c8fd-4ccd-b4fa-f87b1fa764e5')/content
+Content-Type: image/png
+Authorization: Basic {{username}}:{{password}}
+slug: AITDIT-LOGO.png
+
+< ./AITDIT-LOGO.png
+
+### SESAttachments
+# @name SESAttachments_PATCH
+PATCH {{server}}/odata/v4/sescreation/SESAttachments('23059903-c8fd-4ccd-b4fa-f87b1fa764e5')
+Content-Type: application/pdf
+Authorization: Basic {{username}}:{{password}}
+slug: invoice.pdf
+
+< ./AITDIT-LOGO.png
+
+
+### SESAttachments
+# @name SESAttachments_DELETE
+DELETE {{server}}/odata/v4/sescreation/SESAttachments/b01eb848-a2d1-451b-b538-5dc8ef69b865
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SESCreationLogs
+# @name SESCreationLogs_GET
+GET {{server}}/odata/v4/sescreation/SESCreationLogs
+Authorization: Basic {{username}}:{{password}}
+
+
+### SESCreationLogs
+# @name SESCreationLogs_POST
+POST {{server}}/odata/v4/sescreation/SESCreationLogs
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "28081662-3887-49a9-9ad7-9d864169e9a7",
+  "SESHeaderID": "28081662-3887-49a9-9ad7-9d864169e9a7",
+  "ServiceEntrySheet": "53",
+  "PurchasingDocument": "1500000415",
+  "Action": "Action-28081662",
+  "Comment": "SES created with 10 items",
+  "Status": "Approved",
+  "Amount": 500.49
+}
+
+
+### SESCreationLogs
+# @name SESCreationLogs_PATCH
+PATCH {{server}}/odata/v4/sescreation/SESCreationLogs/28081662-3887-49a9-9ad7-9d864169e9a7
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "28081662-3887-49a9-9ad7-9d864169e9a7",
+  "RequestNumber": "RequestNumber-28081662",
+  "PurchasingDocument": "PurchasingDocument-28081662",
+  "Action": "Action-28081662",
+  "Comment": "Comment-28081662",
+  "Status": "Status-28081662",
+  "Amount": 2280047075155.49,
+  "createdAt": "2013-04-08T00:00:00.000Z",
+  "createdBy": "createdBy.gpvy6@example.org",
+  "modifiedAt": "2010-06-21T00:00:00.000Z",
+  "modifiedBy": "modifiedBy.gpvy6@example.net"
+}
+
+
+### SESCreationLogs
+# @name SESCreationLogs_DELETE
+DELETE {{server}}/odata/v4/sescreation/SESCreationLogs/28081662-3887-49a9-9ad7-9d864169e9a7
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### createSES
+# @name createSES_POST
+POST {{server}}/odata/v4/sescreation/createSES
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "header": [
+    {
+      "PurchasingDocument": "nt-9842325",
+      "PurchasingDocumentCategory": "5",
+      "PurchasingDocumentType": "2325",
+      "POType": "e-9842325",
+      "TotalOrderQty": 8346663.137,
+      "TotalServicedQty": 8546365742.805,
+      "CompanyCode": "2325",
+      "Country": "325",
+      "TaxReturnCountry": "325",
+      "BuyerEmail": "BuyerEmail-9842325",
+      "Supplier": "er-9842325",
+      "SupplierFullName": "SupplierFullName-9842325",
+      "SupplierAccountGroup": "2325",
+      "EmailAddress": "EmailAddress-9842325",
+      "PurchasingOrganization": "2325",
+      "PurchasingGroup": "325",
+      "DocumentCurrency": "42325",
+      "PODate": "2012-06-28",
+      "ValidityStartDate": "2003-11-10",
+      "ValidityEndDate": "2004-01-27",
+      "Incoterm": "325",
+      "IncotermText": "IncotermText-9842325",
+      "PurchasingProcessingStatus": "25"
+    }
+  ],
+  "items": [
+    {
+      "PurchasingDocument": "nt-9842325",
+      "PurchasingDocumentItem": "42325",
+      "PurchasingDocumentCategory": "5",
+      "PurchasingDocumentDeletionCode": "5",
+      "Material": "Material-9842325",
+      "MaterialName": "MaterialName-9842325",
+      "CompanyCode": "2325",
+      "Plant": "2325",
+      "ServiceType": "e-9842325",
+      "ServicedQty": 1987273746.943,
+      "RemainingQty": 59561272413.347,
+      "Status": "s-9842325",
+      "StorageLocation": "2325",
+      "MaterialGroup": "p-9842325",
+      "OrderQuantityUnit": "325",
+      "NetPriceQuantity": 51098,
+      "DocumentCurrency": "42325",
+      "ProductType": "25",
+      "MaterialType": "2325",
+      "IncotermsClassification": "325",
+      "SupplierConfirmationControlKey": "2325",
+      "BaseUnit": "325",
+      "PurchasingDocumentItemCategory": "5",
+      "OverallLimitAmount": 3324589404.406,
+      "OrderPriceUnit": "325",
+      "AccountAssignmentCategory": "5",
+      "NetAmount": 1046358819.17,
+      "OrderQuantity": 6259983927.719,
+      "ConfirmedQty": 9510299610.973,
+      "NetPriceAmount": 28475078.886,
+      "TargetAmount": 5386389267.579,
+      "IsOrderAcknRqd": false,
+      "StockType": "5",
+      "TaxCode": "25",
+      "CostCenter": "er-9842325",
+      "GLAccount": "nt-9842325"
+    }
+  ],
+  "atatchments": [
+    {
+      "attachmentID": "98423253-79fe-4368-98ad-59f00a3bcb9f",
+      "application": "application-9842325",
+      "applicationPrimaryKey": "9842325f-5182-4e4b-8efa-ad80e0c87a51",
+      "url": "url-9842325",
+      "mimeType": "mimeType-9842325",
+      "filename": "filename-9842325",
+      "hash": "hash-9842325",
+      "status": "status-9842325"
+    }
+  ]
+}
+
+
+### uploadImage
+# @name uploadImage_POST
+POST {{server}}/odata/v4/sescreation/uploadImage
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "attachments": [
+    {
+      "attachmentID": "96900256-fbf9-48de-9813-1cdd6bdc53d3",
+      "application": "application-9690025",
+      "applicationPrimaryKey": "9690025e-ebd1-4377-9592-47f440391070",
+      "url": "url-9690025",
+      "mimeType": "mimeType-9690025",
+      "filename": "filename-9690025",
+      "hash": "hash-9690025",
+      "status": "status-9690025"
+    }
+  ]
+}
+
+### SESCreatedHeaders
+# @name SESCreatedHeaders_DELETE
+DELETE {{server}}/odata/v4/sescreation/SESCreatedHeaders(ID=dc4c8dad-75bc-45f0-a705-ebc241c28cbf,PurchasingDocument='1400000000')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+### SESCreatedHeaders
+# @name SESCreatedItems_DELETE
+DELETE {{server}}/odata/v4/sescreation/SESCreatedItems(ID=dc4c8dad-75bc-45f0-a705-ebc241c28cbf,PurchasingDocument='1400000000',PurchasingDocumentItem='10')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}

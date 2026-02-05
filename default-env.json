@@ -1,0 +1,153 @@
+{
+  "VCAP_SERVICES": {
+    "connectivity": [
+      {
+        "binding_guid": "6d3c1ee7-81a1-4b2c-bb46-75cc69674d24",
+        "binding_name": null,
+        "credentials": {
+          "clientid": "sb-clone1bbea176414947ca86aa3a61e2fb3423!b95295|connectivity!b5",
+          "clientsecret": "6d3c1ee7-81a1-4b2c-bb46-75cc69674d24$fY9H1YpBm5uCtf3iC3cRbsJv7NLVZp4RU4MSOClp3Ls=",
+          "credential-type": "binding-secret",
+          "identityzone": "airdit-2024-ppknsr0t",
+          "onpremise_proxy_host": "connectivityproxy.internal.cf.ap10.hana.ondemand.com",
+          "onpremise_proxy_http_port": "20003",
+          "onpremise_proxy_ldap_port": "20001",
+          "onpremise_proxy_port": "20003",
+          "onpremise_proxy_rfc_port": "20001",
+          "onpremise_socks5_proxy_port": "20004",
+          "region_configuration_id": "cf-ap10",
+          "tenantid": "9e7fd59f-fc18-4f87-8f76-cce3c5b97fd4",
+          "tenantmode": "dedicated",
+          "token-type": [
+            "xsuaa",
+            "ias"
+          ],
+          "token_service_domain": "authentication.ap10.hana.ondemand.com",
+          "token_service_url": "https://airdit-2024-ppknsr0t.authentication.ap10.hana.ondemand.com",
+          "uaadomain": "authentication.ap10.hana.ondemand.com",
+          "url": "https://airdit-2024-ppknsr0t.authentication.ap10.hana.ondemand.com",
+          "verificationkey": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAv4UrzTHGmnnZjOwQFgaA\nm0EEzD24uZ8jDEVlu+iPtooQz72pONkhGBJCT3pRbI9hygKU6zjnPB2e6Hm0Rrp3\nPLQYPrfLesvGrch1ELUZwFoTgCUORWlA47C3Ds1MG4iOCf3PVC6KLdVJcOCHeiHG\nmQuFrkrl3pDzu4jibqaVLTml/svZUsLMbZh6WbFeRJthEHT5ictbzFHXaE70rxhd\nFzzV8x6968mWMSoBCOWVUplxRoRJ/oDSQuRi+hubYP/9JJHPbGrx4dm7cTDgOH9n\nJAhZqhGGmumbyijmCEyKDOUc84m9xnEz1JkgDO5wx9pY3awiRDEm11j3NQ3PSKcU\npwIDAQAB\n-----END PUBLIC KEY-----",
+          "xsappname": "clone1bbea176414947ca86aa3a61e2fb3423!b95295|connectivity!b5"
+        },
+        "instance_guid": "1bbea176-4149-47ca-86aa-3a61e2fb3423",
+        "instance_name": "APOLLO-AISP-connectivity-service",
+        "label": "connectivity",
+        "name": "APOLLO-AISP-connectivity-service",
+        "plan": "lite",
+        "provider": null,
+        "syslog_drain_url": null,
+        "tags": [
+          "connectivity",
+          "conn",
+          "connsvc"
+        ],
+        "volume_mounts": []
+      }
+    ],
+    "destination": [
+      {
+        "binding_guid": "f157c840-ec41-45ff-9128-0b34743e934b",
+        "binding_name": null,
+        "credentials": {
+          "clientid": "sb-cloned7c769d90b8a4344879b883256e0ff7d!b95295|destination-xsappname!b6",
+          "clientsecret": "f157c840-ec41-45ff-9128-0b34743e934b$0a8Ze6AvWtrbKRUKKnaRw7E1f_jstjua_--fcdIbxb4=",
+          "credential-type": "binding-secret",
+          "identityzone": "airdit-2024-ppknsr0t",
+          "instanceid": "d7c769d9-0b8a-4344-879b-883256e0ff7d",
+          "tenantid": "9e7fd59f-fc18-4f87-8f76-cce3c5b97fd4",
+          "tenantmode": "dedicated",
+          "token-type": [
+            "xsuaa",
+            "ias"
+          ],
+          "uaadomain": "authentication.ap10.hana.ondemand.com",
+          "uri": "https://destination-configuration.cfapps.ap10.hana.ondemand.com",
+          "url": "https://airdit-2024-ppknsr0t.authentication.ap10.hana.ondemand.com",
+          "verificationkey": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAv4UrzTHGmnnZjOwQFgaA\nm0EEzD24uZ8jDEVlu+iPtooQz72pONkhGBJCT3pRbI9hygKU6zjnPB2e6Hm0Rrp3\nPLQYPrfLesvGrch1ELUZwFoTgCUORWlA47C3Ds1MG4iOCf3PVC6KLdVJcOCHeiHG\nmQuFrkrl3pDzu4jibqaVLTml/svZUsLMbZh6WbFeRJthEHT5ictbzFHXaE70rxhd\nFzzV8x6968mWMSoBCOWVUplxRoRJ/oDSQuRi+hubYP/9JJHPbGrx4dm7cTDgOH9n\nJAhZqhGGmumbyijmCEyKDOUc84m9xnEz1JkgDO5wx9pY3awiRDEm11j3NQ3PSKcU\npwIDAQAB\n-----END PUBLIC KEY-----",
+          "xsappname": "cloned7c769d90b8a4344879b883256e0ff7d!b95295|destination-xsappname!b6"
+        },
+        "instance_guid": "d7c769d9-0b8a-4344-879b-883256e0ff7d",
+        "instance_name": "APOLLO-AISP-destination-service",
+        "label": "destination",
+        "name": "APOLLO-AISP-destination-service",
+        "plan": "lite",
+        "provider": null,
+        "syslog_drain_url": null,
+        "tags": [
+          "destination",
+          "conn",
+          "connsvc"
+        ],
+        "volume_mounts": []
+      }
+    ],
+    "xsuaa": [
+      {
+        "binding_guid": "660b6adc-9fd4-48a1-b51d-f985fbd48347",
+        "binding_name": null,
+        "credentials": {
+          "apiurl": "https://api.authentication.ap10.hana.ondemand.com",
+          "clientid": "sb-apollo-aisp!t95295",
+          "clientsecret": "660b6adc-9fd4-48a1-b51d-f985fbd48347$cout77RxnT2kYV5qxwErj3Imd2hAPBKSXl1K2_E5t28=",
+          "credential-type": "binding-secret",
+          "identityzone": "airdit-2024-ppknsr0t",
+          "identityzoneid": "9e7fd59f-fc18-4f87-8f76-cce3c5b97fd4",
+          "sburl": "https://internal-xsuaa.authentication.ap10.hana.ondemand.com",
+          "serviceInstanceId": "6e571cca-d822-4c40-b52b-93dcffc33bc6",
+          "subaccountid": "9e7fd59f-fc18-4f87-8f76-cce3c5b97fd4",
+          "tenantid": "9e7fd59f-fc18-4f87-8f76-cce3c5b97fd4",
+          "tenantmode": "dedicated",
+          "uaadomain": "authentication.ap10.hana.ondemand.com",
+          "url": "https://airdit-2024-ppknsr0t.authentication.ap10.hana.ondemand.com",
+          "verificationkey": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAv4UrzTHGmnnZjOwQFgaA\nm0EEzD24uZ8jDEVlu+iPtooQz72pONkhGBJCT3pRbI9hygKU6zjnPB2e6Hm0Rrp3\nPLQYPrfLesvGrch1ELUZwFoTgCUORWlA47C3Ds1MG4iOCf3PVC6KLdVJcOCHeiHG\nmQuFrkrl3pDzu4jibqaVLTml/svZUsLMbZh6WbFeRJthEHT5ictbzFHXaE70rxhd\nFzzV8x6968mWMSoBCOWVUplxRoRJ/oDSQuRi+hubYP/9JJHPbGrx4dm7cTDgOH9n\nJAhZqhGGmumbyijmCEyKDOUc84m9xnEz1JkgDO5wx9pY3awiRDEm11j3NQ3PSKcU\npwIDAQAB\n-----END PUBLIC KEY-----",
+          "xsappname": "apollo-aisp!t95295",
+          "zoneid": "9e7fd59f-fc18-4f87-8f76-cce3c5b97fd4"
+        },
+        "instance_guid": "6e571cca-d822-4c40-b52b-93dcffc33bc6",
+        "instance_name": "APOLLO-AISP-auth",
+        "label": "xsuaa",
+        "name": "APOLLO-AISP-auth",
+        "plan": "application",
+        "provider": null,
+        "syslog_drain_url": null,
+        "tags": [
+          "xsuaa"
+        ],
+        "volume_mounts": []
+      },
+      {
+        "binding_guid": "be5f5874-9f02-4cc1-aaf3-cdf3c0ec7269",
+        "binding_name": null,
+        "credentials": {
+          "apiurl": "https://api.authentication.ap10.hana.ondemand.com",
+          "clientid": "sb-na-5fce08fa-0337-4acf-9235-180211689e88!a95295",
+          "clientsecret": "be5f5874-9f02-4cc1-aaf3-cdf3c0ec7269$OSqOX3NhF8Ri5OkxxhGduLixsrRThtgmsE9DfjkYBWM=",
+          "credential-type": "binding-secret",
+          "identityzone": "airdit-2024-ppknsr0t",
+          "identityzoneid": "9e7fd59f-fc18-4f87-8f76-cce3c5b97fd4",
+          "sburl": "https://internal-xsuaa.authentication.ap10.hana.ondemand.com",
+          "serviceInstanceId": "2bad93c0-f65a-48f2-b64f-cac562a6019c",
+          "subaccountid": "9e7fd59f-fc18-4f87-8f76-cce3c5b97fd4",
+          "tenantid": "9e7fd59f-fc18-4f87-8f76-cce3c5b97fd4",
+          "tenantmode": "dedicated",
+          "uaadomain": "authentication.ap10.hana.ondemand.com",
+          "url": "https://airdit-2024-ppknsr0t.authentication.ap10.hana.ondemand.com",
+          "verificationkey": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAv4UrzTHGmnnZjOwQFgaA\nm0EEzD24uZ8jDEVlu+iPtooQz72pONkhGBJCT3pRbI9hygKU6zjnPB2e6Hm0Rrp3\nPLQYPrfLesvGrch1ELUZwFoTgCUORWlA47C3Ds1MG4iOCf3PVC6KLdVJcOCHeiHG\nmQuFrkrl3pDzu4jibqaVLTml/svZUsLMbZh6WbFeRJthEHT5ictbzFHXaE70rxhd\nFzzV8x6968mWMSoBCOWVUplxRoRJ/oDSQuRi+hubYP/9JJHPbGrx4dm7cTDgOH9n\nJAhZqhGGmumbyijmCEyKDOUc84m9xnEz1JkgDO5wx9pY3awiRDEm11j3NQ3PSKcU\npwIDAQAB\n-----END PUBLIC KEY-----",
+          "xsappname": "na-5fce08fa-0337-4acf-9235-180211689e88!a95295",
+          "zoneid": "9e7fd59f-fc18-4f87-8f76-cce3c5b97fd4"
+        },
+        "instance_guid": "2bad93c0-f65a-48f2-b64f-cac562a6019c",
+        "instance_name": "apollo-api-access",
+        "label": "xsuaa",
+        "name": "apollo-api-access",
+        "plan": "apiaccess",
+        "provider": null,
+        "syslog_drain_url": null,
+        "tags": [
+          "xsuaa"
+        ],
+        "volume_mounts": []
+      }
+    ]
+  }
+}

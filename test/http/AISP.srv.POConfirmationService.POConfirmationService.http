@@ -1,0 +1,1893 @@
+@server=http://localhost:4005
+@username=alice
+@password=
+
+
+### POHeaders
+# @name POHeaders_GET
+GET {{server}}/odata/v4/poconfirmation/POHeaders
+Authorization: Basic {{username}}:{{password}}
+
+
+### POHeaders
+# @name POHeaders_POST
+POST {{server}}/odata/v4/poconfirmation/POHeaders
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingDocument": "rs-4305625",
+  "confirm_ac": false,
+  "Delete_mc": false,
+  "Update_mc": false,
+  "to_Item_oc": false,
+  "PurchasingDocumentCategory": "mentCategory-4305625",
+  "PurchasingDocumentType": "5625",
+  "CompanyCode": "5625",
+  "CompanyCodeName": "CompanyCodeName-4305625",
+  "Country": "625",
+  "ContractType": "tractType-4305625",
+  "TotalPoAmount": 9108650192.513,
+  "Status": "s-4305625",
+  "RejectionCount": 87,
+  "CreatedByUser": "User-4305625",
+  "BuyerEmail": "BuyerEmail-4305625",
+  "Supplier": "er-4305625",
+  "SupplierName": "SupplierName-4305625",
+  "EmailAddress": "EmailAddress-4305625",
+  "SupplierAccountGroup": "5625",
+  "PurchasingOrganization": "5625",
+  "PurchasingGroup": "625",
+  "DocumentCurrency": "05625",
+  "PurchasingDocumentOrderDate": "2011-08-25",
+  "PurchaseContract": "ct-4305625",
+  "Incoterm": "625",
+  "IncotermText": "IncotermText-4305625",
+  "IncotermLocation": "IncotermLocation-4305625",
+  "PaymentTerms": "5625",
+  "to_Item": [
+    {
+      "PurchasingDocument": "s-28830974",
+      "PurchasingDocumentItem": "30974",
+      "confirm_sch_ac": true,
+      "Delete_mc": true,
+      "Update_mc": true,
+      "to_Schedule_oc": true,
+      "ItemType": "28830974",
+      "MaterialCode": "erialCode-28830974",
+      "Plant": "0974",
+      "PlantName": "PlantName-28830974",
+      "ItemDescription": "ItemDescription-28830974",
+      "UOM": "974",
+      "OrderedQuantity": 9721530111.574,
+      "ConfirmedQty": 8724815087.722,
+      "TargetQuantity": 7081203133.683,
+      "RemainingQty": 97216874648.735,
+      "DocumentCurrency": "30974",
+      "DeliveryDate": "2022-06-29",
+      "NetPrice": 59709247.344,
+      "Status": "-28830974",
+      "ItemTotalAmount": 2629336774.098,
+      "TaxCode": "74",
+      "ProductType": "74",
+      "to_header": {
+        "PurchasingDocument": "rs-4305625"
+      },
+      "to_Schedule": [
+        {
+          "PurchasingDocument": "ms-9178667",
+          "PurchasingDocumentItem": "78667",
+          "ScheduleLine": "8667",
+          "Delete_mc": false,
+          "Update_mc": false,
+          "PurchasingDocumentCategory": "mentCategory-9178667",
+          "ItemType": "-9178667",
+          "Material": "Material-9178667",
+          "MaterialName": "MaterialName-9178667",
+          "MaterialBaseUnit": "667",
+          "TargetQuantity": 5232926412.471,
+          "OrderQuantity": 6333124388.621,
+          "ConfirmedQty": 7190380396.162,
+          "RemainingQty": 52627883457.206,
+          "ConfirmationId": "Id-9178667",
+          "DocumentCurrency": "78667",
+          "NetPriceAmount": 37323781.47,
+          "Status": "s-9178667",
+          "SlItemAmount": 5100956168.35,
+          "TaxCode": "67",
+          "ProductType": "67",
+          "ScheduleLineDeliveryDate": "2010-05-15",
+          "ScheduleQuantity": 1759502551.769,
+          "UnitOfMeasure": "667",
+          "to_poitem": {
+            "PurchasingDocument": "s-28830974",
+            "PurchasingDocumentItem": "30974"
+          },
+          "to_poheader": {
+            "PurchasingDocument": "rs-4305625"
+          }
+        },
+        {
+          "PurchasingDocument": "ms-9178668",
+          "PurchasingDocumentItem": "78668",
+          "ScheduleLine": "8668",
+          "Delete_mc": true,
+          "Update_mc": true,
+          "PurchasingDocumentCategory": "mentCategory-9178668",
+          "ItemType": "-9178668",
+          "Material": "Material-9178668",
+          "MaterialName": "MaterialName-9178668",
+          "MaterialBaseUnit": "668",
+          "TargetQuantity": 5533464826.116,
+          "OrderQuantity": 2831776246.282,
+          "ConfirmedQty": 3600705283.737,
+          "RemainingQty": 98898641384.369,
+          "ConfirmationId": "Id-9178668",
+          "DocumentCurrency": "78668",
+          "NetPriceAmount": 19162040.487,
+          "Status": "s-9178668",
+          "SlItemAmount": 5996979377.61,
+          "TaxCode": "68",
+          "ProductType": "68",
+          "ScheduleLineDeliveryDate": "2015-10-08",
+          "ScheduleQuantity": 1523552117.066,
+          "UnitOfMeasure": "668",
+          "to_poitem": {
+            "PurchasingDocument": "s-28830974",
+            "PurchasingDocumentItem": "30974"
+          },
+          "to_poheader": {
+            "PurchasingDocument": "rs-4305625"
+          }
+        }
+      ]
+    },
+    {
+      "PurchasingDocument": "s-28830975",
+      "PurchasingDocumentItem": "30975",
+      "confirm_sch_ac": false,
+      "Delete_mc": false,
+      "Update_mc": false,
+      "to_Schedule_oc": false,
+      "ItemType": "28830975",
+      "MaterialCode": "erialCode-28830975",
+      "Plant": "0975",
+      "PlantName": "PlantName-28830975",
+      "ItemDescription": "ItemDescription-28830975",
+      "UOM": "975",
+      "OrderedQuantity": 6627461183.862,
+      "ConfirmedQty": 8607496349.704,
+      "TargetQuantity": 5683388799.033,
+      "RemainingQty": 45811427092.308,
+      "DocumentCurrency": "30975",
+      "DeliveryDate": "2011-08-30",
+      "NetPrice": 38969488.145,
+      "Status": "-28830975",
+      "ItemTotalAmount": 943607246.979,
+      "TaxCode": "75",
+      "ProductType": "75",
+      "to_header": {
+        "PurchasingDocument": "rs-4305625"
+      },
+      "to_Schedule": [
+        {
+          "PurchasingDocument": "ms-1075906",
+          "PurchasingDocumentItem": "75906",
+          "ScheduleLine": "5906",
+          "Delete_mc": true,
+          "Update_mc": true,
+          "PurchasingDocumentCategory": "mentCategory-1075906",
+          "ItemType": "-1075906",
+          "Material": "Material-1075906",
+          "MaterialName": "MaterialName-1075906",
+          "MaterialBaseUnit": "906",
+          "TargetQuantity": 6725927388.341,
+          "OrderQuantity": 5702723463.888,
+          "ConfirmedQty": 6623072591.993,
+          "RemainingQty": 98697612744.838,
+          "ConfirmationId": "Id-1075906",
+          "DocumentCurrency": "75906",
+          "NetPriceAmount": 3996891.913,
+          "Status": "s-1075906",
+          "SlItemAmount": 638062471.88,
+          "TaxCode": "06",
+          "ProductType": "06",
+          "ScheduleLineDeliveryDate": "2015-10-26",
+          "ScheduleQuantity": 4137527720.1,
+          "UnitOfMeasure": "906",
+          "to_poitem": {
+            "PurchasingDocument": "s-28830975",
+            "PurchasingDocumentItem": "30975"
+          },
+          "to_poheader": {
+            "PurchasingDocument": "rs-4305625"
+          }
+        },
+        {
+          "PurchasingDocument": "ms-1075907",
+          "PurchasingDocumentItem": "75907",
+          "ScheduleLine": "5907",
+          "Delete_mc": false,
+          "Update_mc": false,
+          "PurchasingDocumentCategory": "mentCategory-1075907",
+          "ItemType": "-1075907",
+          "Material": "Material-1075907",
+          "MaterialName": "MaterialName-1075907",
+          "MaterialBaseUnit": "907",
+          "TargetQuantity": 7364731939.826,
+          "OrderQuantity": 976576912.404,
+          "ConfirmedQty": 3138947742.764,
+          "RemainingQty": 56927614080.482,
+          "ConfirmationId": "Id-1075907",
+          "DocumentCurrency": "75907",
+          "NetPriceAmount": 3726655.782,
+          "Status": "s-1075907",
+          "SlItemAmount": 795346186.49,
+          "TaxCode": "07",
+          "ProductType": "07",
+          "ScheduleLineDeliveryDate": "2013-05-14",
+          "ScheduleQuantity": 1062513052.22,
+          "UnitOfMeasure": "907",
+          "to_poitem": {
+            "PurchasingDocument": "s-28830975",
+            "PurchasingDocumentItem": "30975"
+          },
+          "to_poheader": {
+            "PurchasingDocument": "rs-4305625"
+          }
+        }
+      ]
+    }
+  ],
+  "to_reports": [
+    {
+      "ID": "23401116-5462-425e-8c61-964a98823d6f",
+      "ConfirmationID": "D-23401116",
+      "Status": "Status-23401116",
+      "PurchasingDocumentType": "1116",
+      "PurchasingDocumentCategory": "entCategory-23401116",
+      "CompanyCode": "1116",
+      "CompanyCodeName": "CompanyCodeName-23401116",
+      "Supplier": "r-23401116",
+      "SupplierName": "SupplierName-23401116",
+      "DocumentCurrency": "01116",
+      "TotalPoAmount": 3904839856.349,
+      "PurchasingOrganization": "1116",
+      "PurchasingGroup": "116",
+      "PurchasingDocumentOrderDate": "2010-02-15",
+      "CreatedByUser": "ser-23401116",
+      "Incoterm": "116",
+      "IncotermText": "IncotermText-23401116",
+      "IncotermLocation": "IncotermLocation-23401116",
+      "ContractType": "ractType-23401116",
+      "to_poheader": {
+        "PurchasingDocument": "rs-4305625"
+      },
+      "Items": [
+        {
+          "ID": "11443046-3386-4c59-852a-4c36498aa4e3",
+          "PurchasingDocument": "t-11443046",
+          "PurchasingDocumentItem": "43046",
+          "DeliverQuantity": 3231869122.408,
+          "OrderedQuantity": 5774854029.808,
+          "DeliveryDate": "2009-11-26",
+          "MaterialCode": "erialCode-11443046",
+          "Plant": "3046",
+          "PlantName": "PlantName-11443046",
+          "ItemType": "ItemType-11443046",
+          "UOM": "046",
+          "ProductType": "46",
+          "ScheduleLine": "ScheduleLine-11443046",
+          "ServicePeriodEndDt": "2010-04-23",
+          "ServicePeriodStartDt": "2014-02-16",
+          "Comments": "Comments-11443046",
+          "isAsnCreated": true,
+          "createdAt": "2001-05-03T00:00:00.000Z",
+          "createdBy": "createdBy.6t9ie@example.com",
+          "modifiedAt": "2008-10-08T00:00:00.000Z",
+          "modifiedBy": "modifiedBy.6t9ie@example.com"
+        },
+        {
+          "ID": "11443047-8007-4e96-87b5-0e2c0d4d74d3",
+          "PurchasingDocument": "t-11443047",
+          "PurchasingDocumentItem": "43047",
+          "DeliverQuantity": 1096185774.649,
+          "OrderedQuantity": 5278695219.133,
+          "DeliveryDate": "2016-06-13",
+          "MaterialCode": "erialCode-11443047",
+          "Plant": "3047",
+          "PlantName": "PlantName-11443047",
+          "ItemType": "ItemType-11443047",
+          "UOM": "047",
+          "ProductType": "47",
+          "ScheduleLine": "ScheduleLine-11443047",
+          "ServicePeriodEndDt": "2011-02-03",
+          "ServicePeriodStartDt": "2007-04-21",
+          "Comments": "Comments-11443047",
+          "isAsnCreated": false,
+          "createdAt": "2011-07-05T00:00:00.000Z",
+          "createdBy": "createdBy.6t9if@example.com",
+          "modifiedAt": "2018-06-08T00:00:00.000Z",
+          "modifiedBy": "modifiedBy.6t9if@example.com"
+        }
+      ],
+      "createdAt": "2023-09-19T00:00:00.000Z",
+      "createdBy": "createdBy.dxkf0@example.net",
+      "modifiedAt": "2003-01-31T00:00:00.000Z",
+      "modifiedBy": "modifiedBy.dxkf0@example.com"
+    },
+    {
+      "ID": "23401117-ace6-4afa-bea3-2fabbf3a99bd",
+      "ConfirmationID": "D-23401117",
+      "Status": "Status-23401117",
+      "PurchasingDocumentType": "1117",
+      "PurchasingDocumentCategory": "entCategory-23401117",
+      "CompanyCode": "1117",
+      "CompanyCodeName": "CompanyCodeName-23401117",
+      "Supplier": "r-23401117",
+      "SupplierName": "SupplierName-23401117",
+      "DocumentCurrency": "01117",
+      "TotalPoAmount": 823558424.326,
+      "PurchasingOrganization": "1117",
+      "PurchasingGroup": "117",
+      "PurchasingDocumentOrderDate": "2017-10-08",
+      "CreatedByUser": "ser-23401117",
+      "Incoterm": "117",
+      "IncotermText": "IncotermText-23401117",
+      "IncotermLocation": "IncotermLocation-23401117",
+      "ContractType": "ractType-23401117",
+      "to_poheader": {
+        "PurchasingDocument": "rs-4305625"
+      },
+      "Items": [
+        {
+          "ID": "16169284-dae4-43cf-a372-cdc464ec69ac",
+          "PurchasingDocument": "t-16169284",
+          "PurchasingDocumentItem": "69284",
+          "DeliverQuantity": 5159662900.039,
+          "OrderedQuantity": 5528751457.235,
+          "DeliveryDate": "2010-04-06",
+          "MaterialCode": "erialCode-16169284",
+          "Plant": "9284",
+          "PlantName": "PlantName-16169284",
+          "ItemType": "ItemType-16169284",
+          "UOM": "284",
+          "ProductType": "84",
+          "ScheduleLine": "ScheduleLine-16169284",
+          "ServicePeriodEndDt": "2023-06-12",
+          "ServicePeriodStartDt": "2016-04-27",
+          "Comments": "Comments-16169284",
+          "isAsnCreated": true,
+          "createdAt": "2018-10-07T00:00:00.000Z",
+          "createdBy": "createdBy.9mkas@example.org",
+          "modifiedAt": "2015-04-19T00:00:00.000Z",
+          "modifiedBy": "modifiedBy.9mkas@example.net"
+        },
+        {
+          "ID": "16169285-c6f6-43c6-958d-3f6a2872e50c",
+          "PurchasingDocument": "t-16169285",
+          "PurchasingDocumentItem": "69285",
+          "DeliverQuantity": 3633154424.338,
+          "OrderedQuantity": 1366128987.153,
+          "DeliveryDate": "2015-03-24",
+          "MaterialCode": "erialCode-16169285",
+          "Plant": "9285",
+          "PlantName": "PlantName-16169285",
+          "ItemType": "ItemType-16169285",
+          "UOM": "285",
+          "ProductType": "85",
+          "ScheduleLine": "ScheduleLine-16169285",
+          "ServicePeriodEndDt": "2023-11-25",
+          "ServicePeriodStartDt": "2014-11-11",
+          "Comments": "Comments-16169285",
+          "isAsnCreated": false,
+          "createdAt": "2020-09-13T00:00:00.000Z",
+          "createdBy": "createdBy.9mkat@example.net",
+          "modifiedAt": "2007-11-03T00:00:00.000Z",
+          "modifiedBy": "modifiedBy.9mkat@example.com"
+        }
+      ],
+      "createdAt": "2022-06-19T00:00:00.000Z",
+      "createdBy": "createdBy.dxkf1@example.net",
+      "modifiedAt": "2016-05-12T00:00:00.000Z",
+      "modifiedBy": "modifiedBy.dxkf1@example.org"
+    }
+  ]
+}
+
+
+### POHeaders
+# @name POHeaders_PATCH
+PATCH {{server}}/odata/v4/poconfirmation/POHeaders/rs-4305625
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingDocument": "rs-4305625",
+  "confirm_ac": false,
+  "Delete_mc": false,
+  "Update_mc": false,
+  "to_Item_oc": false,
+  "PurchasingDocumentCategory": "mentCategory-4305625",
+  "PurchasingDocumentType": "5625",
+  "CompanyCode": "5625",
+  "CompanyCodeName": "CompanyCodeName-4305625",
+  "Country": "625",
+  "ContractType": "tractType-4305625",
+  "TotalPoAmount": 9108650192.513,
+  "Status": "s-4305625",
+  "RejectionCount": 87,
+  "CreatedByUser": "User-4305625",
+  "BuyerEmail": "BuyerEmail-4305625",
+  "Supplier": "er-4305625",
+  "SupplierName": "SupplierName-4305625",
+  "EmailAddress": "EmailAddress-4305625",
+  "SupplierAccountGroup": "5625",
+  "PurchasingOrganization": "5625",
+  "PurchasingGroup": "625",
+  "DocumentCurrency": "05625",
+  "PurchasingDocumentOrderDate": "2011-08-25",
+  "PurchaseContract": "ct-4305625",
+  "Incoterm": "625",
+  "IncotermText": "IncotermText-4305625",
+  "IncotermLocation": "IncotermLocation-4305625",
+  "PaymentTerms": "5625",
+  "to_Item": [
+    {
+      "PurchasingDocument": "s-28830974",
+      "PurchasingDocumentItem": "30974",
+      "confirm_sch_ac": true,
+      "Delete_mc": true,
+      "Update_mc": true,
+      "to_Schedule_oc": true,
+      "ItemType": "28830974",
+      "MaterialCode": "erialCode-28830974",
+      "Plant": "0974",
+      "PlantName": "PlantName-28830974",
+      "ItemDescription": "ItemDescription-28830974",
+      "UOM": "974",
+      "OrderedQuantity": 9721530111.574,
+      "ConfirmedQty": 8724815087.722,
+      "TargetQuantity": 7081203133.683,
+      "RemainingQty": 97216874648.735,
+      "DocumentCurrency": "30974",
+      "DeliveryDate": "2022-06-29",
+      "NetPrice": 59709247.344,
+      "Status": "-28830974",
+      "ItemTotalAmount": 2629336774.098,
+      "TaxCode": "74",
+      "ProductType": "74",
+      "to_header": {
+        "PurchasingDocument": "rs-4305625"
+      },
+      "to_Schedule": [
+        {
+          "PurchasingDocument": "ms-9178667",
+          "PurchasingDocumentItem": "78667",
+          "ScheduleLine": "8667",
+          "Delete_mc": false,
+          "Update_mc": false,
+          "PurchasingDocumentCategory": "mentCategory-9178667",
+          "ItemType": "-9178667",
+          "Material": "Material-9178667",
+          "MaterialName": "MaterialName-9178667",
+          "MaterialBaseUnit": "667",
+          "TargetQuantity": 5232926412.471,
+          "OrderQuantity": 6333124388.621,
+          "ConfirmedQty": 7190380396.162,
+          "RemainingQty": 52627883457.206,
+          "ConfirmationId": "Id-9178667",
+          "DocumentCurrency": "78667",
+          "NetPriceAmount": 37323781.47,
+          "Status": "s-9178667",
+          "SlItemAmount": 5100956168.35,
+          "TaxCode": "67",
+          "ProductType": "67",
+          "ScheduleLineDeliveryDate": "2010-05-15",
+          "ScheduleQuantity": 1759502551.769,
+          "UnitOfMeasure": "667",
+          "to_poitem": {
+            "PurchasingDocument": "s-28830974",
+            "PurchasingDocumentItem": "30974"
+          },
+          "to_poheader": {
+            "PurchasingDocument": "rs-4305625"
+          }
+        },
+        {
+          "PurchasingDocument": "ms-9178668",
+          "PurchasingDocumentItem": "78668",
+          "ScheduleLine": "8668",
+          "Delete_mc": true,
+          "Update_mc": true,
+          "PurchasingDocumentCategory": "mentCategory-9178668",
+          "ItemType": "-9178668",
+          "Material": "Material-9178668",
+          "MaterialName": "MaterialName-9178668",
+          "MaterialBaseUnit": "668",
+          "TargetQuantity": 5533464826.116,
+          "OrderQuantity": 2831776246.282,
+          "ConfirmedQty": 3600705283.737,
+          "RemainingQty": 98898641384.369,
+          "ConfirmationId": "Id-9178668",
+          "DocumentCurrency": "78668",
+          "NetPriceAmount": 19162040.487,
+          "Status": "s-9178668",
+          "SlItemAmount": 5996979377.61,
+          "TaxCode": "68",
+          "ProductType": "68",
+          "ScheduleLineDeliveryDate": "2015-10-08",
+          "ScheduleQuantity": 1523552117.066,
+          "UnitOfMeasure": "668",
+          "to_poitem": {
+            "PurchasingDocument": "s-28830974",
+            "PurchasingDocumentItem": "30974"
+          },
+          "to_poheader": {
+            "PurchasingDocument": "rs-4305625"
+          }
+        }
+      ]
+    },
+    {
+      "PurchasingDocument": "s-28830975",
+      "PurchasingDocumentItem": "30975",
+      "confirm_sch_ac": false,
+      "Delete_mc": false,
+      "Update_mc": false,
+      "to_Schedule_oc": false,
+      "ItemType": "28830975",
+      "MaterialCode": "erialCode-28830975",
+      "Plant": "0975",
+      "PlantName": "PlantName-28830975",
+      "ItemDescription": "ItemDescription-28830975",
+      "UOM": "975",
+      "OrderedQuantity": 6627461183.862,
+      "ConfirmedQty": 8607496349.704,
+      "TargetQuantity": 5683388799.033,
+      "RemainingQty": 45811427092.308,
+      "DocumentCurrency": "30975",
+      "DeliveryDate": "2011-08-30",
+      "NetPrice": 38969488.145,
+      "Status": "-28830975",
+      "ItemTotalAmount": 943607246.979,
+      "TaxCode": "75",
+      "ProductType": "75",
+      "to_header": {
+        "PurchasingDocument": "rs-4305625"
+      },
+      "to_Schedule": [
+        {
+          "PurchasingDocument": "ms-1075906",
+          "PurchasingDocumentItem": "75906",
+          "ScheduleLine": "5906",
+          "Delete_mc": true,
+          "Update_mc": true,
+          "PurchasingDocumentCategory": "mentCategory-1075906",
+          "ItemType": "-1075906",
+          "Material": "Material-1075906",
+          "MaterialName": "MaterialName-1075906",
+          "MaterialBaseUnit": "906",
+          "TargetQuantity": 6725927388.341,
+          "OrderQuantity": 5702723463.888,
+          "ConfirmedQty": 6623072591.993,
+          "RemainingQty": 98697612744.838,
+          "ConfirmationId": "Id-1075906",
+          "DocumentCurrency": "75906",
+          "NetPriceAmount": 3996891.913,
+          "Status": "s-1075906",
+          "SlItemAmount": 638062471.88,
+          "TaxCode": "06",
+          "ProductType": "06",
+          "ScheduleLineDeliveryDate": "2015-10-26",
+          "ScheduleQuantity": 4137527720.1,
+          "UnitOfMeasure": "906",
+          "to_poitem": {
+            "PurchasingDocument": "s-28830975",
+            "PurchasingDocumentItem": "30975"
+          },
+          "to_poheader": {
+            "PurchasingDocument": "rs-4305625"
+          }
+        },
+        {
+          "PurchasingDocument": "ms-1075907",
+          "PurchasingDocumentItem": "75907",
+          "ScheduleLine": "5907",
+          "Delete_mc": false,
+          "Update_mc": false,
+          "PurchasingDocumentCategory": "mentCategory-1075907",
+          "ItemType": "-1075907",
+          "Material": "Material-1075907",
+          "MaterialName": "MaterialName-1075907",
+          "MaterialBaseUnit": "907",
+          "TargetQuantity": 7364731939.826,
+          "OrderQuantity": 976576912.404,
+          "ConfirmedQty": 3138947742.764,
+          "RemainingQty": 56927614080.482,
+          "ConfirmationId": "Id-1075907",
+          "DocumentCurrency": "75907",
+          "NetPriceAmount": 3726655.782,
+          "Status": "s-1075907",
+          "SlItemAmount": 795346186.49,
+          "TaxCode": "07",
+          "ProductType": "07",
+          "ScheduleLineDeliveryDate": "2013-05-14",
+          "ScheduleQuantity": 1062513052.22,
+          "UnitOfMeasure": "907",
+          "to_poitem": {
+            "PurchasingDocument": "s-28830975",
+            "PurchasingDocumentItem": "30975"
+          },
+          "to_poheader": {
+            "PurchasingDocument": "rs-4305625"
+          }
+        }
+      ]
+    }
+  ],
+  "to_reports": [
+    {
+      "ID": "23401116-5462-425e-8c61-964a98823d6f",
+      "ConfirmationID": "D-23401116",
+      "Status": "Status-23401116",
+      "PurchasingDocumentType": "1116",
+      "PurchasingDocumentCategory": "entCategory-23401116",
+      "CompanyCode": "1116",
+      "CompanyCodeName": "CompanyCodeName-23401116",
+      "Supplier": "r-23401116",
+      "SupplierName": "SupplierName-23401116",
+      "DocumentCurrency": "01116",
+      "TotalPoAmount": 3904839856.349,
+      "PurchasingOrganization": "1116",
+      "PurchasingGroup": "116",
+      "PurchasingDocumentOrderDate": "2010-02-15",
+      "CreatedByUser": "ser-23401116",
+      "Incoterm": "116",
+      "IncotermText": "IncotermText-23401116",
+      "IncotermLocation": "IncotermLocation-23401116",
+      "ContractType": "ractType-23401116",
+      "to_poheader": {
+        "PurchasingDocument": "rs-4305625"
+      },
+      "Items": [
+        {
+          "ID": "11443046-3386-4c59-852a-4c36498aa4e3",
+          "PurchasingDocument": "t-11443046",
+          "PurchasingDocumentItem": "43046",
+          "DeliverQuantity": 3231869122.408,
+          "OrderedQuantity": 5774854029.808,
+          "DeliveryDate": "2009-11-26",
+          "MaterialCode": "erialCode-11443046",
+          "Plant": "3046",
+          "PlantName": "PlantName-11443046",
+          "ItemType": "ItemType-11443046",
+          "UOM": "046",
+          "ProductType": "46",
+          "ScheduleLine": "ScheduleLine-11443046",
+          "ServicePeriodEndDt": "2010-04-23",
+          "ServicePeriodStartDt": "2014-02-16",
+          "Comments": "Comments-11443046",
+          "isAsnCreated": true,
+          "createdAt": "2001-05-03T00:00:00.000Z",
+          "createdBy": "createdBy.6t9ie@example.com",
+          "modifiedAt": "2008-10-08T00:00:00.000Z",
+          "modifiedBy": "modifiedBy.6t9ie@example.com"
+        },
+        {
+          "ID": "11443047-8007-4e96-87b5-0e2c0d4d74d3",
+          "PurchasingDocument": "t-11443047",
+          "PurchasingDocumentItem": "43047",
+          "DeliverQuantity": 1096185774.649,
+          "OrderedQuantity": 5278695219.133,
+          "DeliveryDate": "2016-06-13",
+          "MaterialCode": "erialCode-11443047",
+          "Plant": "3047",
+          "PlantName": "PlantName-11443047",
+          "ItemType": "ItemType-11443047",
+          "UOM": "047",
+          "ProductType": "47",
+          "ScheduleLine": "ScheduleLine-11443047",
+          "ServicePeriodEndDt": "2011-02-03",
+          "ServicePeriodStartDt": "2007-04-21",
+          "Comments": "Comments-11443047",
+          "isAsnCreated": false,
+          "createdAt": "2011-07-05T00:00:00.000Z",
+          "createdBy": "createdBy.6t9if@example.com",
+          "modifiedAt": "2018-06-08T00:00:00.000Z",
+          "modifiedBy": "modifiedBy.6t9if@example.com"
+        }
+      ],
+      "createdAt": "2023-09-19T00:00:00.000Z",
+      "createdBy": "createdBy.dxkf0@example.net",
+      "modifiedAt": "2003-01-31T00:00:00.000Z",
+      "modifiedBy": "modifiedBy.dxkf0@example.com"
+    },
+    {
+      "ID": "23401117-ace6-4afa-bea3-2fabbf3a99bd",
+      "ConfirmationID": "D-23401117",
+      "Status": "Status-23401117",
+      "PurchasingDocumentType": "1117",
+      "PurchasingDocumentCategory": "entCategory-23401117",
+      "CompanyCode": "1117",
+      "CompanyCodeName": "CompanyCodeName-23401117",
+      "Supplier": "r-23401117",
+      "SupplierName": "SupplierName-23401117",
+      "DocumentCurrency": "01117",
+      "TotalPoAmount": 823558424.326,
+      "PurchasingOrganization": "1117",
+      "PurchasingGroup": "117",
+      "PurchasingDocumentOrderDate": "2017-10-08",
+      "CreatedByUser": "ser-23401117",
+      "Incoterm": "117",
+      "IncotermText": "IncotermText-23401117",
+      "IncotermLocation": "IncotermLocation-23401117",
+      "ContractType": "ractType-23401117",
+      "to_poheader": {
+        "PurchasingDocument": "rs-4305625"
+      },
+      "Items": [
+        {
+          "ID": "16169284-dae4-43cf-a372-cdc464ec69ac",
+          "PurchasingDocument": "t-16169284",
+          "PurchasingDocumentItem": "69284",
+          "DeliverQuantity": 5159662900.039,
+          "OrderedQuantity": 5528751457.235,
+          "DeliveryDate": "2010-04-06",
+          "MaterialCode": "erialCode-16169284",
+          "Plant": "9284",
+          "PlantName": "PlantName-16169284",
+          "ItemType": "ItemType-16169284",
+          "UOM": "284",
+          "ProductType": "84",
+          "ScheduleLine": "ScheduleLine-16169284",
+          "ServicePeriodEndDt": "2023-06-12",
+          "ServicePeriodStartDt": "2016-04-27",
+          "Comments": "Comments-16169284",
+          "isAsnCreated": true,
+          "createdAt": "2018-10-07T00:00:00.000Z",
+          "createdBy": "createdBy.9mkas@example.org",
+          "modifiedAt": "2015-04-19T00:00:00.000Z",
+          "modifiedBy": "modifiedBy.9mkas@example.net"
+        },
+        {
+          "ID": "16169285-c6f6-43c6-958d-3f6a2872e50c",
+          "PurchasingDocument": "t-16169285",
+          "PurchasingDocumentItem": "69285",
+          "DeliverQuantity": 3633154424.338,
+          "OrderedQuantity": 1366128987.153,
+          "DeliveryDate": "2015-03-24",
+          "MaterialCode": "erialCode-16169285",
+          "Plant": "9285",
+          "PlantName": "PlantName-16169285",
+          "ItemType": "ItemType-16169285",
+          "UOM": "285",
+          "ProductType": "85",
+          "ScheduleLine": "ScheduleLine-16169285",
+          "ServicePeriodEndDt": "2023-11-25",
+          "ServicePeriodStartDt": "2014-11-11",
+          "Comments": "Comments-16169285",
+          "isAsnCreated": false,
+          "createdAt": "2020-09-13T00:00:00.000Z",
+          "createdBy": "createdBy.9mkat@example.net",
+          "modifiedAt": "2007-11-03T00:00:00.000Z",
+          "modifiedBy": "modifiedBy.9mkat@example.com"
+        }
+      ],
+      "createdAt": "2022-06-19T00:00:00.000Z",
+      "createdBy": "createdBy.dxkf1@example.net",
+      "modifiedAt": "2016-05-12T00:00:00.000Z",
+      "modifiedBy": "modifiedBy.dxkf1@example.org"
+    }
+  ]
+}
+
+
+### POHeaders
+# @name POHeaders_DELETE
+DELETE {{server}}/odata/v4/poconfirmation/POHeaders/rs-4305625
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### POItems
+# @name POItems_GET
+GET {{server}}/odata/v4/poconfirmation/POItems
+Authorization: Basic {{username}}:{{password}}
+
+
+### POItems
+# @name POItems_POST
+POST {{server}}/odata/v4/poconfirmation/POItems
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingDocument": "s-28830974",
+  "PurchasingDocumentItem": "30974",
+  "confirm_sch_ac": true,
+  "Delete_mc": true,
+  "Update_mc": true,
+  "to_Schedule_oc": true,
+  "ItemType": "28830974",
+  "MaterialCode": "erialCode-28830974",
+  "Plant": "0974",
+  "PlantName": "PlantName-28830974",
+  "ItemDescription": "ItemDescription-28830974",
+  "UOM": "974",
+  "OrderedQuantity": 9721530111.574,
+  "ConfirmedQty": 8724815087.722,
+  "TargetQuantity": 7081203133.683,
+  "RemainingQty": 97216874648.735,
+  "DocumentCurrency": "30974",
+  "DeliveryDate": "2022-06-29",
+  "NetPrice": 59709247.344,
+  "Status": "-28830974",
+  "ItemTotalAmount": 2629336774.098,
+  "TaxCode": "74",
+  "ProductType": "74",
+  "to_header": {
+    "PurchasingDocument": "rs-4305625"
+  },
+  "to_Schedule": [
+    {
+      "PurchasingDocument": "ms-9178667",
+      "PurchasingDocumentItem": "78667",
+      "ScheduleLine": "8667",
+      "Delete_mc": false,
+      "Update_mc": false,
+      "PurchasingDocumentCategory": "mentCategory-9178667",
+      "ItemType": "-9178667",
+      "Material": "Material-9178667",
+      "MaterialName": "MaterialName-9178667",
+      "MaterialBaseUnit": "667",
+      "TargetQuantity": 5232926412.471,
+      "OrderQuantity": 6333124388.621,
+      "ConfirmedQty": 7190380396.162,
+      "RemainingQty": 52627883457.206,
+      "ConfirmationId": "Id-9178667",
+      "DocumentCurrency": "78667",
+      "NetPriceAmount": 37323781.47,
+      "Status": "s-9178667",
+      "SlItemAmount": 5100956168.35,
+      "TaxCode": "67",
+      "ProductType": "67",
+      "ScheduleLineDeliveryDate": "2010-05-15",
+      "ScheduleQuantity": 1759502551.769,
+      "UnitOfMeasure": "667",
+      "to_poitem": {
+        "PurchasingDocument": "s-28830974",
+        "PurchasingDocumentItem": "30974"
+      },
+      "to_poheader": {
+        "PurchasingDocument": "rs-4305625"
+      }
+    },
+    {
+      "PurchasingDocument": "ms-9178668",
+      "PurchasingDocumentItem": "78668",
+      "ScheduleLine": "8668",
+      "Delete_mc": true,
+      "Update_mc": true,
+      "PurchasingDocumentCategory": "mentCategory-9178668",
+      "ItemType": "-9178668",
+      "Material": "Material-9178668",
+      "MaterialName": "MaterialName-9178668",
+      "MaterialBaseUnit": "668",
+      "TargetQuantity": 5533464826.116,
+      "OrderQuantity": 2831776246.282,
+      "ConfirmedQty": 3600705283.737,
+      "RemainingQty": 98898641384.369,
+      "ConfirmationId": "Id-9178668",
+      "DocumentCurrency": "78668",
+      "NetPriceAmount": 19162040.487,
+      "Status": "s-9178668",
+      "SlItemAmount": 5996979377.61,
+      "TaxCode": "68",
+      "ProductType": "68",
+      "ScheduleLineDeliveryDate": "2015-10-08",
+      "ScheduleQuantity": 1523552117.066,
+      "UnitOfMeasure": "668",
+      "to_poitem": {
+        "PurchasingDocument": "s-28830974",
+        "PurchasingDocumentItem": "30974"
+      },
+      "to_poheader": {
+        "PurchasingDocument": "rs-4305625"
+      }
+    }
+  ]
+}
+
+
+### POItems
+# @name POItems_PATCH
+PATCH {{server}}/odata/v4/poconfirmation/POItems(PurchasingDocument='s-28830974',PurchasingDocumentItem='30974')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingDocument": "s-28830974",
+  "PurchasingDocumentItem": "30974",
+  "confirm_sch_ac": true,
+  "Delete_mc": true,
+  "Update_mc": true,
+  "to_Schedule_oc": true,
+  "ItemType": "28830974",
+  "MaterialCode": "erialCode-28830974",
+  "Plant": "0974",
+  "PlantName": "PlantName-28830974",
+  "ItemDescription": "ItemDescription-28830974",
+  "UOM": "974",
+  "OrderedQuantity": 9721530111.574,
+  "ConfirmedQty": 8724815087.722,
+  "TargetQuantity": 7081203133.683,
+  "RemainingQty": 97216874648.735,
+  "DocumentCurrency": "30974",
+  "DeliveryDate": "2022-06-29",
+  "NetPrice": 59709247.344,
+  "Status": "-28830974",
+  "ItemTotalAmount": 2629336774.098,
+  "TaxCode": "74",
+  "ProductType": "74",
+  "to_header": {
+    "PurchasingDocument": "rs-4305625"
+  },
+  "to_Schedule": [
+    {
+      "PurchasingDocument": "ms-9178667",
+      "PurchasingDocumentItem": "78667",
+      "ScheduleLine": "8667",
+      "Delete_mc": false,
+      "Update_mc": false,
+      "PurchasingDocumentCategory": "mentCategory-9178667",
+      "ItemType": "-9178667",
+      "Material": "Material-9178667",
+      "MaterialName": "MaterialName-9178667",
+      "MaterialBaseUnit": "667",
+      "TargetQuantity": 5232926412.471,
+      "OrderQuantity": 6333124388.621,
+      "ConfirmedQty": 7190380396.162,
+      "RemainingQty": 52627883457.206,
+      "ConfirmationId": "Id-9178667",
+      "DocumentCurrency": "78667",
+      "NetPriceAmount": 37323781.47,
+      "Status": "s-9178667",
+      "SlItemAmount": 5100956168.35,
+      "TaxCode": "67",
+      "ProductType": "67",
+      "ScheduleLineDeliveryDate": "2010-05-15",
+      "ScheduleQuantity": 1759502551.769,
+      "UnitOfMeasure": "667",
+      "to_poitem": {
+        "PurchasingDocument": "s-28830974",
+        "PurchasingDocumentItem": "30974"
+      },
+      "to_poheader": {
+        "PurchasingDocument": "rs-4305625"
+      }
+    },
+    {
+      "PurchasingDocument": "ms-9178668",
+      "PurchasingDocumentItem": "78668",
+      "ScheduleLine": "8668",
+      "Delete_mc": true,
+      "Update_mc": true,
+      "PurchasingDocumentCategory": "mentCategory-9178668",
+      "ItemType": "-9178668",
+      "Material": "Material-9178668",
+      "MaterialName": "MaterialName-9178668",
+      "MaterialBaseUnit": "668",
+      "TargetQuantity": 5533464826.116,
+      "OrderQuantity": 2831776246.282,
+      "ConfirmedQty": 3600705283.737,
+      "RemainingQty": 98898641384.369,
+      "ConfirmationId": "Id-9178668",
+      "DocumentCurrency": "78668",
+      "NetPriceAmount": 19162040.487,
+      "Status": "s-9178668",
+      "SlItemAmount": 5996979377.61,
+      "TaxCode": "68",
+      "ProductType": "68",
+      "ScheduleLineDeliveryDate": "2015-10-08",
+      "ScheduleQuantity": 1523552117.066,
+      "UnitOfMeasure": "668",
+      "to_poitem": {
+        "PurchasingDocument": "s-28830974",
+        "PurchasingDocumentItem": "30974"
+      },
+      "to_poheader": {
+        "PurchasingDocument": "rs-4305625"
+      }
+    }
+  ]
+}
+
+
+### POItems
+# @name POItems_DELETE
+DELETE {{server}}/odata/v4/poconfirmation/POItems(PurchasingDocument='s-28830974',PurchasingDocumentItem='30974')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### POScheduleItems
+# @name POScheduleItems_GET
+GET {{server}}/odata/v4/poconfirmation/POScheduleItems
+Authorization: Basic {{username}}:{{password}}
+
+
+### POScheduleItems
+# @name POScheduleItems_POST
+POST {{server}}/odata/v4/poconfirmation/POScheduleItems
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingDocument": "ms-9178667",
+  "PurchasingDocumentItem": "78667",
+  "ScheduleLine": "8667",
+  "Delete_mc": false,
+  "Update_mc": false,
+  "PurchasingDocumentCategory": "mentCategory-9178667",
+  "ItemType": "-9178667",
+  "Material": "Material-9178667",
+  "MaterialName": "MaterialName-9178667",
+  "MaterialBaseUnit": "667",
+  "TargetQuantity": 5232926412.471,
+  "OrderQuantity": 6333124388.621,
+  "ConfirmedQty": 7190380396.162,
+  "RemainingQty": 52627883457.206,
+  "ConfirmationId": "Id-9178667",
+  "DocumentCurrency": "78667",
+  "NetPriceAmount": 37323781.47,
+  "Status": "s-9178667",
+  "SlItemAmount": 5100956168.35,
+  "TaxCode": "67",
+  "ProductType": "67",
+  "ScheduleLineDeliveryDate": "2010-05-15",
+  "ScheduleQuantity": 1759502551.769,
+  "UnitOfMeasure": "667",
+  "to_poitem": {
+    "PurchasingDocument": "s-28830974",
+    "PurchasingDocumentItem": "30974"
+  },
+  "to_poheader": {
+    "PurchasingDocument": "rs-4305625"
+  }
+}
+
+
+### POScheduleItems
+# @name POScheduleItems_PATCH
+PATCH {{server}}/odata/v4/poconfirmation/POScheduleItems(PurchasingDocument='ms-9178667',PurchasingDocumentItem='78667',ScheduleLine='8667')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingDocument": "ms-9178667",
+  "PurchasingDocumentItem": "78667",
+  "ScheduleLine": "8667",
+  "Delete_mc": false,
+  "Update_mc": false,
+  "PurchasingDocumentCategory": "mentCategory-9178667",
+  "ItemType": "-9178667",
+  "Material": "Material-9178667",
+  "MaterialName": "MaterialName-9178667",
+  "MaterialBaseUnit": "667",
+  "TargetQuantity": 5232926412.471,
+  "OrderQuantity": 6333124388.621,
+  "ConfirmedQty": 7190380396.162,
+  "RemainingQty": 52627883457.206,
+  "ConfirmationId": "Id-9178667",
+  "DocumentCurrency": "78667",
+  "NetPriceAmount": 37323781.47,
+  "Status": "s-9178667",
+  "SlItemAmount": 5100956168.35,
+  "TaxCode": "67",
+  "ProductType": "67",
+  "ScheduleLineDeliveryDate": "2010-05-15",
+  "ScheduleQuantity": 1759502551.769,
+  "UnitOfMeasure": "667",
+  "to_poitem": {
+    "PurchasingDocument": "s-28830974",
+    "PurchasingDocumentItem": "30974"
+  },
+  "to_poheader": {
+    "PurchasingDocument": "rs-4305625"
+  }
+}
+
+
+### POScheduleItems
+# @name POScheduleItems_DELETE
+DELETE {{server}}/odata/v4/poconfirmation/POScheduleItems(PurchasingDocument='ms-9178667',PurchasingDocumentItem='78667',ScheduleLine='8667')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### POConfirmationHeader
+# @name POConfirmationHeader_GET
+GET {{server}}/odata/v4/poconfirmation/POConfirmationHeader
+Authorization: Basic {{username}}:{{password}}
+
+
+### POConfirmationHeader
+# @name POConfirmationHeader_POST
+POST {{server}}/odata/v4/poconfirmation/POConfirmationHeader
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "23401116-5462-425e-8c61-964a98823d6f",
+  "ConfirmationID": "D-23401116",
+  "Status": "Status-23401116",
+  "PurchasingDocumentType": "1116",
+  "PurchasingDocumentCategory": "entCategory-23401116",
+  "CompanyCode": "1116",
+  "CompanyCodeName": "CompanyCodeName-23401116",
+  "Supplier": "r-23401116",
+  "SupplierName": "SupplierName-23401116",
+  "DocumentCurrency": "01116",
+  "TotalPoAmount": 3904839856.349,
+  "PurchasingOrganization": "1116",
+  "PurchasingGroup": "116",
+  "PurchasingDocumentOrderDate": "2010-02-15",
+  "CreatedByUser": "ser-23401116",
+  "Incoterm": "116",
+  "IncotermText": "IncotermText-23401116",
+  "IncotermLocation": "IncotermLocation-23401116",
+  "ContractType": "ractType-23401116",
+  "to_poheader": {
+    "PurchasingDocument": "rs-4305625"
+  },
+  "Items": [
+    {
+      "ID": "11443046-3386-4c59-852a-4c36498aa4e3",
+      "PurchasingDocument": "t-11443046",
+      "PurchasingDocumentItem": "43046",
+      "DeliverQuantity": 3231869122.408,
+      "OrderedQuantity": 5774854029.808,
+      "DeliveryDate": "2009-11-26",
+      "MaterialCode": "erialCode-11443046",
+      "Plant": "3046",
+      "PlantName": "PlantName-11443046",
+      "ItemType": "ItemType-11443046",
+      "UOM": "046",
+      "ProductType": "46",
+      "ScheduleLine": "ScheduleLine-11443046",
+      "ServicePeriodEndDt": "2010-04-23",
+      "ServicePeriodStartDt": "2014-02-16",
+      "Comments": "Comments-11443046",
+      "isAsnCreated": true,
+      "createdAt": "2001-05-03T00:00:00.000Z",
+      "createdBy": "createdBy.6t9ie@example.com",
+      "modifiedAt": "2008-10-08T00:00:00.000Z",
+      "modifiedBy": "modifiedBy.6t9ie@example.com"
+    },
+    {
+      "ID": "11443047-8007-4e96-87b5-0e2c0d4d74d3",
+      "PurchasingDocument": "t-11443047",
+      "PurchasingDocumentItem": "43047",
+      "DeliverQuantity": 1096185774.649,
+      "OrderedQuantity": 5278695219.133,
+      "DeliveryDate": "2016-06-13",
+      "MaterialCode": "erialCode-11443047",
+      "Plant": "3047",
+      "PlantName": "PlantName-11443047",
+      "ItemType": "ItemType-11443047",
+      "UOM": "047",
+      "ProductType": "47",
+      "ScheduleLine": "ScheduleLine-11443047",
+      "ServicePeriodEndDt": "2011-02-03",
+      "ServicePeriodStartDt": "2007-04-21",
+      "Comments": "Comments-11443047",
+      "isAsnCreated": false,
+      "createdAt": "2011-07-05T00:00:00.000Z",
+      "createdBy": "createdBy.6t9if@example.com",
+      "modifiedAt": "2018-06-08T00:00:00.000Z",
+      "modifiedBy": "modifiedBy.6t9if@example.com"
+    }
+  ],
+  "createdAt": "2023-09-19T00:00:00.000Z",
+  "createdBy": "createdBy.dxkf0@example.net",
+  "modifiedAt": "2003-01-31T00:00:00.000Z",
+  "modifiedBy": "modifiedBy.dxkf0@example.com"
+}
+
+
+### POConfirmationHeader
+# @name POConfirmationHeader_PATCH
+PATCH {{server}}/odata/v4/poconfirmation/POConfirmationHeader/23401116-5462-425e-8c61-964a98823d6f
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "23401116-5462-425e-8c61-964a98823d6f",
+  "ConfirmationID": "D-23401116",
+  "Status": "Status-23401116",
+  "PurchasingDocumentType": "1116",
+  "PurchasingDocumentCategory": "entCategory-23401116",
+  "CompanyCode": "1116",
+  "CompanyCodeName": "CompanyCodeName-23401116",
+  "Supplier": "r-23401116",
+  "SupplierName": "SupplierName-23401116",
+  "DocumentCurrency": "01116",
+  "TotalPoAmount": 3904839856.349,
+  "PurchasingOrganization": "1116",
+  "PurchasingGroup": "116",
+  "PurchasingDocumentOrderDate": "2010-02-15",
+  "CreatedByUser": "ser-23401116",
+  "Incoterm": "116",
+  "IncotermText": "IncotermText-23401116",
+  "IncotermLocation": "IncotermLocation-23401116",
+  "ContractType": "ractType-23401116",
+  "to_poheader": {
+    "PurchasingDocument": "rs-4305625"
+  },
+  "Items": [
+    {
+      "ID": "11443046-3386-4c59-852a-4c36498aa4e3",
+      "PurchasingDocument": "t-11443046",
+      "PurchasingDocumentItem": "43046",
+      "DeliverQuantity": 3231869122.408,
+      "OrderedQuantity": 5774854029.808,
+      "DeliveryDate": "2009-11-26",
+      "MaterialCode": "erialCode-11443046",
+      "Plant": "3046",
+      "PlantName": "PlantName-11443046",
+      "ItemType": "ItemType-11443046",
+      "UOM": "046",
+      "ProductType": "46",
+      "ScheduleLine": "ScheduleLine-11443046",
+      "ServicePeriodEndDt": "2010-04-23",
+      "ServicePeriodStartDt": "2014-02-16",
+      "Comments": "Comments-11443046",
+      "isAsnCreated": true,
+      "createdAt": "2001-05-03T00:00:00.000Z",
+      "createdBy": "createdBy.6t9ie@example.com",
+      "modifiedAt": "2008-10-08T00:00:00.000Z",
+      "modifiedBy": "modifiedBy.6t9ie@example.com"
+    },
+    {
+      "ID": "11443047-8007-4e96-87b5-0e2c0d4d74d3",
+      "PurchasingDocument": "t-11443047",
+      "PurchasingDocumentItem": "43047",
+      "DeliverQuantity": 1096185774.649,
+      "OrderedQuantity": 5278695219.133,
+      "DeliveryDate": "2016-06-13",
+      "MaterialCode": "erialCode-11443047",
+      "Plant": "3047",
+      "PlantName": "PlantName-11443047",
+      "ItemType": "ItemType-11443047",
+      "UOM": "047",
+      "ProductType": "47",
+      "ScheduleLine": "ScheduleLine-11443047",
+      "ServicePeriodEndDt": "2011-02-03",
+      "ServicePeriodStartDt": "2007-04-21",
+      "Comments": "Comments-11443047",
+      "isAsnCreated": false,
+      "createdAt": "2011-07-05T00:00:00.000Z",
+      "createdBy": "createdBy.6t9if@example.com",
+      "modifiedAt": "2018-06-08T00:00:00.000Z",
+      "modifiedBy": "modifiedBy.6t9if@example.com"
+    }
+  ],
+  "createdAt": "2023-09-19T00:00:00.000Z",
+  "createdBy": "createdBy.dxkf0@example.net",
+  "modifiedAt": "2003-01-31T00:00:00.000Z",
+  "modifiedBy": "modifiedBy.dxkf0@example.com"
+}
+
+
+### POConfirmationHeader
+# @name POConfirmationHeader_DELETE
+DELETE {{server}}/odata/v4/poconfirmation/POConfirmationHeader/23401116-5462-425e-8c61-964a98823d6f
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### POConfirmationItems
+# @name POConfirmationItems_GET
+GET {{server}}/odata/v4/poconfirmation/POConfirmationItems
+Authorization: Basic {{username}}:{{password}}
+
+
+### POConfirmationItems
+# @name POConfirmationItems_POST
+POST {{server}}/odata/v4/poconfirmation/POConfirmationItems
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "11443046-3386-4c59-852a-4c36498aa4e3",
+  "PurchasingDocument": "t-11443046",
+  "PurchasingDocumentItem": "43046",
+  "DeliverQuantity": 3231869122.408,
+  "OrderedQuantity": 5774854029.808,
+  "DeliveryDate": "2009-11-26",
+  "MaterialCode": "erialCode-11443046",
+  "Plant": "3046",
+  "PlantName": "PlantName-11443046",
+  "ItemType": "ItemType-11443046",
+  "UOM": "046",
+  "ProductType": "46",
+  "ScheduleLine": "ScheduleLine-11443046",
+  "ServicePeriodEndDt": "2010-04-23",
+  "ServicePeriodStartDt": "2014-02-16",
+  "Comments": "Comments-11443046",
+  "isAsnCreated": true,
+  "createdAt": "2001-05-03T00:00:00.000Z",
+  "createdBy": "createdBy.6t9ie@example.com",
+  "modifiedAt": "2008-10-08T00:00:00.000Z",
+  "modifiedBy": "modifiedBy.6t9ie@example.com"
+}
+
+
+### POConfirmationItems
+# @name POConfirmationItems_PATCH
+PATCH {{server}}/odata/v4/poconfirmation/POConfirmationItems/11443046-3386-4c59-852a-4c36498aa4e3
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "11443046-3386-4c59-852a-4c36498aa4e3",
+  "PurchasingDocument": "t-11443046",
+  "PurchasingDocumentItem": "43046",
+  "DeliverQuantity": 3231869122.408,
+  "OrderedQuantity": 5774854029.808,
+  "DeliveryDate": "2009-11-26",
+  "MaterialCode": "erialCode-11443046",
+  "Plant": "3046",
+  "PlantName": "PlantName-11443046",
+  "ItemType": "ItemType-11443046",
+  "UOM": "046",
+  "ProductType": "46",
+  "ScheduleLine": "ScheduleLine-11443046",
+  "ServicePeriodEndDt": "2010-04-23",
+  "ServicePeriodStartDt": "2014-02-16",
+  "Comments": "Comments-11443046",
+  "isAsnCreated": true,
+  "createdAt": "2001-05-03T00:00:00.000Z",
+  "createdBy": "createdBy.6t9ie@example.com",
+  "modifiedAt": "2008-10-08T00:00:00.000Z",
+  "modifiedBy": "modifiedBy.6t9ie@example.com"
+}
+
+
+### POConfirmationItems
+# @name POConfirmationItems_DELETE
+DELETE {{server}}/odata/v4/poconfirmation/POConfirmationItems/11443046-3386-4c59-852a-4c36498aa4e3
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHCompanyCodes
+# @name VHCompanyCodes_GET
+GET {{server}}/odata/v4/poconfirmation/VHCompanyCodes
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHCompanyCodes
+# @name VHCompanyCodes_POST
+POST {{server}}/odata/v4/poconfirmation/VHCompanyCodes
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHCompanyCodes-28400912",
+  "CompanyCode": "0912",
+  "CompanyCodeName": "CompanyCodeName-28400912",
+  "Supplier": "r-28400912",
+  "Cnt": 10
+}
+
+
+### VHCompanyCodes
+# @name VHCompanyCodes_PATCH
+PATCH {{server}}/odata/v4/poconfirmation/VHCompanyCodes/VHCompanyCodes-28400912
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHCompanyCodes-28400912",
+  "CompanyCode": "0912",
+  "CompanyCodeName": "CompanyCodeName-28400912",
+  "Supplier": "r-28400912",
+  "Cnt": 10
+}
+
+
+### VHCompanyCodes
+# @name VHCompanyCodes_DELETE
+DELETE {{server}}/odata/v4/poconfirmation/VHCompanyCodes/VHCompanyCodes-28400912
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHCountryRegions
+# @name VHCountryRegions_GET
+GET {{server}}/odata/v4/poconfirmation/VHCountryRegions
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHCountryRegions
+# @name VHCountryRegions_POST
+POST {{server}}/odata/v4/poconfirmation/VHCountryRegions
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHCountryRegions-3879268",
+  "AddressCountry": "268",
+  "AddressRegion": "268",
+  "AddressCountryName": "tryName-3879268",
+  "AddressRegionName": "ssRegionName-3879268",
+  "Cnt": 99
+}
+
+
+### VHCountryRegions
+# @name VHCountryRegions_PATCH
+PATCH {{server}}/odata/v4/poconfirmation/VHCountryRegions/VHCountryRegions-3879268
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHCountryRegions-3879268",
+  "AddressCountry": "268",
+  "AddressRegion": "268",
+  "AddressCountryName": "tryName-3879268",
+  "AddressRegionName": "ssRegionName-3879268",
+  "Cnt": 99
+}
+
+
+### VHCountryRegions
+# @name VHCountryRegions_DELETE
+DELETE {{server}}/odata/v4/poconfirmation/VHCountryRegions/VHCountryRegions-3879268
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHCurrencies
+# @name VHCurrencies_GET
+GET {{server}}/odata/v4/poconfirmation/VHCurrencies
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHCurrencies
+# @name VHCurrencies_POST
+POST {{server}}/odata/v4/poconfirmation/VHCurrencies
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Currency": "20477",
+  "CurrencyName": "CurrencyName-13220477"
+}
+
+
+### VHCurrencies
+# @name VHCurrencies_PATCH
+PATCH {{server}}/odata/v4/poconfirmation/VHCurrencies/20477
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Currency": "20477",
+  "CurrencyName": "CurrencyName-13220477"
+}
+
+
+### VHCurrencies
+# @name VHCurrencies_DELETE
+DELETE {{server}}/odata/v4/poconfirmation/VHCurrencies/20477
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHPurchaseContractItems
+# @name VHPurchaseContractItems_GET
+GET {{server}}/odata/v4/poconfirmation/VHPurchaseContractItems
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHPurchaseContractItems
+# @name VHPurchaseContractItems_POST
+POST {{server}}/odata/v4/poconfirmation/VHPurchaseContractItems
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHPurchaseContractItems-13005770",
+  "PurchaseContract": "t-13005770",
+  "PurchaseContractItem": "05770",
+  "Supplier": "r-13005770",
+  "SupplierName": "SupplierName-13005770",
+  "Material": "Material-13005770",
+  "MaterialName": "MaterialName-13005770",
+  "Plant": "5770",
+  "PlantName": "PlantName-13005770",
+  "PurchaseContractItemText": "PurchaseContractItemText-13005770",
+  "CreationDate": "2006-06-27T00:00:00.000Z",
+  "Cnt": 38
+}
+
+
+### VHPurchaseContractItems
+# @name VHPurchaseContractItems_PATCH
+PATCH {{server}}/odata/v4/poconfirmation/VHPurchaseContractItems/VHPurchaseContractItems-13005770
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHPurchaseContractItems-13005770",
+  "PurchaseContract": "t-13005770",
+  "PurchaseContractItem": "05770",
+  "Supplier": "r-13005770",
+  "SupplierName": "SupplierName-13005770",
+  "Material": "Material-13005770",
+  "MaterialName": "MaterialName-13005770",
+  "Plant": "5770",
+  "PlantName": "PlantName-13005770",
+  "PurchaseContractItemText": "PurchaseContractItemText-13005770",
+  "CreationDate": "2006-06-27T00:00:00.000Z",
+  "Cnt": 38
+}
+
+
+### VHPurchaseContractItems
+# @name VHPurchaseContractItems_DELETE
+DELETE {{server}}/odata/v4/poconfirmation/VHPurchaseContractItems/VHPurchaseContractItems-13005770
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHPaymentTerms
+# @name VHPaymentTerms_GET
+GET {{server}}/odata/v4/poconfirmation/VHPaymentTerms
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHPaymentTerms
+# @name VHPaymentTerms_POST
+POST {{server}}/odata/v4/poconfirmation/VHPaymentTerms
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PaymentTerms": "0260",
+  "PaymentTermsValidityMonthDay": "60",
+  "DaysFromBaselineDateForPayt1": 855,
+  "DaysFromBaselineDateForPayt2": 359,
+  "DaysFromBaselineDateForPayt3": 342,
+  "CashDiscountPercentageRate1": 23.745,
+  "CashDiscountPercentageRate2": 69.426,
+  "PaymentTermsName": "PaymentTermsName-11530260"
+}
+
+
+### VHPaymentTerms
+# @name VHPaymentTerms_PATCH
+PATCH {{server}}/odata/v4/poconfirmation/VHPaymentTerms(PaymentTerms='0260',PaymentTermsValidityMonthDay='60')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PaymentTerms": "0260",
+  "PaymentTermsValidityMonthDay": "60",
+  "DaysFromBaselineDateForPayt1": 855,
+  "DaysFromBaselineDateForPayt2": 359,
+  "DaysFromBaselineDateForPayt3": 342,
+  "CashDiscountPercentageRate1": 23.745,
+  "CashDiscountPercentageRate2": 69.426,
+  "PaymentTermsName": "PaymentTermsName-11530260"
+}
+
+
+### VHPaymentTerms
+# @name VHPaymentTerms_DELETE
+DELETE {{server}}/odata/v4/poconfirmation/VHPaymentTerms(PaymentTerms='0260',PaymentTermsValidityMonthDay='60')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHIncotermsClassifications
+# @name VHIncotermsClassifications_GET
+GET {{server}}/odata/v4/poconfirmation/VHIncotermsClassifications
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHIncotermsClassifications
+# @name VHIncotermsClassifications_POST
+POST {{server}}/odata/v4/poconfirmation/VHIncotermsClassifications
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHIncotermsClassifications-1485404",
+  "IncotermsClassification": "404",
+  "IncotermsVersion": "5404",
+  "LocationIsMandatory": "4",
+  "IncotermsClassificationName": "ermsClassificationName-1485404",
+  "Cnt": 78
+}
+
+
+### VHIncotermsClassifications
+# @name VHIncotermsClassifications_PATCH
+PATCH {{server}}/odata/v4/poconfirmation/VHIncotermsClassifications/VHIncotermsClassifications-1485404
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHIncotermsClassifications-1485404",
+  "IncotermsClassification": "404",
+  "IncotermsVersion": "5404",
+  "LocationIsMandatory": "4",
+  "IncotermsClassificationName": "ermsClassificationName-1485404",
+  "Cnt": 78
+}
+
+
+### VHIncotermsClassifications
+# @name VHIncotermsClassifications_DELETE
+DELETE {{server}}/odata/v4/poconfirmation/VHIncotermsClassifications/VHIncotermsClassifications-1485404
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHPurchasingGroups
+# @name VHPurchasingGroups_GET
+GET {{server}}/odata/v4/poconfirmation/VHPurchasingGroups
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHPurchasingGroups
+# @name VHPurchasingGroups_POST
+POST {{server}}/odata/v4/poconfirmation/VHPurchasingGroups
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingGroup": "173",
+  "PurchasingGroupName": "gGroupName-5298173"
+}
+
+
+### VHPurchasingGroups
+# @name VHPurchasingGroups_PATCH
+PATCH {{server}}/odata/v4/poconfirmation/VHPurchasingGroups/173
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingGroup": "173",
+  "PurchasingGroupName": "gGroupName-5298173"
+}
+
+
+### VHPurchasingGroups
+# @name VHPurchasingGroups_DELETE
+DELETE {{server}}/odata/v4/poconfirmation/VHPurchasingGroups/173
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHSuppliers
+# @name VHSuppliers_GET
+GET {{server}}/odata/v4/poconfirmation/VHSuppliers
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHSuppliers
+# @name VHSuppliers_POST
+POST {{server}}/odata/v4/poconfirmation/VHSuppliers
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHSuppliers-623010",
+  "Supplier": "ier-623010",
+  "SupplierName": "SupplierName-623010",
+  "CountryKey": "010",
+  "CountryName": "CountryName-623010",
+  "City": "City-623010",
+  "PostalCode": "ode-623010",
+  "Region": "010",
+  "RegionName": "RegionName-623010",
+  "CompanyCode": "3010",
+  "Cnt": 9
+}
+
+
+### VHSuppliers
+# @name VHSuppliers_PATCH
+PATCH {{server}}/odata/v4/poconfirmation/VHSuppliers/VHSuppliers-623010
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHSuppliers-623010",
+  "Supplier": "ier-623010",
+  "SupplierName": "SupplierName-623010",
+  "CountryKey": "010",
+  "CountryName": "CountryName-623010",
+  "City": "City-623010",
+  "PostalCode": "ode-623010",
+  "Region": "010",
+  "RegionName": "RegionName-623010",
+  "CompanyCode": "3010",
+  "Cnt": 9
+}
+
+
+### VHSuppliers
+# @name VHSuppliers_DELETE
+DELETE {{server}}/odata/v4/poconfirmation/VHSuppliers/VHSuppliers-623010
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHPurchasingOrganizations
+# @name VHPurchasingOrganizations_GET
+GET {{server}}/odata/v4/poconfirmation/VHPurchasingOrganizations
+Authorization: Basic {{username}}:{{password}}
+
+
+### VHPurchasingOrganizations
+# @name VHPurchasingOrganizations_POST
+POST {{server}}/odata/v4/poconfirmation/VHPurchasingOrganizations
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHPurchasingOrganizations-23193871",
+  "PurchasingOrganization": "3871",
+  "PurchasingOrganizationName": "izationName-23193871",
+  "Supplier": "r-23193871",
+  "CompanyCode": "3871",
+  "Cnt": 98
+}
+
+
+### VHPurchasingOrganizations
+# @name VHPurchasingOrganizations_PATCH
+PATCH {{server}}/odata/v4/poconfirmation/VHPurchasingOrganizations/VHPurchasingOrganizations-23193871
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "VHPurchasingOrganizations-23193871",
+  "PurchasingOrganization": "3871",
+  "PurchasingOrganizationName": "izationName-23193871",
+  "Supplier": "r-23193871",
+  "CompanyCode": "3871",
+  "Cnt": 98
+}
+
+
+### VHPurchasingOrganizations
+# @name VHPurchasingOrganizations_DELETE
+DELETE {{server}}/odata/v4/poconfirmation/VHPurchasingOrganizations/VHPurchasingOrganizations-23193871
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### Status
+# @name Status_GET
+GET {{server}}/odata/v4/poconfirmation/Status
+Authorization: Basic {{username}}:{{password}}
+
+
+### purchaseCategoryType
+# @name purchaseCategoryType_GET
+GET {{server}}/odata/v4/poconfirmation/purchaseCategoryType
+Authorization: Basic {{username}}:{{password}}
+
+
+### purchaseCategoryType
+# @name purchaseCategoryType_POST
+POST {{server}}/odata/v4/poconfirmation/purchaseCategoryType
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "type": "purchaseCategoryType-22345623"
+}
+
+
+### purchaseCategoryType
+# @name purchaseCategoryType_PATCH
+PATCH {{server}}/odata/v4/poconfirmation/purchaseCategoryType/purchaseCategoryType-22345623
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "type": "purchaseCategoryType-22345623"
+}
+
+
+### purchaseCategoryType
+# @name purchaseCategoryType_DELETE
+DELETE {{server}}/odata/v4/poconfirmation/purchaseCategoryType/purchaseCategoryType-22345623
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### confirmAll
+# @name confirmAll_POST
+POST {{server}}/odata/v4/poconfirmation/confirmAll
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{"PurchasingDocument":"1300000023","Items":[{"PurchasingDocumentItem":"10","DeliverQuantity":1,"DeliveryDate":"2026-02-02","ItemType":"Material","ScheduleLine":"1","ProductType":"","OrderedQuantity":10,"ServicePeriodStartDt":null,"ServicePeriodEndDt":null}]}
+
+
+### rejectItems
+# @name rejectItems_POST
+POST {{server}}/odata/v4/poconfirmation/rejectItems
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingDocument": "t-10906005",
+  "Items": [
+    {
+      "PurchasingDocumentItem": "06005",
+      "ScheduleLine": "06005",
+      "DeliverQuantity": 5769097406.613,
+      "DeliveryDate": "2020-10-19",
+      "ServicePeriodEndDt": "2018-11-06",
+      "ServicePeriodStartDt": "2015-09-09",
+      "MaterialCode": "erialCode-10906005",
+      "ItemType": "ItemType-10906005",
+      "UOM": "005",
+      "OrderedQuantity": 802728586.258,
+      "ProductType": "05",
+      "Comments": "Comments-10906005"
+    }
+  ]
+}
+
+
+### confirmAllSchedule
+# @name confirmAllSchedule_POST
+POST {{server}}/odata/v4/poconfirmation/confirmAllSchedule
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{"PurchasingDocument":"1300000023","Items":[{"PurchasingDocumentItem":"10","DeliverQuantity":1,"DeliveryDate":"2026-02-02","ItemType":"Material","ScheduleLine":"1","ProductType":"","OrderedQuantity":10,"ServicePeriodStartDt":null,"ServicePeriodEndDt":null}]}
+
+
+### updateConfirmation
+# @name updateConfirmation_POST
+POST {{server}}/odata/v4/poconfirmation/updateConfirmation
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingDocument": "nt-9915745",
+  "Items": [
+    {
+      "PurchasingDocumentItem": "15745",
+      "ScheduleLine": "15745",
+      "DeliverQuantity": 6000624001.043,
+      "DeliveryDate": "2020-04-20",
+      "ServicePeriodEndDt": "2005-12-18",
+      "ServicePeriodStartDt": "2009-05-10",
+      "Confirmationid": "5745"
+    }
+  ]
+}
+
+### POHeaders
+# @name POHeaders_POST
+POST {{server}}/odata/v4/poconfirmation/updateFlags
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+"a":"ss"
+}

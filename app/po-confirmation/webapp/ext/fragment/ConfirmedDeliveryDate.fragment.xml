@@ -1,0 +1,52 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+>
+    <VBox
+        core:require="{ StatusHandler: 'com/apollo/poconfirmation/poconfirmation/ext/fragment/ConfirmedDelivery'}"
+    >
+        <!-- <DatePicker
+            value="{DeliveryDate}"
+            visible="{= !${isConfirmed} }"
+        /> -->
+        <DatePicker
+            value="{DeliverDate}"
+            change="StatusHandler.onDateChange"
+            visible="{= !${isService} ? ${uiModel>/isEditable} : false }"
+        />
+
+        <DateRangeSelection
+            dateValue="{fromDate}"
+            secondDateValue="{toDate}"
+            change="StatusHandler.onRangeChange"
+            visible="{= ${isService} ? ${uiModel>/isEditable} : false }"
+        />
+
+        <!-- <Text
+            text="{DeliveryDate}"
+            visible="{= ${isService} ? !${uiModel>/isEditable} : false }"
+        />
+
+        <Text
+            text="{ServicePeriodStartDt} - {ServicePeriodEndDt}"
+            visible="{= !${isService} ? !${uiModel>/isEditable} : false }"
+        /> -->
+
+        <Text
+            text="{fromDate} - {toDate}"
+            visible="{= !${isSchedule} &amp;&amp; ${isService} &amp;&amp; !${uiModel>/isEditable} }"
+        />
+
+        <Text
+            text="{DeliveryDate}"
+            visible="{= !${isSchedule} &amp;&amp; !${isService} &amp;&amp; !${uiModel>/isEditable} }"
+        />
+<!-- 
+        <Text
+            text="{DeliveryDate}"
+            visible="{= !${isService} &amp;&amp; !${uiModel>/isEditable} }"
+        /> -->
+
+        <!-- <Text text="{DeliveryDate}" visible="{isConfirmed}"></Text> -->
+    </VBox>
+</core:FragmentDefinition>

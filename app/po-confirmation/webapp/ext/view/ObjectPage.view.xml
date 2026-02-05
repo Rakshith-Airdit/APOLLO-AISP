@@ -1,0 +1,147 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.uxap" xmlns:m="sap.m" xmlns:core="sap.ui.core" xmlns:forms="sap.ui.layout.form" xmlns:macros="sap.fe.macros" xmlns:macrosTable="sap.fe.macros.table" controllerName="com.apollo.poconfirmation.poconfirmation.ext.view.ObjectPage" height="100%">
+    <ObjectPageLayout showFooter="false" isChildPage="true" enableLazyLoading="true" id="ObjectPageLayout" headerContentPinned="true" upperCaseAnchorBar="false">
+        <headerTitle>
+            <ObjectPageDynamicHeaderTitle>
+                <breadcrumbs>
+                    <m:Breadcrumbs>
+                        <m:Link text="Home" press="onPressHome" icon="sap-icon://home"/>
+                    </m:Breadcrumbs>
+                </breadcrumbs>
+                <expandedHeading>
+                    <m:Title text="{PurchasingDocument}"/>
+                </expandedHeading>
+                <snappedHeading>
+                    <m:HBox>
+                        <m:Avatar src="./test-resources/sap/uxap/images/robot.png" class="sapUiMediumMarginEnd" displayShape="Square"/>
+                        <m:VBox>
+                            <m:Title text="{PurchasingDocument}"/>
+                            <!-- <m:Label text="PO-48865" /> -->
+                        </m:VBox>
+                    </m:HBox>
+                </snappedHeading>
+                <!-- <expandedContent>
+					<m:Label text="PO-48865"/>
+				</expandedContent> -->
+                <snappedTitleOnMobile>
+                    <m:Title text="{PurchasingDocument}"/>
+                </snappedTitleOnMobile>
+                <actions>
+                    <m:Button text="{i18n>POConfirmation.Logs}" type="Attention" icon="sap-icon://history" press="onPressLogs"/>
+                </actions>
+            </ObjectPageDynamicHeaderTitle>
+        </headerTitle>
+        <headerContent>
+            <m:FlexBox wrap="Wrap" fitContainer="true">
+                <m:Avatar src="./test-resources/sap/uxap/images/robot.png" class="sapUiMediumMarginEnd" displayShape="Square" displaySize="L"/>
+                <m:VBox class="sapUiLargeMarginEnd sapUiSmallMarginBottom">
+                    <m:HBox class="sapUiTinyMarginBottom" renderType="Bare">
+                        <m:Label text="{i18n>POConfirmation.PurchasingDocumentType}:" class="sapUiTinyMarginEnd"/>
+                        <m:Text text="{= ${PurchasingDocumentCategory} ? ${PurchasingDocumentCategory} : '-' }"/>
+                    </m:HBox>
+                    <m:HBox class="sapUiTinyMarginBottom" renderType="Bare">
+                        <m:Label text="{i18n>POConfirmation.Contract}:" class="sapUiTinyMarginEnd"/>
+                        <m:Text text="{= ${PurchaseContract} ? ${PurchaseContract} : '-' }"/>
+                    </m:HBox>
+                    <m:HBox renderType="Bare">
+                        <m:Label text="{i18n>POConfirmation.PODate}:" class="sapUiTinyMarginEnd"/>
+                        <m:Text text="{= ${PurchasingDocumentOrderDate} ? ${PurchasingDocumentOrderDate} : '-' }"/>
+                    </m:HBox>
+                </m:VBox>
+                <m:VBox class="sapUiLargeMarginEnd sapUiSmallMarginBottom">
+                    <m:HBox class="sapUiTinyMarginBottom" renderType="Bare">
+                        <m:Label text="{i18n>POConfirmation.POAmount}:" class="sapUiTinyMarginEnd"/>
+                        <m:Text text="{= ${TotalPoAmount} ? ${TotalPoAmount} + ' ' + ${DocumentCurrency} : '-' }"/>
+                    </m:HBox>
+                    <m:HBox class="sapUiTinyMarginBottom" renderType="Bare">
+                        <m:Label text="{i18n>POConfirmation.Buyer}:" class="sapUiTinyMarginEnd"/>
+                        <m:Text text="{= ${CreatedByUser} ? ${CreatedByUser} : '-' }"/>
+                    </m:HBox>
+                    <m:HBox renderType="Bare">
+                        <m:Label text="{i18n>POConfirmation.Incoterm}:" class="sapUiTinyMarginEnd"/>
+                        <m:Text text="{= ${Incoterm} ? ${Incoterm} : '-' }"/>
+                    </m:HBox>
+                </m:VBox>
+                <m:VBox class="sapUiLargeMarginEnd sapUiSmallMarginBottom">
+                    <m:HBox class="sapUiTinyMarginBottom" renderType="Bare">
+                        <m:Label text="{i18n>POConfirmation.Company}:" class="sapUiTinyMarginEnd"/>
+                        <m:Text text="{= ${CompanyCodeName} ? ${CompanyCodeName} : '-' }"/>
+                    </m:HBox>
+                    <m:HBox class="sapUiTinyMarginBottom" renderType="Bare">
+                        <m:Label text="{i18n>POConfirmation.Country}:" class="sapUiTinyMarginEnd"/>
+                        <m:Text text="{= ${Country} ? ${Country} : '-' }"/>
+                    </m:HBox>
+                    <m:HBox renderType="Bare">
+                        <m:Label text="Rejection Count:" class="sapUiTinyMarginEnd"/>
+                        <m:Text text="{= ${RejectionCount} ? ${RejectionCount} : '-' }"/>
+                    </m:HBox>
+                </m:VBox>
+                <m:VBox class="sapUiLargeMarginEnd sapUiSmallMarginBottom">
+                    <m:Title text="{i18n>POConfirmation.Status}" class="sapUiTinyMarginBottom"/>
+                    <m:ObjectStatus text="{Status}" state="{path:'Status',formatter:'.onFormatStatusState'}" class="sapMObjectStatusLarge"/>
+                </m:VBox>
+                <m:VBox class="sapUiLargeMarginEnd sapUiSmallMarginBottom">
+                    <m:Title text="{i18n>POConfirmation.Country}" class="sapUiTinyMarginBottom"/>
+                    <m:Avatar displayShape="Square" src="{flag}" class="sapMObjectStatusLarge"/>
+                </m:VBox>
+            </m:FlexBox>
+        </headerContent>
+        <sections>
+            <ObjectPageSection visible="false" id="idPoItemsDetail" titleUppercase="false" title="General Information">
+                <subSections>
+                    <ObjectPageSubSection title="{i18n>POConfirmation.POItemDetails}" showTitle="false">
+                        <blocks>
+                            <macros:Table selectionChange="onSelectRecord" enableSelectAll="true" selectionMode="Multi" isSearchable="true" enableExport="false" header="{i18n>POConfirmation.POItemDetails}" id="PurchasingDocumentItems" enableAutoColumnWidth="true" rowPress="onPressRow" headerVisible="true" metaPath="to_Item/@com.sap.vocabularies.UI.v1.LineItem#Items" disableCopyToClipboard="true" rowCountMode="Auto" personalization="false">
+                                <macros:actions>
+                                    <macrosTable:Action enableOnSelect="multi" key="acceptPo" text="{i18n>POConfirmation.Accept}" requiresSelection="true" press="onPressAccept" enabled="true" visible="true"/>
+                                    <macrosTable:Action enableOnSelect="multi" key="rejectPo" text="{i18n>POConfirmation.Reject}" requiresSelection="true" press="onPressAccept" enabled="true" visible="true"/>
+                                </macros:actions>
+                                <macros:columns>
+                                    <macrosTable:Column header="{i18n>POConfirmation.ConfirmationQuantity}" importance="High" width="8em" key="DeliverQuantity" anchor="DeliveryDate" placement="After" horizontalAlign="Center">
+                                        <core:Fragment fragmentName="com.apollo.poconfirmation.poconfirmation.ext.fragment.DeliveryQuantity" type="XML"/>
+                                    </macrosTable:Column>
+                                    <macrosTable:Column header="{i18n>POConfirmation.ConfirmationDate}" importance="High" width="14em" key="DeliveryDate" anchor="DataField::DeliveryDate" placement="After" horizontalAlign="Center">
+                                        <core:Fragment fragmentName="com.apollo.poconfirmation.poconfirmation.ext.fragment.DeliveryDate" type="XML"/>
+                                    </macrosTable:Column>
+                                    <macrosTable:Column header="{i18n>POConfirmation.Status}" importance="High" anchor="DeliverQuantity" placement="After" key="status-Status" width="7em">
+                                        <core:Fragment fragmentName="com.apollo.poconfirmation.poconfirmation.ext.fragment.Status" type="XML"/>
+                                    </macrosTable:Column>
+                                </macros:columns>
+                            </macros:Table>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+            <ObjectPageSection visible="false" id="idScheduleItems" titleUppercase="false" showTitle="false" title="{i18n>POConfirmation.ScheduledItemsTitle}">
+                <subSections>
+                    <ObjectPageSubSection title="{i18n>POConfirmation.ScheduledItemsTitle}" showTitle="false">
+                        <blocks>
+                            <macros:Table id="ScheduleLinesTable" beforeRebindTable="rebindTable" enableSelectAll="true" selectionChange="onSelectRecord" selectionMode="Multi" isSearchable="true" enableExport="false" header="{i18n>POConfirmation.ScheduledItemsTitle}" enableAutoColumnWidth="true" headerVisible="true" metaPath="/POScheduleItems/@com.sap.vocabularies.UI.v1.LineItem#Schedules" rowCountMode="Auto" personalization="false" disableCopyToClipboard="true">
+                                <macros:actions>
+                                    <macrosTable:Action enableOnSelect="multi" key="acceptPoSchedules" text="Accept" requiresSelection="true" press="onPressAccept" enabled="true" visible="true"/>
+                                </macros:actions>
+                                <macros:columns>
+                                    <macrosTable:Column header="{i18n>POConfirmation.ConfirmationQuantity}" importance="High" width="8em" key="DeliverQuantity" anchor="DataField::ProductType" placement="After" horizontalAlign="Center">
+                                        <core:Fragment fragmentName="com.apollo.poconfirmation.poconfirmation.ext.fragment.DeliveryQuantityScheduled" type="XML"/>
+                                    </macrosTable:Column>
+                                    <macrosTable:Column header="{i18n>POConfirmation.ConfirmationDate}" importance="High" width="14em" key="ScheduleLineDeliveryDate" anchor="DeliverQuantity" placement="After">
+                                        <core:Fragment fragmentName="com.apollo.poconfirmation.poconfirmation.ext.fragment.DeliveryDateScheduled" type="XML"/>
+                                    </macrosTable:Column>
+                                    <macrosTable:Column header="{i18n>POConfirmation.Status}" importance="High" anchor="ScheduleLineDeliveryDate" placement="After" key="status-Status1" horizontalAlign="Center">
+                                        <core:Fragment fragmentName="com.apollo.poconfirmation.poconfirmation.ext.fragment.Status" type="XML"/>
+                                    </macrosTable:Column>
+                                </macros:columns>
+                            </macros:Table>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+        </sections>
+        <footer>
+            <m:OverflowToolbar>
+                <m:ToolbarSpacer/>
+                <m:Button type="Accept" text="{i18n>POConfirmation.Accept}" press="onPressAccept"/>
+                <m:Button type="Reject" id="idRejectBtn" text="{i18n>POConfirmation.Reject}" press="onPressReject"/>
+            </m:OverflowToolbar>
+        </footer>
+    </ObjectPageLayout>
+</mvc:View>

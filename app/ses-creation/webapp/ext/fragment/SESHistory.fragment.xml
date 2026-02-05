@@ -1,0 +1,126 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+    xmlns:illustration="sap.m.IllustratedMessageType"
+>
+    <VBox
+        core:require="{ handler: 'com/apollo/sescreation/sescreation/ext/fragment/SESHistory'}"
+    >
+        <table:Table
+            id="historyPlannedItemsTable"
+            rows="{LogsModel>/SESCreationLogs}"
+            selectionMode="None"
+            sort="handler.onSort"
+            ariaLabelledBy="idHistoryTableTitle"
+            showNoData="true"
+        >
+            <table:rowMode>
+                <rowmodes:Auto
+                    maxRowCount="{= ${LogsModel>/SESCreationLogs} ? ${LogsModel>/SESCreationLogs}.length : 0 }"
+                />
+            </table:rowMode>
+
+            <table:extension>
+                <OverflowToolbar>
+                    <Title
+                        id="idHistoryTableTitle"
+                        text="Service Entry Sheet History"
+                    />
+                    <ToolbarSpacer />
+                    <Button
+                        icon="sap-icon://action-settings"
+                        press="handler.openPersoDialog"
+                        tooltip="Settings"
+                    />
+                    <Button
+                        icon="sap-icon://excel-attachment"
+                        press="handler.onExportPlannedItems"
+                        tooltip="Export"
+                    />
+                </OverflowToolbar>
+            </table:extension>
+
+            <table:columns>
+                <!-- Column for Request Number -->
+                <table:Column
+                    app:p13nKey="request_number"
+                    width="16.66%"
+                >
+                    <Label text="Request Number" />
+                    <table:template>
+                        <Text text="{LogsModel>ServiceEntrySheet}" />
+                    </table:template>
+                </table:Column>
+
+                <!-- Column for Purchasing Document -->
+                <table:Column
+                    app:p13nKey="purchasing_document"
+                    width="16.66%"
+                >
+                    <Label text="Purchasing Document" />
+                    <table:template>
+                        <Text text="{LogsModel>PurchasingDocument}" />
+                    </table:template>
+                </table:Column>
+
+                <!-- Column for Action -->
+                <table:Column
+                    app:p13nKey="action"
+                    width="16.66%"
+                >
+                    <Label text="Action" />
+                    <table:template>
+                        <Text text="{LogsModel>Action}" />
+                    </table:template>
+                </table:Column>
+
+                <!-- Column for Comment -->
+                <table:Column
+                    app:p13nKey="comment"
+                    width="16.66%"
+                >
+                    <Label text="Comment" />
+                    <table:template>
+                        <Text text="{LogsModel>Comment}" />
+                    </table:template>
+                </table:Column>
+
+                <!-- Column for Status -->
+                <table:Column
+                    app:p13nKey="status"
+                    width="16.66%"
+                >
+                    <Label text="Status" />
+                    <table:template>
+                        <Text text="{LogsModel>Status}" />
+                    </table:template>
+                </table:Column>
+
+                <!-- Column for Amount -->
+                <table:Column
+                    app:p13nKey="amount"
+                    width="16.66%"
+                >
+                    <Label text="Amount" />
+                    <table:template>
+                        <Text
+                            text="{= ${LogsModel>Amount} ? ${LogsModel>Amount} : '0.00'}"
+                        />
+                    </table:template>
+                </table:Column>
+            </table:columns>
+
+            <table:noData>
+                <IllustratedMessage
+                    illustrationSize="Small"
+                    illustrationType="sapIllus-NoData"
+                    title="No Data"
+                    description="No history records found"
+                />
+            </table:noData>
+        </table:Table>
+    </VBox>
+</core:FragmentDefinition>

@@ -1,0 +1,3 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m">
+	<Avatar src="{flag}" displayShape="Circle" backgroundColor="Transparent" badgeTooltip="{Country}" displaySize="XS"></Avatar>
+</core:FragmentDefinition>

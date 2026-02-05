@@ -1,0 +1,1364 @@
+@server=http://localhost:4004
+@username=alice
+@password=
+
+
+### ZP_MM_SP_PO_HEADER
+# @name ZP_MM_SP_PO_HEADER_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-header-bnd/ZP_MM_SP_PO_HEADER
+Authorization: Basic {{username}}:{{password}}
+
+
+### ZP_MM_SP_PO_HEADER
+# @name ZP_MM_SP_PO_HEADER_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-header-bnd/ZP_MM_SP_PO_HEADER
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingDocument": "ER-1806914",
+  "confirm_ac": true,
+  "Delete_mc": true,
+  "Update_mc": true,
+  "to_Item_oc": true,
+  "PurchasingDocumentCategory": "mentCategory-1806914",
+  "PurchasingDocumentType": "6914",
+  "CompanyCode": "6914",
+  "CompanyCodeName": "CompanyCodeName-1806914",
+  "Country": "914",
+  "ContractType": "tractType-1806914",
+  "TotalPoAmount": 9395021748.293,
+  "Status": "s-1806914",
+  "RejectionCount": 33,
+  "CreatedByUser": "User-1806914",
+  "BuyerEmail": "BuyerEmail-1806914",
+  "Supplier": "er-1806914",
+  "SupplierName": "SupplierName-1806914",
+  "EmailAddress": "EmailAddress-1806914",
+  "SupplierAccountGroup": "6914",
+  "PurchasingOrganization": "6914",
+  "PurchasingGroup": "914",
+  "DocumentCurrency": "06914",
+  "PurchasingDocumentOrderDate": "2006-08-15",
+  "PurchaseContract": "ct-1806914",
+  "Incoterm": "914",
+  "IncotermText": "IncotermText-1806914",
+  "IncotermLocation": "IncotermLocation-1806914",
+  "PaymentTerms": "6914",
+  "to_Item": [
+    {
+      "PurchasingDocument": "EM-8840952",
+      "PurchasingDocumentItem": "40952",
+      "confirm_sch_ac": true,
+      "Delete_mc": true,
+      "Update_mc": true,
+      "to_Schedule_oc": true,
+      "ItemType": "-8840952",
+      "MaterialCode": "terialCode-8840952",
+      "Plant": "0952",
+      "PlantName": "PlantName-8840952",
+      "ItemDescription": "ItemDescription-8840952",
+      "UOM": "952",
+      "OrderedQuantity": 6250220452.062,
+      "ConfirmedQty": 1923578905.634,
+      "TargetQuantity": 5836971243.17,
+      "RemainingQty": 69128348027.677,
+      "DocumentCurrency": "40952",
+      "DeliveryDate": "2006-09-26",
+      "NetPrice": 84159948.381,
+      "Status": "s-8840952",
+      "ItemTotalAmount": 2053809133.514,
+      "TaxCode": "52",
+      "ProductType": "52",
+      "to_header": {
+        "PurchasingDocument": "ER-1806914"
+      },
+      "to_Schedule": [
+        {
+          "PurchasingDocument": "H-15311745",
+          "PurchasingDocumentItem": "11745",
+          "ScheduleLine": "1745",
+          "Delete_mc": false,
+          "Update_mc": false,
+          "PurchasingDocumentCategory": "entCategory-15311745",
+          "ItemType": "15311745",
+          "Material": "Material-15311745",
+          "MaterialName": "MaterialName-15311745",
+          "MaterialBaseUnit": "745",
+          "TargetQuantity": 4825267346.325,
+          "OrderQuantity": 9420920573.085,
+          "ConfirmedQty": 3338961136.841,
+          "RemainingQty": 33071898752.625,
+          "ConfirmationId": "d-15311745",
+          "DocumentCurrency": "11745",
+          "NetPriceAmount": 47675509.92,
+          "Status": "-15311745",
+          "SlItemAmount": 2012610504.61,
+          "TaxCode": "45",
+          "ProductType": "45",
+          "ScheduleLineDeliveryDate": "2007-10-31",
+          "ScheduleQuantity": 8457080489.747,
+          "UnitOfMeasure": "745",
+          "to_poitem": {
+            "PurchasingDocument": "EM-8840952",
+            "PurchasingDocumentItem": "40952"
+          },
+          "to_poheader": {
+            "PurchasingDocument": "ER-1806914"
+          }
+        },
+        {
+          "PurchasingDocument": "H-15311746",
+          "PurchasingDocumentItem": "11746",
+          "ScheduleLine": "1746",
+          "Delete_mc": true,
+          "Update_mc": true,
+          "PurchasingDocumentCategory": "entCategory-15311746",
+          "ItemType": "15311746",
+          "Material": "Material-15311746",
+          "MaterialName": "MaterialName-15311746",
+          "MaterialBaseUnit": "746",
+          "TargetQuantity": 1328407243.635,
+          "OrderQuantity": 7872595653.869,
+          "ConfirmedQty": 8830703975.742,
+          "RemainingQty": 49627978372.527,
+          "ConfirmationId": "d-15311746",
+          "DocumentCurrency": "11746",
+          "NetPriceAmount": 99713270.245,
+          "Status": "-15311746",
+          "SlItemAmount": 2615150405,
+          "TaxCode": "46",
+          "ProductType": "46",
+          "ScheduleLineDeliveryDate": "2018-12-22",
+          "ScheduleQuantity": 1436857533.592,
+          "UnitOfMeasure": "746",
+          "to_poitem": {
+            "PurchasingDocument": "EM-8840952",
+            "PurchasingDocumentItem": "40952"
+          },
+          "to_poheader": {
+            "PurchasingDocument": "ER-1806914"
+          }
+        }
+      ]
+    },
+    {
+      "PurchasingDocument": "EM-8840953",
+      "PurchasingDocumentItem": "40953",
+      "confirm_sch_ac": false,
+      "Delete_mc": false,
+      "Update_mc": false,
+      "to_Schedule_oc": false,
+      "ItemType": "-8840953",
+      "MaterialCode": "terialCode-8840953",
+      "Plant": "0953",
+      "PlantName": "PlantName-8840953",
+      "ItemDescription": "ItemDescription-8840953",
+      "UOM": "953",
+      "OrderedQuantity": 3378425414.866,
+      "ConfirmedQty": 2816033964.807,
+      "TargetQuantity": 4754085308.744,
+      "RemainingQty": 77881650722.295,
+      "DocumentCurrency": "40953",
+      "DeliveryDate": "2003-12-17",
+      "NetPrice": 32184833.48,
+      "Status": "s-8840953",
+      "ItemTotalAmount": 8890868746.442,
+      "TaxCode": "53",
+      "ProductType": "53",
+      "to_header": {
+        "PurchasingDocument": "ER-1806914"
+      },
+      "to_Schedule": [
+        {
+          "PurchasingDocument": "CH-9399530",
+          "PurchasingDocumentItem": "99530",
+          "ScheduleLine": "9530",
+          "Delete_mc": true,
+          "Update_mc": true,
+          "PurchasingDocumentCategory": "mentCategory-9399530",
+          "ItemType": "-9399530",
+          "Material": "Material-9399530",
+          "MaterialName": "MaterialName-9399530",
+          "MaterialBaseUnit": "530",
+          "TargetQuantity": 3039850234.836,
+          "OrderQuantity": 4393876214.823,
+          "ConfirmedQty": 8043874395.54,
+          "RemainingQty": 64173601658.18,
+          "ConfirmationId": "Id-9399530",
+          "DocumentCurrency": "99530",
+          "NetPriceAmount": 77753895.047,
+          "Status": "s-9399530",
+          "SlItemAmount": 3662984571.24,
+          "TaxCode": "30",
+          "ProductType": "30",
+          "ScheduleLineDeliveryDate": "2001-10-24",
+          "ScheduleQuantity": 7283694531.391,
+          "UnitOfMeasure": "530",
+          "to_poitem": {
+            "PurchasingDocument": "EM-8840953",
+            "PurchasingDocumentItem": "40953"
+          },
+          "to_poheader": {
+            "PurchasingDocument": "ER-1806914"
+          }
+        },
+        {
+          "PurchasingDocument": "CH-9399531",
+          "PurchasingDocumentItem": "99531",
+          "ScheduleLine": "9531",
+          "Delete_mc": false,
+          "Update_mc": false,
+          "PurchasingDocumentCategory": "mentCategory-9399531",
+          "ItemType": "-9399531",
+          "Material": "Material-9399531",
+          "MaterialName": "MaterialName-9399531",
+          "MaterialBaseUnit": "531",
+          "TargetQuantity": 3231362444.828,
+          "OrderQuantity": 3410580618.533,
+          "ConfirmedQty": 869600710.582,
+          "RemainingQty": 335380272.411,
+          "ConfirmationId": "Id-9399531",
+          "DocumentCurrency": "99531",
+          "NetPriceAmount": 70307961.386,
+          "Status": "s-9399531",
+          "SlItemAmount": 8081749401.41,
+          "TaxCode": "31",
+          "ProductType": "31",
+          "ScheduleLineDeliveryDate": "2016-01-22",
+          "ScheduleQuantity": 5770411623.512,
+          "UnitOfMeasure": "531",
+          "to_poitem": {
+            "PurchasingDocument": "EM-8840953",
+            "PurchasingDocumentItem": "40953"
+          },
+          "to_poheader": {
+            "PurchasingDocument": "ER-1806914"
+          }
+        }
+      ]
+    }
+  ]
+}
+
+
+### ZP_MM_SP_PO_HEADER
+# @name ZP_MM_SP_PO_HEADER_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-header-bnd/ZP_MM_SP_PO_HEADER/ER-1806914
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingDocument": "ER-1806914",
+  "confirm_ac": true,
+  "Delete_mc": true,
+  "Update_mc": true,
+  "to_Item_oc": true,
+  "PurchasingDocumentCategory": "mentCategory-1806914",
+  "PurchasingDocumentType": "6914",
+  "CompanyCode": "6914",
+  "CompanyCodeName": "CompanyCodeName-1806914",
+  "Country": "914",
+  "ContractType": "tractType-1806914",
+  "TotalPoAmount": 9395021748.293,
+  "Status": "s-1806914",
+  "RejectionCount": 33,
+  "CreatedByUser": "User-1806914",
+  "BuyerEmail": "BuyerEmail-1806914",
+  "Supplier": "er-1806914",
+  "SupplierName": "SupplierName-1806914",
+  "EmailAddress": "EmailAddress-1806914",
+  "SupplierAccountGroup": "6914",
+  "PurchasingOrganization": "6914",
+  "PurchasingGroup": "914",
+  "DocumentCurrency": "06914",
+  "PurchasingDocumentOrderDate": "2006-08-15",
+  "PurchaseContract": "ct-1806914",
+  "Incoterm": "914",
+  "IncotermText": "IncotermText-1806914",
+  "IncotermLocation": "IncotermLocation-1806914",
+  "PaymentTerms": "6914",
+  "to_Item": [
+    {
+      "PurchasingDocument": "EM-8840952",
+      "PurchasingDocumentItem": "40952",
+      "confirm_sch_ac": true,
+      "Delete_mc": true,
+      "Update_mc": true,
+      "to_Schedule_oc": true,
+      "ItemType": "-8840952",
+      "MaterialCode": "terialCode-8840952",
+      "Plant": "0952",
+      "PlantName": "PlantName-8840952",
+      "ItemDescription": "ItemDescription-8840952",
+      "UOM": "952",
+      "OrderedQuantity": 6250220452.062,
+      "ConfirmedQty": 1923578905.634,
+      "TargetQuantity": 5836971243.17,
+      "RemainingQty": 69128348027.677,
+      "DocumentCurrency": "40952",
+      "DeliveryDate": "2006-09-26",
+      "NetPrice": 84159948.381,
+      "Status": "s-8840952",
+      "ItemTotalAmount": 2053809133.514,
+      "TaxCode": "52",
+      "ProductType": "52",
+      "to_header": {
+        "PurchasingDocument": "ER-1806914"
+      },
+      "to_Schedule": [
+        {
+          "PurchasingDocument": "H-15311745",
+          "PurchasingDocumentItem": "11745",
+          "ScheduleLine": "1745",
+          "Delete_mc": false,
+          "Update_mc": false,
+          "PurchasingDocumentCategory": "entCategory-15311745",
+          "ItemType": "15311745",
+          "Material": "Material-15311745",
+          "MaterialName": "MaterialName-15311745",
+          "MaterialBaseUnit": "745",
+          "TargetQuantity": 4825267346.325,
+          "OrderQuantity": 9420920573.085,
+          "ConfirmedQty": 3338961136.841,
+          "RemainingQty": 33071898752.625,
+          "ConfirmationId": "d-15311745",
+          "DocumentCurrency": "11745",
+          "NetPriceAmount": 47675509.92,
+          "Status": "-15311745",
+          "SlItemAmount": 2012610504.61,
+          "TaxCode": "45",
+          "ProductType": "45",
+          "ScheduleLineDeliveryDate": "2007-10-31",
+          "ScheduleQuantity": 8457080489.747,
+          "UnitOfMeasure": "745",
+          "to_poitem": {
+            "PurchasingDocument": "EM-8840952",
+            "PurchasingDocumentItem": "40952"
+          },
+          "to_poheader": {
+            "PurchasingDocument": "ER-1806914"
+          }
+        },
+        {
+          "PurchasingDocument": "H-15311746",
+          "PurchasingDocumentItem": "11746",
+          "ScheduleLine": "1746",
+          "Delete_mc": true,
+          "Update_mc": true,
+          "PurchasingDocumentCategory": "entCategory-15311746",
+          "ItemType": "15311746",
+          "Material": "Material-15311746",
+          "MaterialName": "MaterialName-15311746",
+          "MaterialBaseUnit": "746",
+          "TargetQuantity": 1328407243.635,
+          "OrderQuantity": 7872595653.869,
+          "ConfirmedQty": 8830703975.742,
+          "RemainingQty": 49627978372.527,
+          "ConfirmationId": "d-15311746",
+          "DocumentCurrency": "11746",
+          "NetPriceAmount": 99713270.245,
+          "Status": "-15311746",
+          "SlItemAmount": 2615150405,
+          "TaxCode": "46",
+          "ProductType": "46",
+          "ScheduleLineDeliveryDate": "2018-12-22",
+          "ScheduleQuantity": 1436857533.592,
+          "UnitOfMeasure": "746",
+          "to_poitem": {
+            "PurchasingDocument": "EM-8840952",
+            "PurchasingDocumentItem": "40952"
+          },
+          "to_poheader": {
+            "PurchasingDocument": "ER-1806914"
+          }
+        }
+      ]
+    },
+    {
+      "PurchasingDocument": "EM-8840953",
+      "PurchasingDocumentItem": "40953",
+      "confirm_sch_ac": false,
+      "Delete_mc": false,
+      "Update_mc": false,
+      "to_Schedule_oc": false,
+      "ItemType": "-8840953",
+      "MaterialCode": "terialCode-8840953",
+      "Plant": "0953",
+      "PlantName": "PlantName-8840953",
+      "ItemDescription": "ItemDescription-8840953",
+      "UOM": "953",
+      "OrderedQuantity": 3378425414.866,
+      "ConfirmedQty": 2816033964.807,
+      "TargetQuantity": 4754085308.744,
+      "RemainingQty": 77881650722.295,
+      "DocumentCurrency": "40953",
+      "DeliveryDate": "2003-12-17",
+      "NetPrice": 32184833.48,
+      "Status": "s-8840953",
+      "ItemTotalAmount": 8890868746.442,
+      "TaxCode": "53",
+      "ProductType": "53",
+      "to_header": {
+        "PurchasingDocument": "ER-1806914"
+      },
+      "to_Schedule": [
+        {
+          "PurchasingDocument": "CH-9399530",
+          "PurchasingDocumentItem": "99530",
+          "ScheduleLine": "9530",
+          "Delete_mc": true,
+          "Update_mc": true,
+          "PurchasingDocumentCategory": "mentCategory-9399530",
+          "ItemType": "-9399530",
+          "Material": "Material-9399530",
+          "MaterialName": "MaterialName-9399530",
+          "MaterialBaseUnit": "530",
+          "TargetQuantity": 3039850234.836,
+          "OrderQuantity": 4393876214.823,
+          "ConfirmedQty": 8043874395.54,
+          "RemainingQty": 64173601658.18,
+          "ConfirmationId": "Id-9399530",
+          "DocumentCurrency": "99530",
+          "NetPriceAmount": 77753895.047,
+          "Status": "s-9399530",
+          "SlItemAmount": 3662984571.24,
+          "TaxCode": "30",
+          "ProductType": "30",
+          "ScheduleLineDeliveryDate": "2001-10-24",
+          "ScheduleQuantity": 7283694531.391,
+          "UnitOfMeasure": "530",
+          "to_poitem": {
+            "PurchasingDocument": "EM-8840953",
+            "PurchasingDocumentItem": "40953"
+          },
+          "to_poheader": {
+            "PurchasingDocument": "ER-1806914"
+          }
+        },
+        {
+          "PurchasingDocument": "CH-9399531",
+          "PurchasingDocumentItem": "99531",
+          "ScheduleLine": "9531",
+          "Delete_mc": false,
+          "Update_mc": false,
+          "PurchasingDocumentCategory": "mentCategory-9399531",
+          "ItemType": "-9399531",
+          "Material": "Material-9399531",
+          "MaterialName": "MaterialName-9399531",
+          "MaterialBaseUnit": "531",
+          "TargetQuantity": 3231362444.828,
+          "OrderQuantity": 3410580618.533,
+          "ConfirmedQty": 869600710.582,
+          "RemainingQty": 335380272.411,
+          "ConfirmationId": "Id-9399531",
+          "DocumentCurrency": "99531",
+          "NetPriceAmount": 70307961.386,
+          "Status": "s-9399531",
+          "SlItemAmount": 8081749401.41,
+          "TaxCode": "31",
+          "ProductType": "31",
+          "ScheduleLineDeliveryDate": "2016-01-22",
+          "ScheduleQuantity": 5770411623.512,
+          "UnitOfMeasure": "531",
+          "to_poitem": {
+            "PurchasingDocument": "EM-8840953",
+            "PurchasingDocumentItem": "40953"
+          },
+          "to_poheader": {
+            "PurchasingDocument": "ER-1806914"
+          }
+        }
+      ]
+    }
+  ]
+}
+
+
+### ZP_MM_SP_PO_HEADER
+# @name ZP_MM_SP_PO_HEADER_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-header-bnd/ZP_MM_SP_PO_HEADER/ER-1806914
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### ZP_MM_SP_PO_ITEM
+# @name ZP_MM_SP_PO_ITEM_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-header-bnd/ZP_MM_SP_PO_ITEM
+Authorization: Basic {{username}}:{{password}}
+
+
+### ZP_MM_SP_PO_ITEM
+# @name ZP_MM_SP_PO_ITEM_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-header-bnd/ZP_MM_SP_PO_ITEM
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingDocument": "EM-8840952",
+  "PurchasingDocumentItem": "40952",
+  "confirm_sch_ac": true,
+  "Delete_mc": true,
+  "Update_mc": true,
+  "to_Schedule_oc": true,
+  "ItemType": "-8840952",
+  "MaterialCode": "terialCode-8840952",
+  "Plant": "0952",
+  "PlantName": "PlantName-8840952",
+  "ItemDescription": "ItemDescription-8840952",
+  "UOM": "952",
+  "OrderedQuantity": 6250220452.062,
+  "ConfirmedQty": 1923578905.634,
+  "TargetQuantity": 5836971243.17,
+  "RemainingQty": 69128348027.677,
+  "DocumentCurrency": "40952",
+  "DeliveryDate": "2006-09-26",
+  "NetPrice": 84159948.381,
+  "Status": "s-8840952",
+  "ItemTotalAmount": 2053809133.514,
+  "TaxCode": "52",
+  "ProductType": "52",
+  "to_header": {
+    "PurchasingDocument": "ER-1806914"
+  },
+  "to_Schedule": [
+    {
+      "PurchasingDocument": "H-15311745",
+      "PurchasingDocumentItem": "11745",
+      "ScheduleLine": "1745",
+      "Delete_mc": false,
+      "Update_mc": false,
+      "PurchasingDocumentCategory": "entCategory-15311745",
+      "ItemType": "15311745",
+      "Material": "Material-15311745",
+      "MaterialName": "MaterialName-15311745",
+      "MaterialBaseUnit": "745",
+      "TargetQuantity": 4825267346.325,
+      "OrderQuantity": 9420920573.085,
+      "ConfirmedQty": 3338961136.841,
+      "RemainingQty": 33071898752.625,
+      "ConfirmationId": "d-15311745",
+      "DocumentCurrency": "11745",
+      "NetPriceAmount": 47675509.92,
+      "Status": "-15311745",
+      "SlItemAmount": 2012610504.61,
+      "TaxCode": "45",
+      "ProductType": "45",
+      "ScheduleLineDeliveryDate": "2007-10-31",
+      "ScheduleQuantity": 8457080489.747,
+      "UnitOfMeasure": "745",
+      "to_poitem": {
+        "PurchasingDocument": "EM-8840952",
+        "PurchasingDocumentItem": "40952"
+      },
+      "to_poheader": {
+        "PurchasingDocument": "ER-1806914"
+      }
+    },
+    {
+      "PurchasingDocument": "H-15311746",
+      "PurchasingDocumentItem": "11746",
+      "ScheduleLine": "1746",
+      "Delete_mc": true,
+      "Update_mc": true,
+      "PurchasingDocumentCategory": "entCategory-15311746",
+      "ItemType": "15311746",
+      "Material": "Material-15311746",
+      "MaterialName": "MaterialName-15311746",
+      "MaterialBaseUnit": "746",
+      "TargetQuantity": 1328407243.635,
+      "OrderQuantity": 7872595653.869,
+      "ConfirmedQty": 8830703975.742,
+      "RemainingQty": 49627978372.527,
+      "ConfirmationId": "d-15311746",
+      "DocumentCurrency": "11746",
+      "NetPriceAmount": 99713270.245,
+      "Status": "-15311746",
+      "SlItemAmount": 2615150405,
+      "TaxCode": "46",
+      "ProductType": "46",
+      "ScheduleLineDeliveryDate": "2018-12-22",
+      "ScheduleQuantity": 1436857533.592,
+      "UnitOfMeasure": "746",
+      "to_poitem": {
+        "PurchasingDocument": "EM-8840952",
+        "PurchasingDocumentItem": "40952"
+      },
+      "to_poheader": {
+        "PurchasingDocument": "ER-1806914"
+      }
+    }
+  ]
+}
+
+
+### ZP_MM_SP_PO_ITEM
+# @name ZP_MM_SP_PO_ITEM_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-header-bnd/ZP_MM_SP_PO_ITEM(PurchasingDocument='EM-8840952',PurchasingDocumentItem='40952')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingDocument": "EM-8840952",
+  "PurchasingDocumentItem": "40952",
+  "confirm_sch_ac": true,
+  "Delete_mc": true,
+  "Update_mc": true,
+  "to_Schedule_oc": true,
+  "ItemType": "-8840952",
+  "MaterialCode": "terialCode-8840952",
+  "Plant": "0952",
+  "PlantName": "PlantName-8840952",
+  "ItemDescription": "ItemDescription-8840952",
+  "UOM": "952",
+  "OrderedQuantity": 6250220452.062,
+  "ConfirmedQty": 1923578905.634,
+  "TargetQuantity": 5836971243.17,
+  "RemainingQty": 69128348027.677,
+  "DocumentCurrency": "40952",
+  "DeliveryDate": "2006-09-26",
+  "NetPrice": 84159948.381,
+  "Status": "s-8840952",
+  "ItemTotalAmount": 2053809133.514,
+  "TaxCode": "52",
+  "ProductType": "52",
+  "to_header": {
+    "PurchasingDocument": "ER-1806914"
+  },
+  "to_Schedule": [
+    {
+      "PurchasingDocument": "H-15311745",
+      "PurchasingDocumentItem": "11745",
+      "ScheduleLine": "1745",
+      "Delete_mc": false,
+      "Update_mc": false,
+      "PurchasingDocumentCategory": "entCategory-15311745",
+      "ItemType": "15311745",
+      "Material": "Material-15311745",
+      "MaterialName": "MaterialName-15311745",
+      "MaterialBaseUnit": "745",
+      "TargetQuantity": 4825267346.325,
+      "OrderQuantity": 9420920573.085,
+      "ConfirmedQty": 3338961136.841,
+      "RemainingQty": 33071898752.625,
+      "ConfirmationId": "d-15311745",
+      "DocumentCurrency": "11745",
+      "NetPriceAmount": 47675509.92,
+      "Status": "-15311745",
+      "SlItemAmount": 2012610504.61,
+      "TaxCode": "45",
+      "ProductType": "45",
+      "ScheduleLineDeliveryDate": "2007-10-31",
+      "ScheduleQuantity": 8457080489.747,
+      "UnitOfMeasure": "745",
+      "to_poitem": {
+        "PurchasingDocument": "EM-8840952",
+        "PurchasingDocumentItem": "40952"
+      },
+      "to_poheader": {
+        "PurchasingDocument": "ER-1806914"
+      }
+    },
+    {
+      "PurchasingDocument": "H-15311746",
+      "PurchasingDocumentItem": "11746",
+      "ScheduleLine": "1746",
+      "Delete_mc": true,
+      "Update_mc": true,
+      "PurchasingDocumentCategory": "entCategory-15311746",
+      "ItemType": "15311746",
+      "Material": "Material-15311746",
+      "MaterialName": "MaterialName-15311746",
+      "MaterialBaseUnit": "746",
+      "TargetQuantity": 1328407243.635,
+      "OrderQuantity": 7872595653.869,
+      "ConfirmedQty": 8830703975.742,
+      "RemainingQty": 49627978372.527,
+      "ConfirmationId": "d-15311746",
+      "DocumentCurrency": "11746",
+      "NetPriceAmount": 99713270.245,
+      "Status": "-15311746",
+      "SlItemAmount": 2615150405,
+      "TaxCode": "46",
+      "ProductType": "46",
+      "ScheduleLineDeliveryDate": "2018-12-22",
+      "ScheduleQuantity": 1436857533.592,
+      "UnitOfMeasure": "746",
+      "to_poitem": {
+        "PurchasingDocument": "EM-8840952",
+        "PurchasingDocumentItem": "40952"
+      },
+      "to_poheader": {
+        "PurchasingDocument": "ER-1806914"
+      }
+    }
+  ]
+}
+
+
+### ZP_MM_SP_PO_ITEM
+# @name ZP_MM_SP_PO_ITEM_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-header-bnd/ZP_MM_SP_PO_ITEM(PurchasingDocument='EM-8840952',PurchasingDocumentItem='40952')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### ZP_MM_SP_PO_SCH
+# @name ZP_MM_SP_PO_SCH_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-header-bnd/ZP_MM_SP_PO_SCH
+Authorization: Basic {{username}}:{{password}}
+
+
+### ZP_MM_SP_PO_SCH
+# @name ZP_MM_SP_PO_SCH_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-header-bnd/ZP_MM_SP_PO_SCH
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingDocument": "H-15311745",
+  "PurchasingDocumentItem": "11745",
+  "ScheduleLine": "1745",
+  "Delete_mc": false,
+  "Update_mc": false,
+  "PurchasingDocumentCategory": "entCategory-15311745",
+  "ItemType": "15311745",
+  "Material": "Material-15311745",
+  "MaterialName": "MaterialName-15311745",
+  "MaterialBaseUnit": "745",
+  "TargetQuantity": 4825267346.325,
+  "OrderQuantity": 9420920573.085,
+  "ConfirmedQty": 3338961136.841,
+  "RemainingQty": 33071898752.625,
+  "ConfirmationId": "d-15311745",
+  "DocumentCurrency": "11745",
+  "NetPriceAmount": 47675509.92,
+  "Status": "-15311745",
+  "SlItemAmount": 2012610504.61,
+  "TaxCode": "45",
+  "ProductType": "45",
+  "ScheduleLineDeliveryDate": "2007-10-31",
+  "ScheduleQuantity": 8457080489.747,
+  "UnitOfMeasure": "745",
+  "to_poitem": {
+    "PurchasingDocument": "EM-8840952",
+    "PurchasingDocumentItem": "40952"
+  },
+  "to_poheader": {
+    "PurchasingDocument": "ER-1806914"
+  }
+}
+
+
+### ZP_MM_SP_PO_SCH
+# @name ZP_MM_SP_PO_SCH_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-header-bnd/ZP_MM_SP_PO_SCH(PurchasingDocument='H-15311745',PurchasingDocumentItem='11745',ScheduleLine='1745')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingDocument": "H-15311745",
+  "PurchasingDocumentItem": "11745",
+  "ScheduleLine": "1745",
+  "Delete_mc": false,
+  "Update_mc": false,
+  "PurchasingDocumentCategory": "entCategory-15311745",
+  "ItemType": "15311745",
+  "Material": "Material-15311745",
+  "MaterialName": "MaterialName-15311745",
+  "MaterialBaseUnit": "745",
+  "TargetQuantity": 4825267346.325,
+  "OrderQuantity": 9420920573.085,
+  "ConfirmedQty": 3338961136.841,
+  "RemainingQty": 33071898752.625,
+  "ConfirmationId": "d-15311745",
+  "DocumentCurrency": "11745",
+  "NetPriceAmount": 47675509.92,
+  "Status": "-15311745",
+  "SlItemAmount": 2012610504.61,
+  "TaxCode": "45",
+  "ProductType": "45",
+  "ScheduleLineDeliveryDate": "2007-10-31",
+  "ScheduleQuantity": 8457080489.747,
+  "UnitOfMeasure": "745",
+  "to_poitem": {
+    "PurchasingDocument": "EM-8840952",
+    "PurchasingDocumentItem": "40952"
+  },
+  "to_poheader": {
+    "PurchasingDocument": "ER-1806914"
+  }
+}
+
+
+### ZP_MM_SP_PO_SCH
+# @name ZP_MM_SP_PO_SCH_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-header-bnd/ZP_MM_SP_PO_SCH(PurchasingDocument='H-15311745',PurchasingDocumentItem='11745',ScheduleLine='1745')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__Currencies
+# @name SAP__Currencies_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__Currencies
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__Currencies
+# @name SAP__Currencies_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__Currencies
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "CurrencyCode": "36260",
+  "ISOCode": "260",
+  "Text": "Text-13136260",
+  "DecimalPlaces": 32
+}
+
+
+### SAP__Currencies
+# @name SAP__Currencies_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__Currencies/36260
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "CurrencyCode": "36260",
+  "ISOCode": "260",
+  "Text": "Text-13136260",
+  "DecimalPlaces": 32
+}
+
+
+### SAP__Currencies
+# @name SAP__Currencies_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__Currencies/36260
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__UnitsOfMeasure
+# @name SAP__UnitsOfMeasure_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__UnitsOfMeasure
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__UnitsOfMeasure
+# @name SAP__UnitsOfMeasure_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__UnitsOfMeasure
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "UnitCode": "286",
+  "ISOCode": "286",
+  "ExternalCode": "286",
+  "Text": "Text-3223286",
+  "DecimalPlaces": 28
+}
+
+
+### SAP__UnitsOfMeasure
+# @name SAP__UnitsOfMeasure_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__UnitsOfMeasure/286
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "UnitCode": "286",
+  "ISOCode": "286",
+  "ExternalCode": "286",
+  "Text": "Text-3223286",
+  "DecimalPlaces": 28
+}
+
+
+### SAP__UnitsOfMeasure
+# @name SAP__UnitsOfMeasure_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__UnitsOfMeasure/286
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__MyDocumentDescriptions
+# @name SAP__MyDocumentDescriptions_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__MyDocumentDescriptions
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__MyDocumentDescriptions
+# @name SAP__MyDocumentDescriptions_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__MyDocumentDescriptions
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "22285862-6b57-4eaf-b6cb-63d2c8ed0369",
+  "CreatedBy": "dBy-22285862",
+  "CreatedAt": "2016-10-19T00:00:00.000Z",
+  "FileName": "FileName-22285862",
+  "Title": "Title-22285862",
+  "Format": {
+    "Id": "21773755-9aab-45d8-b482-d528cf5109c8"
+  },
+  "Signature": {
+    "Id": "24282030-73d3-471e-ae5d-5f3500246526"
+  },
+  "PDFStandard": {
+    "Id": "29598709-b7cb-4a81-b407-e9a5c5cd52ad"
+  },
+  "Hierarchy": {
+    "Id": "13897433-13a7-4065-a45c-e29b8a82353a"
+  },
+  "Header": {
+    "Id": "6649586d-2388-4257-b627-ee173e56227e"
+  },
+  "Footer": {
+    "Id": "13118976-a907-4ce9-a2b2-8f7c714e7ab9"
+  }
+}
+
+
+### SAP__MyDocumentDescriptions
+# @name SAP__MyDocumentDescriptions_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__MyDocumentDescriptions/22285862-6b57-4eaf-b6cb-63d2c8ed0369
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "22285862-6b57-4eaf-b6cb-63d2c8ed0369",
+  "CreatedBy": "dBy-22285862",
+  "CreatedAt": "2016-10-19T00:00:00.000Z",
+  "FileName": "FileName-22285862",
+  "Title": "Title-22285862",
+  "Format": {
+    "Id": "21773755-9aab-45d8-b482-d528cf5109c8"
+  },
+  "Signature": {
+    "Id": "24282030-73d3-471e-ae5d-5f3500246526"
+  },
+  "PDFStandard": {
+    "Id": "29598709-b7cb-4a81-b407-e9a5c5cd52ad"
+  },
+  "Hierarchy": {
+    "Id": "13897433-13a7-4065-a45c-e29b8a82353a"
+  },
+  "Header": {
+    "Id": "6649586d-2388-4257-b627-ee173e56227e"
+  },
+  "Footer": {
+    "Id": "13118976-a907-4ce9-a2b2-8f7c714e7ab9"
+  }
+}
+
+
+### SAP__MyDocumentDescriptions
+# @name SAP__MyDocumentDescriptions_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__MyDocumentDescriptions/22285862-6b57-4eaf-b6cb-63d2c8ed0369
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__FormatSet
+# @name SAP__FormatSet_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__FormatSet
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__FormatSet
+# @name SAP__FormatSet_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__FormatSet
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "21773755-9aab-45d8-b482-d528cf5109c8",
+  "FitToPage": {
+    "ErrorRecoveryBehavior": "21773755",
+    "IsEnabled": false,
+    "MinimumFontSize": 88
+  },
+  "FontSize": 56,
+  "Orientation": "n-21773755",
+  "PaperSize": "e-21773755",
+  "BorderSize": 50,
+  "MarginSize": 29,
+  "FontName": "FontName-21773755",
+  "Padding": 45
+}
+
+
+### SAP__FormatSet
+# @name SAP__FormatSet_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__FormatSet/21773755-9aab-45d8-b482-d528cf5109c8
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "21773755-9aab-45d8-b482-d528cf5109c8",
+  "FitToPage": {
+    "ErrorRecoveryBehavior": "21773755",
+    "IsEnabled": false,
+    "MinimumFontSize": 88
+  },
+  "FontSize": 56,
+  "Orientation": "n-21773755",
+  "PaperSize": "e-21773755",
+  "BorderSize": 50,
+  "MarginSize": 29,
+  "FontName": "FontName-21773755",
+  "Padding": 45
+}
+
+
+### SAP__FormatSet
+# @name SAP__FormatSet_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__FormatSet/21773755-9aab-45d8-b482-d528cf5109c8
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__TableColumnsSet
+# @name SAP__TableColumnsSet_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__TableColumnsSet
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__TableColumnsSet
+# @name SAP__TableColumnsSet_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__TableColumnsSet
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "1796745f-6668-4469-b2ed-d9294630020d",
+  "Name": "SAP__TableColumnsSet-1796745",
+  "Header": "SAP__TableColumnsSet-1796745",
+  "HorizontalAlignment": "nt-1796745"
+}
+
+
+### SAP__TableColumnsSet
+# @name SAP__TableColumnsSet_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__TableColumnsSet(Id=1796745f-6668-4469-b2ed-d9294630020d,Name='SAP__TableColumnsSet-1796745',Header='SAP__TableColumnsSet-1796745')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "1796745f-6668-4469-b2ed-d9294630020d",
+  "Name": "SAP__TableColumnsSet-1796745",
+  "Header": "SAP__TableColumnsSet-1796745",
+  "HorizontalAlignment": "nt-1796745"
+}
+
+
+### SAP__TableColumnsSet
+# @name SAP__TableColumnsSet_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__TableColumnsSet(Id=1796745f-6668-4469-b2ed-d9294630020d,Name='SAP__TableColumnsSet-1796745',Header='SAP__TableColumnsSet-1796745')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__CoverPageSet
+# @name SAP__CoverPageSet_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__CoverPageSet
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__CoverPageSet
+# @name SAP__CoverPageSet_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__CoverPageSet
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Title": "SAP__CoverPageSet-21480517",
+  "Id": "21480517-ee42-4187-ba54-489e60619423",
+  "Name": "SAP__CoverPageSet-21480517",
+  "Value": "Value-21480517"
+}
+
+
+### SAP__CoverPageSet
+# @name SAP__CoverPageSet_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__CoverPageSet(Title='SAP__CoverPageSet-21480517',Id=21480517-ee42-4187-ba54-489e60619423,Name='SAP__CoverPageSet-21480517')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Title": "SAP__CoverPageSet-21480517",
+  "Id": "21480517-ee42-4187-ba54-489e60619423",
+  "Name": "SAP__CoverPageSet-21480517",
+  "Value": "Value-21480517"
+}
+
+
+### SAP__CoverPageSet
+# @name SAP__CoverPageSet_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__CoverPageSet(Title='SAP__CoverPageSet-21480517',Id=21480517-ee42-4187-ba54-489e60619423,Name='SAP__CoverPageSet-21480517')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__SignatureSet
+# @name SAP__SignatureSet_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__SignatureSet
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__SignatureSet
+# @name SAP__SignatureSet_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__SignatureSet
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "24282030-73d3-471e-ae5d-5f3500246526",
+  "DoSign": true,
+  "Reason": "Reason-24282030"
+}
+
+
+### SAP__SignatureSet
+# @name SAP__SignatureSet_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__SignatureSet/24282030-73d3-471e-ae5d-5f3500246526
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "24282030-73d3-471e-ae5d-5f3500246526",
+  "DoSign": true,
+  "Reason": "Reason-24282030"
+}
+
+
+### SAP__SignatureSet
+# @name SAP__SignatureSet_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__SignatureSet/24282030-73d3-471e-ae5d-5f3500246526
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__PDFStandardSet
+# @name SAP__PDFStandardSet_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__PDFStandardSet
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__PDFStandardSet
+# @name SAP__PDFStandardSet_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__PDFStandardSet
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "29598709-b7cb-4a81-b407-e9a5c5cd52ad",
+  "UsePDFAConformance": false,
+  "DoEnableAccessibility": false
+}
+
+
+### SAP__PDFStandardSet
+# @name SAP__PDFStandardSet_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__PDFStandardSet/29598709-b7cb-4a81-b407-e9a5c5cd52ad
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "29598709-b7cb-4a81-b407-e9a5c5cd52ad",
+  "UsePDFAConformance": false,
+  "DoEnableAccessibility": false
+}
+
+
+### SAP__PDFStandardSet
+# @name SAP__PDFStandardSet_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__PDFStandardSet/29598709-b7cb-4a81-b407-e9a5c5cd52ad
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__HierarchySet
+# @name SAP__HierarchySet_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__HierarchySet
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__HierarchySet
+# @name SAP__HierarchySet_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__HierarchySet
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "13897433-13a7-4065-a45c-e29b8a82353a",
+  "DistanceFromRootElement": "DistanceFromRootElement-13897433",
+  "DrillStateElement": "DrillStateElement-13897433"
+}
+
+
+### SAP__HierarchySet
+# @name SAP__HierarchySet_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__HierarchySet/13897433-13a7-4065-a45c-e29b8a82353a
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "13897433-13a7-4065-a45c-e29b8a82353a",
+  "DistanceFromRootElement": "DistanceFromRootElement-13897433",
+  "DrillStateElement": "DrillStateElement-13897433"
+}
+
+
+### SAP__HierarchySet
+# @name SAP__HierarchySet_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__HierarchySet/13897433-13a7-4065-a45c-e29b8a82353a
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__PDFHeaderSet
+# @name SAP__PDFHeaderSet_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__PDFHeaderSet
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__PDFHeaderSet
+# @name SAP__PDFHeaderSet_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__PDFHeaderSet
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "6649586d-2388-4257-b627-ee173e56227e",
+  "Right": {
+    "Type": "Type-6649586"
+  },
+  "Left": {
+    "Type": "Type-6649586"
+  },
+  "Center": {
+    "Type": "Type-6649586"
+  }
+}
+
+
+### SAP__PDFHeaderSet
+# @name SAP__PDFHeaderSet_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__PDFHeaderSet/6649586d-2388-4257-b627-ee173e56227e
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "6649586d-2388-4257-b627-ee173e56227e",
+  "Right": {
+    "Type": "Type-6649586"
+  },
+  "Left": {
+    "Type": "Type-6649586"
+  },
+  "Center": {
+    "Type": "Type-6649586"
+  }
+}
+
+
+### SAP__PDFHeaderSet
+# @name SAP__PDFHeaderSet_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__PDFHeaderSet/6649586d-2388-4257-b627-ee173e56227e
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__PDFFooterSet
+# @name SAP__PDFFooterSet_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__PDFFooterSet
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__PDFFooterSet
+# @name SAP__PDFFooterSet_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__PDFFooterSet
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "13118976-a907-4ce9-a2b2-8f7c714e7ab9",
+  "Right": {
+    "Type": "Type-13118976"
+  },
+  "Left": {
+    "Type": "Type-13118976"
+  },
+  "Center": {
+    "Type": "Type-13118976"
+  }
+}
+
+
+### SAP__PDFFooterSet
+# @name SAP__PDFFooterSet_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__PDFFooterSet/13118976-a907-4ce9-a2b2-8f7c714e7ab9
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "13118976-a907-4ce9-a2b2-8f7c714e7ab9",
+  "Right": {
+    "Type": "Type-13118976"
+  },
+  "Left": {
+    "Type": "Type-13118976"
+  },
+  "Center": {
+    "Type": "Type-13118976"
+  }
+}
+
+
+### SAP__PDFFooterSet
+# @name SAP__PDFFooterSet_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__PDFFooterSet/13118976-a907-4ce9-a2b2-8f7c714e7ab9
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__ValueHelpSet
+# @name SAP__ValueHelpSet_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__ValueHelpSet
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__ValueHelpSet
+# @name SAP__ValueHelpSet_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__ValueHelpSet
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "VALUEHELP": "SAP__ValueHelpSet-23463457",
+  "FIELD_VALUE": "E-23463457",
+  "DESCRIPTION": "DESCRIPTION-23463457"
+}
+
+
+### SAP__ValueHelpSet
+# @name SAP__ValueHelpSet_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__ValueHelpSet/SAP__ValueHelpSet-23463457
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "VALUEHELP": "SAP__ValueHelpSet-23463457",
+  "FIELD_VALUE": "E-23463457",
+  "DESCRIPTION": "DESCRIPTION-23463457"
+}
+
+
+### SAP__ValueHelpSet
+# @name SAP__ValueHelpSet_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-header-bnd/SAP__ValueHelpSet/SAP__ValueHelpSet-23463457
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}

@@ -1,0 +1,10 @@
+<ActionSheet id="actionSheet"
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	title="Choose Your Action"
+	showCancelButton="true"    
+	placement="PreferredBottomOrFlip" >
+    <Button text="Accept" icon="sap-icon://accept" type="Accept" press="onPressUserAssignment"/>
+    <Button text="Reject" icon="sap-icon://decline" type="Reject" press="onPressDashboard"/>
+
+</ActionSheet>

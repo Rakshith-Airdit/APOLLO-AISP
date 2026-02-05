@@ -1,0 +1,34 @@
+{
+  "requires": {
+    "[hybrid]": {
+      "destinations": {
+        "binding": {
+          "type": "cf",
+          "apiEndpoint": "https://api.cf.ap10.hana.ondemand.com",
+          "org": "Airdit Software Services Private Limite_airdit-2024-ppknsr0t",
+          "space": "dev",
+          "instance": "APOLLO-AISP-destination-service",
+          "key": "APOLLO-AISP-destination-service-key"
+        },
+        "kind": "destinations",
+        "vcap": {
+          "name": "destinations"
+        }
+      },
+      "connectivity": {
+        "binding": {
+          "type": "cf",
+          "apiEndpoint": "https://api.cf.ap10.hana.ondemand.com",
+          "org": "Airdit Software Services Private Limite_airdit-2024-ppknsr0t",
+          "space": "dev",
+          "instance": "APOLLO-AISP-connectivity-service",
+          "key": "APOLLO-AISP-connectivity-service-key"
+        },
+        "kind": "connectivity",
+        "vcap": {
+          "name": "connectivity"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+>
+    <VBox
+        core:require="{ handler: 'com/apollo/poconfirmation/poconfirmation/ext/fragment/ConfirmedDelivery'}"
+    >
+        <Input
+            type="Number"
+            visible="{uiModel>/isEditable}"
+            value="{
+                path: 'DeliverQuantity',
+                type: 'sap.ui.model.odata.type.Decimal',
+                constraints: {
+                    precision: 13,
+                    scale: 3
+                }
+            }"
+            liveChange="handler.onQuantityChange"
+        />
+        <Text
+            text="{DeliverQuantity}"
+            visible="{= !${uiModel>/isEditable} }"
+        />
+    </VBox>
+</core:FragmentDefinition>

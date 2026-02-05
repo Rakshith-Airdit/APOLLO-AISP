@@ -1,0 +1,244 @@
+{
+    "_version": "1.81.0",
+    "sap.app": {
+        "id": "com.apollo.invoicecreation.invoicecreation",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "applicationVersion": {
+            "version": "0.0.1"
+        },
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}",
+        "resources": "resources.json",
+        "sourceTemplate": {
+            "id": "@sap/generator-fiori:lrop",
+            "version": "1.20.1",
+            "toolsId": "f46188d4-dd31-4802-bff1-ea435216d94b"
+        },
+        "dataSources": {
+            "mainService": {
+                "uri": "/odata/v4/invoice-creation/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "odataVersion": "4.0"
+                }
+            }
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "icons": {
+            "icon": "",
+            "favIcon": "",
+            "phone": "",
+            "phone@2": "",
+            "tablet": "",
+            "tablet@2": ""
+        },
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        }
+    },
+    "sap.ui5": {
+        "flexEnabled": false,
+        "dependencies": {
+            "minUI5Version": "1.144.0",
+            "libs": {
+                "sap.m": {},
+                "sap.ui.core": {},
+                "sap.fe.templates": {}
+            }
+        },
+        "contentDensities": {
+            "compact": true,
+            "cozy": true
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "com.apollo.invoicecreation.invoicecreation.i18n.i18n"
+                }
+            },
+            "": {
+                "dataSource": "mainService",
+                "preload": true,
+                "settings": {
+                    "operationMode": "Server",
+                    "autoExpandSelect": true,
+                    "earlyRequests": true
+                }
+            },
+            "@i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "uri": "i18n/i18n.properties"
+            }
+        },
+        "resources": {
+            "css": []
+        },
+        "routing": {
+            "config": {},
+            "routes": [
+                {
+                    "pattern": ":?query:",
+                    "name": "InvoiceHeadersList",
+                    "target": "InvoiceHeadersList"
+                },
+                {
+                    "pattern": "InvoiceHeaders({key}):?query:",
+                    "name": "InvoiceHeadersObjectPage",
+                    "target": "InvoiceHeadersObjectPage"
+                }
+            ],
+            "targets": {
+                "InvoiceHeadersList": {
+                    "type": "Component",
+                    "id": "InvoiceHeadersList",
+                    "name": "sap.fe.templates.ListReport",
+                    "options": {
+                        "settings": {
+                            "contextPath": "/InvoiceHeaders",
+                            "variantManagement": "Page",
+                            "navigation": {
+                                "InvoiceHeaders": {
+                                    "detail": {
+                                        "route": "InvoiceHeadersObjectPage"
+                                    }
+                                }
+                            },
+                            "controlConfiguration": {
+                                "@com.sap.vocabularies.UI.v1.LineItem": {
+                                    "tableSettings": {
+                                        "type": "ResponsiveTable",
+                                        "disableCopyToClipboard": true
+                                    },
+                                    "columns": {
+                                        "GRNStatus": {
+                                            "header": "{i18n>overallStatus}",
+                                            "width": "12.5%",
+                                            "position": {
+                                                "anchor": "DataField::TotalFreightOther",
+                                                "placement": "After"
+                                            },
+                                            "template": "com.apollo.invoicecreation.invoicecreation.ext.fragment.GRNStatus"
+                                        },
+                                        "DataField::PurchasingDocument": {
+                                            "width": "12.5%"
+                                        },
+                                        "DataField::InvoiceType": {
+                                            "width": "12.5%"
+                                        },
+                                        "DataField::InvoiceDue": {
+                                            "width": "12.5%"
+                                        },
+                                        "DataField::TotalPOAmount": {
+                                            "width": "12.5%"
+                                        },
+                                        "DataField::FreightOther": {
+                                            "width": "12.5%"
+                                        }
+                                    },
+                                    "actions": {
+                                        "idCreateInvoice": {
+                                            "press": "com.apollo.invoicecreation.invoicecreation.ext.controller.CreateInvoice.onPressCreateInvoice",
+                                            "visible": true,
+                                            "enabled": true,
+                                            "requiresSelection": true,
+                                            "text": "{i18n>createInvoice}"
+                                        }
+                                    }
+                                }
+                            },
+                            "initialLoad": "Enabled"
+                        }
+                    }
+                },
+                "InvoiceHeadersObjectPage": {
+                    "type": "Component",
+                    "id": "InvoiceHeadersObjectPage",
+                    "name": "sap.fe.templates.ObjectPage",
+                    "options": {
+                        "settings": {
+                            "editableHeaderContent": false,
+                            "contextPath": "/InvoiceHeaders",
+                            "navigation": {},
+                            "content": {
+                                "body": {
+                                    "sections": {
+                                        "GRNOrderDetails": {
+                                            "template": "com.apollo.invoicecreation.invoicecreation.ext.fragment.GRNOrderDetails",
+                                            "title": "{i18n>orderDetails}",
+                                            "position": {
+                                                "anchor": "ItemDetails",
+                                                "placement": "Before"
+                                            }
+                                        },
+                                        "FreightDetails": {
+                                            "template": "com.apollo.invoicecreation.invoicecreation.ext.fragment.FreightDetails",
+                                            "position": {
+                                                "anchor": "ItemDetails",
+                                                "placement": "After"
+                                            },
+                                            "title": "Freight Details",
+                                            "actions": {
+                                                "idAddCharges": {
+                                                    "press": "com.apollo.invoicecreation.invoicecreation.ext.controller.AddCharges.onPressAddCharges",
+                                                    "visible": true,
+                                                    "enabled": true,
+                                                    "text": "Add Charges"
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "controlConfiguration": {
+                                "to_invitem/@com.sap.vocabularies.UI.v1.LineItem#ItemsDetails": {
+                                    "title": "Item Details",
+                                    "tableSettings": {
+                                        "disableCopyToClipboard": true
+                                    }
+                                },
+                                "to_invitem/@com.sap.vocabularies.UI.v1.LineItem#ItemDetails": {
+                                    "columns": {
+                                        "DataField::PurchasingDocument": {
+                                            "width": "14.28%"
+                                        },
+                                        "DataField::PurchasingDocumentItem": {
+                                            "width": "14.28%"
+                                        },
+                                        "DataField::InvoicedQty": {
+                                            "width": "14.28%"
+                                        }
+                                    },
+                                    "tableSettings": {
+                                        "disableCopyToClipboard": true
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "sap.fiori": {
+        "registrationIds": [],
+        "archeType": "transactional"
+    },
+    "sap.fe": {
+        "app": {
+            "enableLazyLoading": true,
+            "share": {
+                "showSendEmail": false,
+                "teams": {
+                    "showMsTeamsOptions": false
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,93 @@
+{
+  "xsappname": "apollo-aisp",
+  "tenant-mode": "dedicated",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.PoConfirm.Read",
+      "description": "display"
+    },
+    {
+      "name": "$XSAPPNAME.Approve",
+      "description": "Approve"
+    },
+    {
+      "name": "$XSAPPNAME.Edit",
+      "description": "Edit"
+    },
+    {
+      "name": "$XSAPPNAME.SendBack",
+      "description": "Send Back"
+    },
+    {
+      "name": "$XSAPPNAME.Hold",
+      "description": "On Hold"
+    },
+    {
+      "name": "$XSAPPNAME.Reject",
+      "description": "Reject"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "supplierCode",
+      "description": "The Supplier ID from IAS",
+      "valueType": "string",
+      "valueRequired": false
+    },
+    {
+      "name": "companyCode",
+      "description": "Company Code",
+      "valueType": "string",
+      "valueRequired": true
+    },
+    {
+      "name": "purchaseGroup",
+      "description": "Purchase Group",
+      "valueType": "string",
+      "valueRequired": true
+    },
+    {
+      "name": "Permissions",
+      "description": "Permissions for 5 scopes",
+      "valueType": "string",
+      "valueRequired": true
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "Supplier",
+      "description": "Supplier",
+      "scope-references": [
+        "$XSAPPNAME.PoConfirm.Read"
+      ],
+      "attribute-references": [
+        "supplierCode"
+      ]
+    },
+    {
+      "name": "Workflow_Management",
+      "description": "Workflow Management",
+      "scope-references": [
+        "$XSAPPNAME.Approve",
+        "$XSAPPNAME.Edit",
+        "$XSAPPNAME.SendBack",
+        "$XSAPPNAME.Reject",
+        "$XSAPPNAME.Hold"
+      ],
+      "attribute-references": [
+        "companyCode",
+        "purchaseGroup",
+        "Permissions"
+      ]
+    }
+  ],
+  "role-collections": [
+    {
+      "name": "Supplier_RC",
+      "description": "User Viewer Role Collection",
+      "role-template-references": [
+        "$XSAPPNAME.Supplier"
+      ]
+    }
+  ]
+}

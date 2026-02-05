@@ -1,0 +1,4 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m">
+	<Button core:require="{ handler: 'com/apollo/poconfirmation/poconfirmation/ext/fragment/ActionItems'}" 
+                                icon="sap-icon://overflow" press="handler.onPressAction" />
+</core:FragmentDefinition>

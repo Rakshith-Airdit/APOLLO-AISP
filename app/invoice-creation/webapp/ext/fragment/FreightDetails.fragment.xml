@@ -1,0 +1,99 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:macros="sap.fe.macros"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:l="sap.ui.layout"
+    xmlns:u="sap.ui.unified"
+>
+    <VBox
+        core:require="{ handler: 'com/apollo/invoicecreation/invoicecreation/ext/fragment/FreightDetails'}"
+    >
+        <f:Form editable="true">
+            <f:layout>
+                <f:ResponsiveGridLayout
+                    labelSpanXL="1"
+                    labelSpanL="1"
+                    labelSpanM="2"
+                    labelSpanS="12"
+                    adjustLabelSpan="false"
+                    emptySpanXL="3"
+                    emptySpanL="3"
+                    emptySpanM="3"
+                    emptySpanS="0"
+                    columnsL="1"
+                    columnsM="1"
+                />
+            </f:layout>
+            <f:formContainers>
+                <f:FormContainer>
+                    <!-- Header Row -->
+                    <f:formElements>
+                        <f:FormElement label="Purchase Order No">
+                            <f:fields>
+                                <Label class="sapUiTinyMarginTop" text="Freight Value" />
+                            </f:fields>
+                        </f:FormElement>
+                    </f:formElements>
+                </f:FormContainer>
+
+                <!-- Data Rows -->
+                <f:FormContainer>
+                    <f:formElements>
+                        <f:FormElement label="450000124-10">
+                            <f:fields>
+                                <Input
+                                    value="₹ 100.00"
+                                    width="100%"
+                                />
+                            </f:fields>
+                        </f:FormElement>
+
+                        <f:FormElement label="450000124-20">
+                            <f:fields>
+                                <Input
+                                    value="₹ 100.00"
+                                    width="100%"
+                                />
+                            </f:fields>
+                        </f:FormElement>
+
+                        <f:FormElement label="450000124-30">
+                            <f:fields>
+                                <Input
+                                    value="₹ 100.00"
+                                    width="100%"
+                                />
+                            </f:fields>
+                        </f:FormElement>
+
+                        <f:FormElement label="450000124-40">
+                            <f:fields>
+                                <Input
+                                    value="₹ 100.00"
+                                    width="100%"
+                                />
+                            </f:fields>
+                        </f:FormElement>
+                    </f:formElements>
+                </f:FormContainer>
+            </f:formContainers>
+        </f:Form>
+
+        <HBox
+            alignItems="Center"
+            justifyContent="End"
+            width="100%"
+            class="sapUiMediumMarginEnd"
+        >
+            <Label
+                text="Total:"
+                textDirection="LTR"
+            />
+            <Title
+                text="₹400"
+                level="H4"
+            />
+        </HBox>
+    </VBox>
+</core:FragmentDefinition>

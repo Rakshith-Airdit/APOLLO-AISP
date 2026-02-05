@@ -1,0 +1,65 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        title="{i18n>POConfirmation.ConfirmDialogTitle} ({confirmModel>/count})"
+        contentWidth="40%" state="Information" type="Message" 
+    >
+        <content>
+            <VBox>
+                <MessageStrip
+                    text="{i18n>POConfirmation.ConfirmationWarning}"
+                    showIcon="true"
+                    showCloseButton="false"
+                    class="sapUiMediumMarginBottom"
+                />
+                <Table items="{confirmModel>/items}">
+                    <columns>
+                        <Column>
+                            <Text text="{i18n>POConfirmation.ItemNumber}" />
+                        </Column>
+                        <Column>
+                            <Text text="{i18n>POConfirmation.Quantity}" />
+                        </Column>
+                        <Column>
+                            <Text text="{i18n>POConfirmation.DeliveryDate}" />
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{confirmModel>PurchasingDocumentItem}" />
+                                <Text text="{confirmModel>DeliverQuantity} ({confirmModel>UOM})" />
+                                <VBox>
+                                    <Text
+                                        text="{confirmModel>DeliverDate}"
+                                        visible="{= ${confirmModel>ProductType} !== '2' }"
+                                    />
+                                    <Text
+                                        text="{= ${confirmModel>fromDate} + ' - ' + ${confirmModel>toDate} }"
+                                        visible="{= ${confirmModel>ProductType} === '2' }"
+                                    />
+                                </VBox>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+        <beginButton>
+            <Button
+                text="{i18n>POConfirmation.Proceed}"
+                type="Accept"
+                press=".onConfirmAccept"
+            />
+        </beginButton>
+        <endButton>
+            <Button
+                text="{i18n>POConfirmation.Cancel}"
+                type="Reject"
+                press=".onCloseDialog"
+            />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>
