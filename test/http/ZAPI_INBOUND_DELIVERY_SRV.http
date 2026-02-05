@@ -1,0 +1,986 @@
+@server=http://localhost:4004
+@username=alice
+@password=
+
+
+### A_InbDeliveryHeader
+# @name A_InbDeliveryHeader_GET
+GET {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliveryHeader
+Authorization: Basic {{username}}:{{password}}
+
+
+### A_InbDeliveryHeader
+# @name A_InbDeliveryHeader_POST
+POST {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliveryHeader
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "DeliveryDocument": "r-14189510",
+  "ReceivingLocationTimeZone": "189510",
+  "ActualDeliveryRoute": "189510",
+  "ActualGoodsMovementDate": "2016-02-26T00:00:00.000Z",
+  "ActualGoodsMovementTime": "22:59:53",
+  "BillingDocumentDate": "2003-12-09T00:00:00.000Z",
+  "BillOfLading": "BillOfLading-14189510",
+  "CompleteDeliveryIsDefined": true,
+  "ConfirmationTime": "22:59:53",
+  "CreatedByUser": "ser-14189510",
+  "CreationDate": "2014-08-28T00:00:00.000Z",
+  "CreationTime": "22:59:53",
+  "CustomerGroup": "10",
+  "DeliveryBlockReason": "10",
+  "DeliveryDate": "2021-06-27T00:00:00.000Z",
+  "DeliveryDocumentBySupplier": "DeliveryDocumentBySupplier-14189510",
+  "DeliveryDocumentType": "9510",
+  "DeliveryIsInPlant": true,
+  "DeliveryPriority": "10",
+  "DeliveryTime": "22:59:53",
+  "DeliveryVersion": "9510",
+  "DepreciationPercentage": 928.01,
+  "DistrStatusByDecentralizedWrhs": "0",
+  "DocumentDate": "2009-02-24T00:00:00.000Z",
+  "ExternalIdentificationType": "0",
+  "ExternalTransportSystem": "89510",
+  "FactoryCalendarByCustomer": "10",
+  "GoodsIssueOrReceiptSlipNumber": "r-14189510",
+  "GoodsIssueTime": "22:59:53",
+  "HandlingUnitInStock": "0",
+  "HdrGeneralIncompletionStatus": "0",
+  "HdrGoodsMvtIncompletionStatus": "0",
+  "HeaderBillgIncompletionStatus": "0",
+  "HeaderBillingBlockReason": "10",
+  "HeaderDelivIncompletionStatus": "0",
+  "HeaderGrossWeight": 815713592819.783,
+  "HeaderNetWeight": 495450970953.307,
+  "HeaderPackingIncompletionSts": "0",
+  "HeaderPickgIncompletionStatus": "0",
+  "HeaderVolume": 443677237344.975,
+  "HeaderVolumeUnit": "510",
+  "HeaderWeightUnit": "510",
+  "IncotermsClassification": "510",
+  "IncotermsTransferLocation": "rmsTransferLocation-14189510",
+  "IntercompanyBillingDate": "2002-06-28T00:00:00.000Z",
+  "InternalFinancialDocument": "t-14189510",
+  "IsDeliveryForSingleWarehouse": "0",
+  "IsExportDelivery": "0",
+  "LastChangeDate": "2014-11-03T00:00:00.000Z",
+  "LastChangedByUser": "ser-14189510",
+  "LoadingDate": "2004-11-30T00:00:00.000Z",
+  "LoadingPoint": "10",
+  "LoadingTime": "22:59:53",
+  "MeansOfTransport": "OfTransport-14189510",
+  "MeansOfTransportRefMaterial": "MeansOfTransportRefMaterial-14189510",
+  "MeansOfTransportType": "9510",
+  "OrderCombinationIsAllowed": true,
+  "OrderID": "rID-14189510",
+  "OverallDelivConfStatus": "0",
+  "OverallDelivReltdBillgStatus": "0",
+  "OverallGoodsMovementStatus": "0",
+  "OverallIntcoBillingStatus": "0",
+  "OverallPackingStatus": "0",
+  "OverallPickingConfStatus": "0",
+  "OverallPickingStatus": "0",
+  "OverallProofOfDeliveryStatus": "0",
+  "OverallSDProcessStatus": "0",
+  "OverallWarehouseActivityStatus": "0",
+  "OvrlItmDelivIncompletionSts": "0",
+  "OvrlItmGdsMvtIncompletionSts": "0",
+  "OvrlItmGeneralIncompletionSts": "0",
+  "OvrlItmPackingIncompletionSts": "0",
+  "OvrlItmPickingIncompletionSts": "0",
+  "PaymentGuaranteeProcedure": "189510",
+  "PickedItemsLocation": "emsLocation-14189510",
+  "PickingDate": "2007-06-07T00:00:00.000Z",
+  "PickingTime": "22:59:53",
+  "PlannedGoodsIssueDate": "2015-05-21T00:00:00.000Z",
+  "ProofOfDeliveryDate": "2009-01-24T00:00:00.000Z",
+  "ProposedDeliveryRoute": "189510",
+  "ReceivingPlant": "9510",
+  "RouteSchedule": "e-14189510",
+  "SalesDistrict": "189510",
+  "SalesOffice": "9510",
+  "SalesOrganization": "9510",
+  "SDDocumentCategory": "9510",
+  "ShipmentBlockReason": "10",
+  "ShippingCondition": "10",
+  "ShippingPoint": "9510",
+  "ShippingType": "10",
+  "ShipToParty": "y-14189510",
+  "SoldToParty": "y-14189510",
+  "SpecialProcessingCode": "9510",
+  "StatisticsCurrency": "89510",
+  "Supplier": "r-14189510",
+  "TotalBlockStatus": "0",
+  "TotalCreditCheckStatus": "0",
+  "TotalNumberOfPackage": "89510",
+  "TransactionCurrency": "89510",
+  "TransportationGroup": "9510",
+  "TransportationPlanningDate": "2006-01-23T00:00:00.000Z",
+  "TransportationPlanningStatus": "0",
+  "TransportationPlanningTime": "22:59:53",
+  "UnloadingPointName": "loadingPointName-14189510",
+  "Warehouse": "510",
+  "WarehouseGate": "510",
+  "WarehouseStagingArea": "a-14189510"
+}
+
+
+### A_InbDeliveryHeader
+# @name A_InbDeliveryHeader_PATCH
+PATCH {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliveryHeader/r-14189510
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "DeliveryDocument": "r-14189510",
+  "ReceivingLocationTimeZone": "189510",
+  "ActualDeliveryRoute": "189510",
+  "ActualGoodsMovementDate": "2016-02-26T00:00:00.000Z",
+  "ActualGoodsMovementTime": "22:59:53",
+  "BillingDocumentDate": "2003-12-09T00:00:00.000Z",
+  "BillOfLading": "BillOfLading-14189510",
+  "CompleteDeliveryIsDefined": true,
+  "ConfirmationTime": "22:59:53",
+  "CreatedByUser": "ser-14189510",
+  "CreationDate": "2014-08-28T00:00:00.000Z",
+  "CreationTime": "22:59:53",
+  "CustomerGroup": "10",
+  "DeliveryBlockReason": "10",
+  "DeliveryDate": "2021-06-27T00:00:00.000Z",
+  "DeliveryDocumentBySupplier": "DeliveryDocumentBySupplier-14189510",
+  "DeliveryDocumentType": "9510",
+  "DeliveryIsInPlant": true,
+  "DeliveryPriority": "10",
+  "DeliveryTime": "22:59:53",
+  "DeliveryVersion": "9510",
+  "DepreciationPercentage": 928.01,
+  "DistrStatusByDecentralizedWrhs": "0",
+  "DocumentDate": "2009-02-24T00:00:00.000Z",
+  "ExternalIdentificationType": "0",
+  "ExternalTransportSystem": "89510",
+  "FactoryCalendarByCustomer": "10",
+  "GoodsIssueOrReceiptSlipNumber": "r-14189510",
+  "GoodsIssueTime": "22:59:53",
+  "HandlingUnitInStock": "0",
+  "HdrGeneralIncompletionStatus": "0",
+  "HdrGoodsMvtIncompletionStatus": "0",
+  "HeaderBillgIncompletionStatus": "0",
+  "HeaderBillingBlockReason": "10",
+  "HeaderDelivIncompletionStatus": "0",
+  "HeaderGrossWeight": 815713592819.783,
+  "HeaderNetWeight": 495450970953.307,
+  "HeaderPackingIncompletionSts": "0",
+  "HeaderPickgIncompletionStatus": "0",
+  "HeaderVolume": 443677237344.975,
+  "HeaderVolumeUnit": "510",
+  "HeaderWeightUnit": "510",
+  "IncotermsClassification": "510",
+  "IncotermsTransferLocation": "rmsTransferLocation-14189510",
+  "IntercompanyBillingDate": "2002-06-28T00:00:00.000Z",
+  "InternalFinancialDocument": "t-14189510",
+  "IsDeliveryForSingleWarehouse": "0",
+  "IsExportDelivery": "0",
+  "LastChangeDate": "2014-11-03T00:00:00.000Z",
+  "LastChangedByUser": "ser-14189510",
+  "LoadingDate": "2004-11-30T00:00:00.000Z",
+  "LoadingPoint": "10",
+  "LoadingTime": "22:59:53",
+  "MeansOfTransport": "OfTransport-14189510",
+  "MeansOfTransportRefMaterial": "MeansOfTransportRefMaterial-14189510",
+  "MeansOfTransportType": "9510",
+  "OrderCombinationIsAllowed": true,
+  "OrderID": "rID-14189510",
+  "OverallDelivConfStatus": "0",
+  "OverallDelivReltdBillgStatus": "0",
+  "OverallGoodsMovementStatus": "0",
+  "OverallIntcoBillingStatus": "0",
+  "OverallPackingStatus": "0",
+  "OverallPickingConfStatus": "0",
+  "OverallPickingStatus": "0",
+  "OverallProofOfDeliveryStatus": "0",
+  "OverallSDProcessStatus": "0",
+  "OverallWarehouseActivityStatus": "0",
+  "OvrlItmDelivIncompletionSts": "0",
+  "OvrlItmGdsMvtIncompletionSts": "0",
+  "OvrlItmGeneralIncompletionSts": "0",
+  "OvrlItmPackingIncompletionSts": "0",
+  "OvrlItmPickingIncompletionSts": "0",
+  "PaymentGuaranteeProcedure": "189510",
+  "PickedItemsLocation": "emsLocation-14189510",
+  "PickingDate": "2007-06-07T00:00:00.000Z",
+  "PickingTime": "22:59:53",
+  "PlannedGoodsIssueDate": "2015-05-21T00:00:00.000Z",
+  "ProofOfDeliveryDate": "2009-01-24T00:00:00.000Z",
+  "ProposedDeliveryRoute": "189510",
+  "ReceivingPlant": "9510",
+  "RouteSchedule": "e-14189510",
+  "SalesDistrict": "189510",
+  "SalesOffice": "9510",
+  "SalesOrganization": "9510",
+  "SDDocumentCategory": "9510",
+  "ShipmentBlockReason": "10",
+  "ShippingCondition": "10",
+  "ShippingPoint": "9510",
+  "ShippingType": "10",
+  "ShipToParty": "y-14189510",
+  "SoldToParty": "y-14189510",
+  "SpecialProcessingCode": "9510",
+  "StatisticsCurrency": "89510",
+  "Supplier": "r-14189510",
+  "TotalBlockStatus": "0",
+  "TotalCreditCheckStatus": "0",
+  "TotalNumberOfPackage": "89510",
+  "TransactionCurrency": "89510",
+  "TransportationGroup": "9510",
+  "TransportationPlanningDate": "2006-01-23T00:00:00.000Z",
+  "TransportationPlanningStatus": "0",
+  "TransportationPlanningTime": "22:59:53",
+  "UnloadingPointName": "loadingPointName-14189510",
+  "Warehouse": "510",
+  "WarehouseGate": "510",
+  "WarehouseStagingArea": "a-14189510"
+}
+
+
+### A_InbDeliveryHeader
+# @name A_InbDeliveryHeader_DELETE
+DELETE {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliveryHeader/r-14189510
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### A_InbDeliveryHeaderText
+# @name A_InbDeliveryHeaderText_GET
+GET {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliveryHeaderText
+Authorization: Basic {{username}}:{{password}}
+
+
+### A_InbDeliveryHeaderText
+# @name A_InbDeliveryHeaderText_POST
+POST {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliveryHeaderText
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "DeliveryDocument": "xt-4573942",
+  "TextElement": "3942",
+  "Language": "42",
+  "TextElementDescription": "TextElementDescription-4573942",
+  "TextElementText": "TextElementText-4573942",
+  "DeliveryLongTextIsFormatted": true
+}
+
+
+### A_InbDeliveryHeaderText
+# @name A_InbDeliveryHeaderText_PATCH
+PATCH {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliveryHeaderText(DeliveryDocument='xt-4573942',TextElement='3942',Language='42')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "DeliveryDocument": "xt-4573942",
+  "TextElement": "3942",
+  "Language": "42",
+  "TextElementDescription": "TextElementDescription-4573942",
+  "TextElementText": "TextElementText-4573942",
+  "DeliveryLongTextIsFormatted": true
+}
+
+
+### A_InbDeliveryHeaderText
+# @name A_InbDeliveryHeaderText_DELETE
+DELETE {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliveryHeaderText(DeliveryDocument='xt-4573942',TextElement='3942',Language='42')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### A_InbDeliveryItem
+# @name A_InbDeliveryItem_GET
+GET {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliveryItem
+Authorization: Basic {{username}}:{{password}}
+
+
+### A_InbDeliveryItem
+# @name A_InbDeliveryItem_POST
+POST {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliveryItem
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "DeliveryDocument": "em-3482883",
+  "DeliveryDocumentItem": "482883",
+  "ActualDeliveredQtyInBaseUnit": 6891031576.113,
+  "ActualDeliveryQuantity": 1779825080.33,
+  "AdditionalCustomerGroup1": "883",
+  "AdditionalCustomerGroup2": "883",
+  "AdditionalCustomerGroup3": "883",
+  "AdditionalCustomerGroup4": "883",
+  "AdditionalCustomerGroup5": "883",
+  "AdditionalMaterialGroup1": "883",
+  "AdditionalMaterialGroup2": "883",
+  "AdditionalMaterialGroup3": "883",
+  "AdditionalMaterialGroup4": "883",
+  "AdditionalMaterialGroup5": "883",
+  "AlternateProductNumber": "AlternateProductNumber-3482883",
+  "BaseUnit": "883",
+  "Batch": "ch-3482883",
+  "BatchBySupplier": "upplier-3482883",
+  "BatchClassification": "sification-3482883",
+  "BOMExplosion": "-3482883",
+  "BusinessArea": "2883",
+  "ConsumptionPosting": "3",
+  "ControllingArea": "2883",
+  "CostCenter": "er-3482883",
+  "CreatedByUser": "User-3482883",
+  "CreationDate": "2013-03-12T00:00:00.000Z",
+  "CreationTime": "22:59:53",
+  "CustEngineeringChgStatus": "ChgStatus-3482883",
+  "DeliveryDocumentItemCategory": "2883",
+  "DeliveryDocumentItemText": "DeliveryDocumentItemText-3482883",
+  "DeliveryGroup": "883",
+  "DeliveryQuantityUnit": "883",
+  "DeliveryRelatedBillingStatus": "3",
+  "DeliveryToBaseQuantityDnmntr": 48073,
+  "DeliveryToBaseQuantityNmrtr": 64388,
+  "DepartmentClassificationByCust": "2883",
+  "DistributionChannel": "83",
+  "Division": "83",
+  "FixedShipgProcgDurationInDays": 75,
+  "GLAccount": "nt-3482883",
+  "GoodsMovementReasonCode": "2883",
+  "GoodsMovementStatus": "3",
+  "GoodsMovementType": "883",
+  "HigherLevelItem": "482883",
+  "InspectionLot": "nLot-3482883",
+  "InspectionPartialLot": "482883",
+  "IntercompanyBillingStatus": "3",
+  "InternationalArticleNumber": "icleNumber-3482883",
+  "InventorySpecialStockType": "3",
+  "InventoryValuationType": "pe-3482883",
+  "IsCompletelyDelivered": false,
+  "IsNotGoodsMovementsRelevant": "3",
+  "IsSeparateValuation": false,
+  "IssgOrRcvgBatch": "ch-3482883",
+  "IssgOrRcvgMaterial": "IssgOrRcvgMaterial-3482883",
+  "IssgOrRcvgSpclStockInd": "3",
+  "IssgOrRcvgStockCategory": "3",
+  "IssgOrRcvgValuationType": "pe-3482883",
+  "IssuingOrReceivingPlant": "2883",
+  "IssuingOrReceivingStorageLoc": "2883",
+  "ItemBillingBlockReason": "83",
+  "ItemBillingIncompletionStatus": "3",
+  "ItemDeliveryIncompletionStatus": "3",
+  "ItemGdsMvtIncompletionSts": "3",
+  "ItemGeneralIncompletionStatus": "3",
+  "ItemGrossWeight": 964740965166.445,
+  "ItemIsBillingRelevant": "3",
+  "ItemNetWeight": 985408287850.622,
+  "ItemPackingIncompletionStatus": "3",
+  "ItemPickingIncompletionStatus": "3",
+  "ItemVolume": 377159630674.496,
+  "ItemVolumeUnit": "883",
+  "ItemWeightUnit": "883",
+  "LastChangeDate": "2014-05-20T00:00:00.000Z",
+  "LoadingGroup": "2883",
+  "ManufactureDate": "2018-08-10T00:00:00.000Z",
+  "Material": "Material-3482883",
+  "MaterialByCustomer": "MaterialByCustomer-3482883",
+  "MaterialFreightGroup": "-3482883",
+  "MaterialGroup": "p-3482883",
+  "MaterialIsBatchManaged": false,
+  "MaterialIsIntBatchManaged": false,
+  "NumberOfSerialNumbers": 71,
+  "OrderID": "erID-3482883",
+  "OrderItem": "2883",
+  "OriginalDeliveryQuantity": 7451976946.507,
+  "OriginallyRequestedMaterial": "OriginallyRequestedMaterial-3482883",
+  "OverdelivTolrtdLmtRatioInPct": 37.8,
+  "PackingStatus": "3",
+  "PartialDeliveryIsAllowed": "3",
+  "PaymentGuaranteeForm": "83",
+  "PickingConfirmationStatus": "3",
+  "PickingControl": "3",
+  "PickingStatus": "3",
+  "Plant": "2883",
+  "PrimaryPostingSwitch": "3",
+  "ProductAvailabilityDate": "2020-03-09T00:00:00.000Z",
+  "ProductAvailabilityTime": "22:59:53",
+  "ProductConfiguration": "figuration-3482883",
+  "ProductHierarchyNode": "rarchyNode-3482883",
+  "ProfitabilitySegment": "nt-3482883",
+  "ProfitCenter": "er-3482883",
+  "ProofOfDeliveryRelevanceCode": "3",
+  "ProofOfDeliveryStatus": "3",
+  "QuantityIsFixed": false,
+  "ReceivingPoint": "ReceivingPoint-3482883",
+  "ReferenceDocumentLogicalSystem": "em-3482883",
+  "ReferenceSDDocument": "nt-3482883",
+  "ReferenceSDDocumentCategory": "2883",
+  "ReferenceSDDocumentItem": "482883",
+  "DeliveryDocumentItemBySupplier": "482883",
+  "RetailPromotion": "on-3482883",
+  "SalesDocumentItemType": "3",
+  "SalesGroup": "883",
+  "SalesOffice": "2883",
+  "SDDocumentCategory": "2883",
+  "SDProcessStatus": "3",
+  "ShelfLifeExpirationDate": "2006-09-14T00:00:00.000Z",
+  "StatisticsDate": "2020-12-11T00:00:00.000Z",
+  "StockType": "3",
+  "StorageBin": "in-3482883",
+  "StorageLocation": "2883",
+  "StorageType": "883",
+  "SubsequentMovementType": "883",
+  "TransportationGroup": "2883",
+  "UnderdelivTolrtdLmtRatioInPct": 40.9,
+  "UnlimitedOverdeliveryIsAllowed": false,
+  "VarblShipgProcgDurationInDays": 858.01,
+  "Warehouse": "883",
+  "WarehouseActivityStatus": "3",
+  "WarehouseStagingArea": "ea-3482883",
+  "DeliveryVersion": "2883",
+  "WarehouseStockCategory": "3",
+  "WarehouseStorageBin": "in-3482883",
+  "StockSegment": "StockSegment-3482883",
+  "RequirementSegment": "RequirementSegment-3482883",
+  "to_SerialDeliveryItem": {
+    "MaintenanceItemObjectList": 6424662
+  }
+}
+
+
+### A_InbDeliveryItem
+# @name A_InbDeliveryItem_PATCH
+PATCH {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliveryItem(DeliveryDocument='em-3482883',DeliveryDocumentItem='482883')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "DeliveryDocument": "em-3482883",
+  "DeliveryDocumentItem": "482883",
+  "ActualDeliveredQtyInBaseUnit": 6891031576.113,
+  "ActualDeliveryQuantity": 1779825080.33,
+  "AdditionalCustomerGroup1": "883",
+  "AdditionalCustomerGroup2": "883",
+  "AdditionalCustomerGroup3": "883",
+  "AdditionalCustomerGroup4": "883",
+  "AdditionalCustomerGroup5": "883",
+  "AdditionalMaterialGroup1": "883",
+  "AdditionalMaterialGroup2": "883",
+  "AdditionalMaterialGroup3": "883",
+  "AdditionalMaterialGroup4": "883",
+  "AdditionalMaterialGroup5": "883",
+  "AlternateProductNumber": "AlternateProductNumber-3482883",
+  "BaseUnit": "883",
+  "Batch": "ch-3482883",
+  "BatchBySupplier": "upplier-3482883",
+  "BatchClassification": "sification-3482883",
+  "BOMExplosion": "-3482883",
+  "BusinessArea": "2883",
+  "ConsumptionPosting": "3",
+  "ControllingArea": "2883",
+  "CostCenter": "er-3482883",
+  "CreatedByUser": "User-3482883",
+  "CreationDate": "2013-03-12T00:00:00.000Z",
+  "CreationTime": "22:59:53",
+  "CustEngineeringChgStatus": "ChgStatus-3482883",
+  "DeliveryDocumentItemCategory": "2883",
+  "DeliveryDocumentItemText": "DeliveryDocumentItemText-3482883",
+  "DeliveryGroup": "883",
+  "DeliveryQuantityUnit": "883",
+  "DeliveryRelatedBillingStatus": "3",
+  "DeliveryToBaseQuantityDnmntr": 48073,
+  "DeliveryToBaseQuantityNmrtr": 64388,
+  "DepartmentClassificationByCust": "2883",
+  "DistributionChannel": "83",
+  "Division": "83",
+  "FixedShipgProcgDurationInDays": 75,
+  "GLAccount": "nt-3482883",
+  "GoodsMovementReasonCode": "2883",
+  "GoodsMovementStatus": "3",
+  "GoodsMovementType": "883",
+  "HigherLevelItem": "482883",
+  "InspectionLot": "nLot-3482883",
+  "InspectionPartialLot": "482883",
+  "IntercompanyBillingStatus": "3",
+  "InternationalArticleNumber": "icleNumber-3482883",
+  "InventorySpecialStockType": "3",
+  "InventoryValuationType": "pe-3482883",
+  "IsCompletelyDelivered": false,
+  "IsNotGoodsMovementsRelevant": "3",
+  "IsSeparateValuation": false,
+  "IssgOrRcvgBatch": "ch-3482883",
+  "IssgOrRcvgMaterial": "IssgOrRcvgMaterial-3482883",
+  "IssgOrRcvgSpclStockInd": "3",
+  "IssgOrRcvgStockCategory": "3",
+  "IssgOrRcvgValuationType": "pe-3482883",
+  "IssuingOrReceivingPlant": "2883",
+  "IssuingOrReceivingStorageLoc": "2883",
+  "ItemBillingBlockReason": "83",
+  "ItemBillingIncompletionStatus": "3",
+  "ItemDeliveryIncompletionStatus": "3",
+  "ItemGdsMvtIncompletionSts": "3",
+  "ItemGeneralIncompletionStatus": "3",
+  "ItemGrossWeight": 964740965166.445,
+  "ItemIsBillingRelevant": "3",
+  "ItemNetWeight": 985408287850.622,
+  "ItemPackingIncompletionStatus": "3",
+  "ItemPickingIncompletionStatus": "3",
+  "ItemVolume": 377159630674.496,
+  "ItemVolumeUnit": "883",
+  "ItemWeightUnit": "883",
+  "LastChangeDate": "2014-05-20T00:00:00.000Z",
+  "LoadingGroup": "2883",
+  "ManufactureDate": "2018-08-10T00:00:00.000Z",
+  "Material": "Material-3482883",
+  "MaterialByCustomer": "MaterialByCustomer-3482883",
+  "MaterialFreightGroup": "-3482883",
+  "MaterialGroup": "p-3482883",
+  "MaterialIsBatchManaged": false,
+  "MaterialIsIntBatchManaged": false,
+  "NumberOfSerialNumbers": 71,
+  "OrderID": "erID-3482883",
+  "OrderItem": "2883",
+  "OriginalDeliveryQuantity": 7451976946.507,
+  "OriginallyRequestedMaterial": "OriginallyRequestedMaterial-3482883",
+  "OverdelivTolrtdLmtRatioInPct": 37.8,
+  "PackingStatus": "3",
+  "PartialDeliveryIsAllowed": "3",
+  "PaymentGuaranteeForm": "83",
+  "PickingConfirmationStatus": "3",
+  "PickingControl": "3",
+  "PickingStatus": "3",
+  "Plant": "2883",
+  "PrimaryPostingSwitch": "3",
+  "ProductAvailabilityDate": "2020-03-09T00:00:00.000Z",
+  "ProductAvailabilityTime": "22:59:53",
+  "ProductConfiguration": "figuration-3482883",
+  "ProductHierarchyNode": "rarchyNode-3482883",
+  "ProfitabilitySegment": "nt-3482883",
+  "ProfitCenter": "er-3482883",
+  "ProofOfDeliveryRelevanceCode": "3",
+  "ProofOfDeliveryStatus": "3",
+  "QuantityIsFixed": false,
+  "ReceivingPoint": "ReceivingPoint-3482883",
+  "ReferenceDocumentLogicalSystem": "em-3482883",
+  "ReferenceSDDocument": "nt-3482883",
+  "ReferenceSDDocumentCategory": "2883",
+  "ReferenceSDDocumentItem": "482883",
+  "DeliveryDocumentItemBySupplier": "482883",
+  "RetailPromotion": "on-3482883",
+  "SalesDocumentItemType": "3",
+  "SalesGroup": "883",
+  "SalesOffice": "2883",
+  "SDDocumentCategory": "2883",
+  "SDProcessStatus": "3",
+  "ShelfLifeExpirationDate": "2006-09-14T00:00:00.000Z",
+  "StatisticsDate": "2020-12-11T00:00:00.000Z",
+  "StockType": "3",
+  "StorageBin": "in-3482883",
+  "StorageLocation": "2883",
+  "StorageType": "883",
+  "SubsequentMovementType": "883",
+  "TransportationGroup": "2883",
+  "UnderdelivTolrtdLmtRatioInPct": 40.9,
+  "UnlimitedOverdeliveryIsAllowed": false,
+  "VarblShipgProcgDurationInDays": 858.01,
+  "Warehouse": "883",
+  "WarehouseActivityStatus": "3",
+  "WarehouseStagingArea": "ea-3482883",
+  "DeliveryVersion": "2883",
+  "WarehouseStockCategory": "3",
+  "WarehouseStorageBin": "in-3482883",
+  "StockSegment": "StockSegment-3482883",
+  "RequirementSegment": "RequirementSegment-3482883",
+  "to_SerialDeliveryItem": {
+    "MaintenanceItemObjectList": 6424662
+  }
+}
+
+
+### A_InbDeliveryItem
+# @name A_InbDeliveryItem_DELETE
+DELETE {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliveryItem(DeliveryDocument='em-3482883',DeliveryDocumentItem='482883')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### A_InbDeliverySerialNmbr
+# @name A_InbDeliverySerialNmbr_GET
+GET {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliverySerialNmbr
+Authorization: Basic {{username}}:{{password}}
+
+
+### A_InbDeliverySerialNmbr
+# @name A_InbDeliverySerialNmbr_POST
+POST {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliverySerialNmbr
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "MaintenanceItemObjectList": 6424662,
+  "DeliveryDate": "2006-09-20T00:00:00.000Z",
+  "DeliveryDocument": "nt-6424662",
+  "DeliveryDocumentItem": "424662",
+  "SDDocumentCategory": "4662"
+}
+
+
+### A_InbDeliverySerialNmbr
+# @name A_InbDeliverySerialNmbr_PATCH
+PATCH {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliverySerialNmbr/6424662
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "MaintenanceItemObjectList": 6424662,
+  "DeliveryDate": "2006-09-20T00:00:00.000Z",
+  "DeliveryDocument": "nt-6424662",
+  "DeliveryDocumentItem": "424662",
+  "SDDocumentCategory": "4662"
+}
+
+
+### A_InbDeliverySerialNmbr
+# @name A_InbDeliverySerialNmbr_DELETE
+DELETE {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliverySerialNmbr/6424662
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### A_MaintenanceItemObjList
+# @name A_MaintenanceItemObjList_GET
+GET {{server}}/odata/v4/zapi-inbound-delivery-srv/A_MaintenanceItemObjList
+Authorization: Basic {{username}}:{{password}}
+
+
+### A_MaintenanceItemObjList
+# @name A_MaintenanceItemObjList_POST
+POST {{server}}/odata/v4/zapi-inbound-delivery-srv/A_MaintenanceItemObjList
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "MaintenanceItemObject": 27971659,
+  "MaintenanceItemObjectList": 27971659,
+  "Assembly": "Assembly-27971659",
+  "Equipment": "Equipment-27971659",
+  "FunctionalLocation": "FunctionalLocation-27971659",
+  "MaintenanceNotification": "ion-27971659",
+  "MaintObjectLocAcctAssgmtNmbr": "mbr-27971659",
+  "Material": "Material-27971659",
+  "SerialNumber": "ialNumber-27971659",
+  "ManufacturerSerialNumber": "ufacturerSerialNumber-27971659"
+}
+
+
+### A_MaintenanceItemObjList
+# @name A_MaintenanceItemObjList_PATCH
+PATCH {{server}}/odata/v4/zapi-inbound-delivery-srv/A_MaintenanceItemObjList(MaintenanceItemObject=27971659,MaintenanceItemObjectList=27971659)
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "MaintenanceItemObject": 27971659,
+  "MaintenanceItemObjectList": 27971659,
+  "Assembly": "Assembly-27971659",
+  "Equipment": "Equipment-27971659",
+  "FunctionalLocation": "FunctionalLocation-27971659",
+  "MaintenanceNotification": "ion-27971659",
+  "MaintObjectLocAcctAssgmtNmbr": "mbr-27971659",
+  "Material": "Material-27971659",
+  "SerialNumber": "ialNumber-27971659",
+  "ManufacturerSerialNumber": "ufacturerSerialNumber-27971659"
+}
+
+
+### A_MaintenanceItemObjList
+# @name A_MaintenanceItemObjList_DELETE
+DELETE {{server}}/odata/v4/zapi-inbound-delivery-srv/A_MaintenanceItemObjList(MaintenanceItemObject=27971659,MaintenanceItemObjectList=27971659)
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### A_InbDeliveryDocFlow
+# @name A_InbDeliveryDocFlow_GET
+GET {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliveryDocFlow
+Authorization: Basic {{username}}:{{password}}
+
+
+### A_InbDeliveryDocFlow
+# @name A_InbDeliveryDocFlow_POST
+POST {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliveryDocFlow
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PrecedingDocument": "w-23715667",
+  "PrecedingDocumentItem": "715667",
+  "SubsequentDocumentCategory": "5667",
+  "DeliveryVersion": "5667",
+  "PrecedingDocumentCategory": "5667",
+  "QuantityInBaseUnit": 250535757468.307,
+  "SDFulfillmentCalculationRule": "7",
+  "SubsequentDocument": "t-23715667",
+  "SubsequentDocumentItem": "715667",
+  "TransferOrderInWrhsMgmtIsConfd": false
+}
+
+
+### A_InbDeliveryDocFlow
+# @name A_InbDeliveryDocFlow_PATCH
+PATCH {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliveryDocFlow(PrecedingDocument='w-23715667',PrecedingDocumentItem='715667',SubsequentDocumentCategory='5667')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PrecedingDocument": "w-23715667",
+  "PrecedingDocumentItem": "715667",
+  "SubsequentDocumentCategory": "5667",
+  "DeliveryVersion": "5667",
+  "PrecedingDocumentCategory": "5667",
+  "QuantityInBaseUnit": 250535757468.307,
+  "SDFulfillmentCalculationRule": "7",
+  "SubsequentDocument": "t-23715667",
+  "SubsequentDocumentItem": "715667",
+  "TransferOrderInWrhsMgmtIsConfd": false
+}
+
+
+### A_InbDeliveryDocFlow
+# @name A_InbDeliveryDocFlow_DELETE
+DELETE {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliveryDocFlow(PrecedingDocument='w-23715667',PrecedingDocumentItem='715667',SubsequentDocumentCategory='5667')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### A_InbDeliveryItemText
+# @name A_InbDeliveryItemText_GET
+GET {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliveryItemText
+Authorization: Basic {{username}}:{{password}}
+
+
+### A_InbDeliveryItemText
+# @name A_InbDeliveryItemText_POST
+POST {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliveryItemText
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "DeliveryDocument": "t-16192526",
+  "DeliveryDocumentItem": "192526",
+  "TextElement": "2526",
+  "Language": "26",
+  "TextElementDescription": "extElementDescription-16192526",
+  "TextElementText": "TextElementText-16192526",
+  "DeliveryLongTextIsFormatted": true
+}
+
+
+### A_InbDeliveryItemText
+# @name A_InbDeliveryItemText_PATCH
+PATCH {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliveryItemText(DeliveryDocument='t-16192526',DeliveryDocumentItem='192526',TextElement='2526',Language='26')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "DeliveryDocument": "t-16192526",
+  "DeliveryDocumentItem": "192526",
+  "TextElement": "2526",
+  "Language": "26",
+  "TextElementDescription": "extElementDescription-16192526",
+  "TextElementText": "TextElementText-16192526",
+  "DeliveryLongTextIsFormatted": true
+}
+
+
+### A_InbDeliveryItemText
+# @name A_InbDeliveryItemText_DELETE
+DELETE {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliveryItemText(DeliveryDocument='t-16192526',DeliveryDocumentItem='192526',TextElement='2526',Language='26')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### A_InbDeliveryPartner
+# @name A_InbDeliveryPartner_GET
+GET {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliveryPartner
+Authorization: Basic {{username}}:{{password}}
+
+
+### A_InbDeliveryPartner
+# @name A_InbDeliveryPartner_POST
+POST {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliveryPartner
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PartnerFunction": "61",
+  "SDDocument": "er-9994661",
+  "AddressID": "ID-9994661",
+  "ContactPerson": "on-9994661",
+  "Customer": "er-9994661",
+  "Personnel": "-9994661",
+  "SDDocumentItem": "994661",
+  "Supplier": "er-9994661",
+  "to_Address": {
+    "AddressID": "s-30133518"
+  }
+}
+
+
+### A_InbDeliveryPartner
+# @name A_InbDeliveryPartner_PATCH
+PATCH {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliveryPartner(PartnerFunction='61',SDDocument='er-9994661')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PartnerFunction": "61",
+  "SDDocument": "er-9994661",
+  "AddressID": "ID-9994661",
+  "ContactPerson": "on-9994661",
+  "Customer": "er-9994661",
+  "Personnel": "-9994661",
+  "SDDocumentItem": "994661",
+  "Supplier": "er-9994661",
+  "to_Address": {
+    "AddressID": "s-30133518"
+  }
+}
+
+
+### A_InbDeliveryPartner
+# @name A_InbDeliveryPartner_DELETE
+DELETE {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliveryPartner(PartnerFunction='61',SDDocument='er-9994661')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### A_InbDeliveryAddress
+# @name A_InbDeliveryAddress_GET
+GET {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliveryAddress
+Authorization: Basic {{username}}:{{password}}
+
+
+### A_InbDeliveryAddress
+# @name A_InbDeliveryAddress_POST
+POST {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliveryAddress
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "AddressID": "s-30133518",
+  "AdditionalStreetPrefixName": "AdditionalStreetPrefixName-30133518",
+  "AdditionalStreetSuffixName": "AdditionalStreetSuffixName-30133518",
+  "AddressTimeZone": "133518",
+  "Building": "Building-30133518",
+  "BusinessPartnerName1": "BusinessPartnerName1-30133518",
+  "BusinessPartnerName2": "BusinessPartnerName2-30133518",
+  "BusinessPartnerName3": "BusinessPartnerName3-30133518",
+  "BusinessPartnerName4": "BusinessPartnerName4-30133518",
+  "CareOfName": "CareOfName-30133518",
+  "CityCode": "ode-30133518",
+  "CityName": "CityName-30133518",
+  "CitySearch": "CitySearch-30133518",
+  "CompanyPostalCode": "e-30133518",
+  "CorrespondenceLanguage": "18",
+  "Country": "518",
+  "County": "County-30133518",
+  "DeliveryServiceNumber": "r-30133518",
+  "DeliveryServiceTypeCode": "3518",
+  "District": "District-30133518",
+  "FaxNumber": "FaxNumber-30133518",
+  "Floor": "r-30133518",
+  "FormOfAddress": "3518",
+  "FullName": "FullName-30133518",
+  "HomeCityName": "HomeCityName-30133518",
+  "HouseNumber": "r-30133518",
+  "HouseNumberSupplementText": "t-30133518",
+  "Nation": "8",
+  "Person": "n-30133518",
+  "PhoneNumber": "PhoneNumber-30133518",
+  "POBox": "x-30133518",
+  "POBoxDeviatingCityName": "POBoxDeviatingCityName-30133518",
+  "POBoxDeviatingCountry": "518",
+  "POBoxDeviatingRegion": "518",
+  "POBoxIsWithoutNumber": true,
+  "POBoxLobbyName": "POBoxLobbyName-30133518",
+  "POBoxPostalCode": "e-30133518",
+  "PostalCode": "e-30133518",
+  "PrfrdCommMediumType": "518",
+  "Region": "518",
+  "RoomNumber": "r-30133518",
+  "SearchTerm1": "SearchTerm1-30133518",
+  "StreetName": "StreetName-30133518",
+  "StreetPrefixName": "StreetPrefixName-30133518",
+  "StreetSearch": "StreetSearch-30133518",
+  "StreetSuffixName": "StreetSuffixName-30133518",
+  "TaxJurisdiction": "iction-30133518",
+  "TransportZone": "e-30133518"
+}
+
+
+### A_InbDeliveryAddress
+# @name A_InbDeliveryAddress_PATCH
+PATCH {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliveryAddress/s-30133518
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "AddressID": "s-30133518",
+  "AdditionalStreetPrefixName": "AdditionalStreetPrefixName-30133518",
+  "AdditionalStreetSuffixName": "AdditionalStreetSuffixName-30133518",
+  "AddressTimeZone": "133518",
+  "Building": "Building-30133518",
+  "BusinessPartnerName1": "BusinessPartnerName1-30133518",
+  "BusinessPartnerName2": "BusinessPartnerName2-30133518",
+  "BusinessPartnerName3": "BusinessPartnerName3-30133518",
+  "BusinessPartnerName4": "BusinessPartnerName4-30133518",
+  "CareOfName": "CareOfName-30133518",
+  "CityCode": "ode-30133518",
+  "CityName": "CityName-30133518",
+  "CitySearch": "CitySearch-30133518",
+  "CompanyPostalCode": "e-30133518",
+  "CorrespondenceLanguage": "18",
+  "Country": "518",
+  "County": "County-30133518",
+  "DeliveryServiceNumber": "r-30133518",
+  "DeliveryServiceTypeCode": "3518",
+  "District": "District-30133518",
+  "FaxNumber": "FaxNumber-30133518",
+  "Floor": "r-30133518",
+  "FormOfAddress": "3518",
+  "FullName": "FullName-30133518",
+  "HomeCityName": "HomeCityName-30133518",
+  "HouseNumber": "r-30133518",
+  "HouseNumberSupplementText": "t-30133518",
+  "Nation": "8",
+  "Person": "n-30133518",
+  "PhoneNumber": "PhoneNumber-30133518",
+  "POBox": "x-30133518",
+  "POBoxDeviatingCityName": "POBoxDeviatingCityName-30133518",
+  "POBoxDeviatingCountry": "518",
+  "POBoxDeviatingRegion": "518",
+  "POBoxIsWithoutNumber": true,
+  "POBoxLobbyName": "POBoxLobbyName-30133518",
+  "POBoxPostalCode": "e-30133518",
+  "PostalCode": "e-30133518",
+  "PrfrdCommMediumType": "518",
+  "Region": "518",
+  "RoomNumber": "r-30133518",
+  "SearchTerm1": "SearchTerm1-30133518",
+  "StreetName": "StreetName-30133518",
+  "StreetPrefixName": "StreetPrefixName-30133518",
+  "StreetSearch": "StreetSearch-30133518",
+  "StreetSuffixName": "StreetSuffixName-30133518",
+  "TaxJurisdiction": "iction-30133518",
+  "TransportZone": "e-30133518"
+}
+
+
+### A_InbDeliveryAddress
+# @name A_InbDeliveryAddress_DELETE
+DELETE {{server}}/odata/v4/zapi-inbound-delivery-srv/A_InbDeliveryAddress/s-30133518
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}

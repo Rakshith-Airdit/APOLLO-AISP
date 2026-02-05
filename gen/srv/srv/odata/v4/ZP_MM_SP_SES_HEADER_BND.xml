@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+    <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+    <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+  </edmx:Reference>
+  <edmx:DataServices>
+    <Schema Namespace="ZP_MM_SP_SES_HEADER_BND" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <Annotation Term="Core.Links">
+        <Collection>
+          <Record>
+            <PropertyValue Property="rel" String="author"/>
+            <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+          </Record>
+        </Collection>
+      </Annotation>
+      <EntityContainer Name="EntityContainer">
+        <EntitySet Name="ZC_MM_SP_SES_CMNTHDR2" EntityType="ZP_MM_SP_SES_HEADER_BND.ZC_MM_SP_SES_CMNTHDR2"/>
+        <EntitySet Name="ZP_MM_SP_SES_HEADER" EntityType="ZP_MM_SP_SES_HEADER_BND.ZP_MM_SP_SES_HEADER">
+          <NavigationPropertyBinding Path="to_sesitem" Target="ZP_MM_SP_SES_ITEM"/>
+        </EntitySet>
+        <EntitySet Name="ZP_MM_SP_SES_ITEM" EntityType="ZP_MM_SP_SES_HEADER_BND.ZP_MM_SP_SES_ITEM">
+          <NavigationPropertyBinding Path="to_seshead" Target="ZP_MM_SP_SES_HEADER"/>
+        </EntitySet>
+        <EntitySet Name="SAP__Currencies" EntityType="ZP_MM_SP_SES_HEADER_BND.SAP__Currencies"/>
+        <EntitySet Name="SAP__UnitsOfMeasure" EntityType="ZP_MM_SP_SES_HEADER_BND.SAP__UnitsOfMeasure"/>
+        <EntitySet Name="SAP__MyDocumentDescriptions" EntityType="ZP_MM_SP_SES_HEADER_BND.SAP__MyDocumentDescriptions">
+          <NavigationPropertyBinding Path="Format" Target="SAP__FormatSet"/>
+          <NavigationPropertyBinding Path="TableColumns" Target="SAP__TableColumnsSet"/>
+          <NavigationPropertyBinding Path="CoverPage" Target="SAP__CoverPageSet"/>
+          <NavigationPropertyBinding Path="Signature" Target="SAP__SignatureSet"/>
+          <NavigationPropertyBinding Path="PDFStandard" Target="SAP__PDFStandardSet"/>
+          <NavigationPropertyBinding Path="Hierarchy" Target="SAP__HierarchySet"/>
+          <NavigationPropertyBinding Path="Header" Target="SAP__PDFHeaderSet"/>
+          <NavigationPropertyBinding Path="Footer" Target="SAP__PDFFooterSet"/>
+        </EntitySet>
+        <EntitySet Name="SAP__FormatSet" EntityType="ZP_MM_SP_SES_HEADER_BND.SAP__FormatSet"/>
+        <EntitySet Name="SAP__PDFStandardSet" EntityType="ZP_MM_SP_SES_HEADER_BND.SAP__PDFStandardSet"/>
+        <EntitySet Name="SAP__TableColumnsSet" EntityType="ZP_MM_SP_SES_HEADER_BND.SAP__TableColumnsSet"/>
+        <EntitySet Name="SAP__CoverPageSet" EntityType="ZP_MM_SP_SES_HEADER_BND.SAP__CoverPageSet"/>
+        <EntitySet Name="SAP__SignatureSet" EntityType="ZP_MM_SP_SES_HEADER_BND.SAP__SignatureSet"/>
+        <EntitySet Name="SAP__HierarchySet" EntityType="ZP_MM_SP_SES_HEADER_BND.SAP__HierarchySet"/>
+        <EntitySet Name="SAP__PDFHeaderSet" EntityType="ZP_MM_SP_SES_HEADER_BND.SAP__PDFHeaderSet"/>
+        <EntitySet Name="SAP__PDFFooterSet" EntityType="ZP_MM_SP_SES_HEADER_BND.SAP__PDFFooterSet"/>
+        <EntitySet Name="SAP__ValueHelpSet" EntityType="ZP_MM_SP_SES_HEADER_BND.SAP__ValueHelpSet"/>
+      </EntityContainer>
+      <EntityType Name="ZC_MM_SP_SES_CMNTHDR2">
+        <Key>
+          <PropertyRef Name="Serviceentrysheet"/>
+        </Key>
+        <Property Name="Serviceentrysheet" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="CreaDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="CreaUname" Type="Edm.String" MaxLength="12"/>
+        <Property Name="top_wi_id" Type="Edm.String" MaxLength="12"/>
+        <Property Name="Comments" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="ZP_MM_SP_SES_HEADER">
+        <Key>
+          <PropertyRef Name="PurchasingDocument"/>
+        </Key>
+        <Property Name="PurchasingDocument" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PurchasingDocumentCategory" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PurchasingDocumentType" Type="Edm.String" MaxLength="4"/>
+        <Property Name="POType" Type="Edm.String" MaxLength="9"/>
+        <Property Name="TotalOrderQty" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="TotalServicedQty" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="Status" Type="Edm.String" MaxLength="9"/>
+        <Property Name="CompanyCode" Type="Edm.String" MaxLength="4"/>
+        <Property Name="CompanyCodeName" Type="Edm.String" MaxLength="25"/>
+        <Property Name="Country" Type="Edm.String" MaxLength="3"/>
+        <Property Name="TaxReturnCountry" Type="Edm.String" MaxLength="3"/>
+        <Property Name="CreationDate" Type="Edm.Date"/>
+        <Property Name="LastChangeDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="CreatedByUser" Type="Edm.String" MaxLength="12"/>
+        <Property Name="BuyerEmail" Type="Edm.String" MaxLength="241"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10"/>
+        <Property Name="SupplierFullName" Type="Edm.String" MaxLength="220"/>
+        <Property Name="SupplierAccountGroup" Type="Edm.String" MaxLength="4"/>
+        <Property Name="EmailAddress" Type="Edm.String" MaxLength="241"/>
+        <Property Name="PurchasingOrganization" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PurchasingGroup" Type="Edm.String" MaxLength="3"/>
+        <Property Name="DocumentCurrency" Type="Edm.String" MaxLength="5"/>
+        <Property Name="PODate" Type="Edm.Date"/>
+        <Property Name="Language" Type="Edm.String" MaxLength="2"/>
+        <Property Name="ValidityStartDate" Type="Edm.Date"/>
+        <Property Name="ValidityEndDate" Type="Edm.Date"/>
+        <Property Name="Incoterm" Type="Edm.String" MaxLength="3"/>
+        <Property Name="IncotermText" Type="Edm.String" MaxLength="30"/>
+        <Property Name="PurchasingProcessingStatus" Type="Edm.String" MaxLength="2"/>
+        <NavigationProperty Name="to_sesitem" Type="Collection(ZP_MM_SP_SES_HEADER_BND.ZP_MM_SP_SES_ITEM)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+      </EntityType>
+      <EntityType Name="ZP_MM_SP_SES_ITEM">
+        <Key>
+          <PropertyRef Name="PurchasingDocument"/>
+          <PropertyRef Name="PurchasingDocumentItem"/>
+        </Key>
+        <Property Name="PurchasingDocument" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PurchasingDocumentItem" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="PurchasingDocumentCategory" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PurchasingDocumentDeletionCode" Type="Edm.String" MaxLength="1"/>
+        <Property Name="Material" Type="Edm.String" MaxLength="18"/>
+        <Property Name="MaterialName" Type="Edm.String" MaxLength="40"/>
+        <Property Name="CompanyCode" Type="Edm.String" MaxLength="4"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4"/>
+        <Property Name="ServiceType" Type="Edm.String" MaxLength="9"/>
+        <Property Name="ServicedQty" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="RemainingQty" Type="Edm.Decimal" Precision="14" Scale="3"/>
+        <Property Name="Status" Type="Edm.String" MaxLength="9"/>
+        <Property Name="StorageLocation" Type="Edm.String" MaxLength="4"/>
+        <Property Name="MaterialGroup" Type="Edm.String" MaxLength="9"/>
+        <Property Name="OrderQuantityUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="NetPriceQuantity" Type="Edm.Decimal" Precision="5" Scale="0"/>
+        <Property Name="DocumentCurrency" Type="Edm.String" MaxLength="5"/>
+        <Property Name="ProductType" Type="Edm.String" MaxLength="2"/>
+        <Property Name="MaterialType" Type="Edm.String" MaxLength="4"/>
+        <Property Name="IncotermsClassification" Type="Edm.String" MaxLength="3"/>
+        <Property Name="SupplierConfirmationControlKey" Type="Edm.String" MaxLength="4"/>
+        <Property Name="BaseUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="PerformancePeriodStartDate" Type="Edm.Date"/>
+        <Property Name="PerformancePeriodEndDate" Type="Edm.Date"/>
+        <Property Name="PurchasingDocumentItemCategory" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OverallLimitAmount" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="OrderPriceUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="AccountAssignmentCategory" Type="Edm.String" MaxLength="1"/>
+        <Property Name="NetAmount" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="OrderQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="ConfirmedQty" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="NetPriceAmount" Type="Edm.Decimal" Precision="11" Scale="3"/>
+        <Property Name="TargetAmount" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="IsOrderAcknRqd" Type="Edm.Boolean"/>
+        <Property Name="StockType" Type="Edm.String" MaxLength="1"/>
+        <Property Name="TaxCode" Type="Edm.String" MaxLength="2"/>
+        <Property Name="CostCenter" Type="Edm.String" MaxLength="10"/>
+        <Property Name="GLAccount" Type="Edm.String" MaxLength="10"/>
+        <Property Name="CreationTime" Type="Edm.TimeOfDay"/>
+        <Property Name="CreationDate" Type="Edm.Date"/>
+        <NavigationProperty Name="to_seshead" Type="ZP_MM_SP_SES_HEADER_BND.ZP_MM_SP_SES_HEADER"/>
+      </EntityType>
+      <EntityType Name="SAP__Currencies">
+        <Key>
+          <PropertyRef Name="CurrencyCode"/>
+        </Key>
+        <Property Name="CurrencyCode" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="ISOCode" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="Text" Type="Edm.String" MaxLength="15" Nullable="false"/>
+        <Property Name="DecimalPlaces" Type="Edm.Byte" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="SAP__UnitsOfMeasure">
+        <Key>
+          <PropertyRef Name="UnitCode"/>
+        </Key>
+        <Property Name="UnitCode" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="ISOCode" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="ExternalCode" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="Text" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="DecimalPlaces" Type="Edm.Int32"/>
+      </EntityType>
+      <EntityType Name="SAP__MyDocumentDescriptions">
+        <Key>
+          <PropertyRef Name="Id"/>
+        </Key>
+        <Property Name="Id" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="CreatedBy" Type="Edm.String" MaxLength="12" Nullable="false"/>
+        <Property Name="CreatedAt" Type="Edm.DateTimeOffset" Nullable="false"/>
+        <Property Name="FileName" Type="Edm.String" MaxLength="256" Nullable="false"/>
+        <Property Name="Title" Type="Edm.String" MaxLength="256" Nullable="false"/>
+        <NavigationProperty Name="Format" Type="ZP_MM_SP_SES_HEADER_BND.SAP__FormatSet"/>
+        <NavigationProperty Name="TableColumns" Type="Collection(ZP_MM_SP_SES_HEADER_BND.SAP__TableColumnsSet)"/>
+        <NavigationProperty Name="CoverPage" Type="Collection(ZP_MM_SP_SES_HEADER_BND.SAP__CoverPageSet)"/>
+        <NavigationProperty Name="Signature" Type="ZP_MM_SP_SES_HEADER_BND.SAP__SignatureSet"/>
+        <NavigationProperty Name="PDFStandard" Type="ZP_MM_SP_SES_HEADER_BND.SAP__PDFStandardSet"/>
+        <NavigationProperty Name="Hierarchy" Type="ZP_MM_SP_SES_HEADER_BND.SAP__HierarchySet"/>
+        <NavigationProperty Name="Header" Type="ZP_MM_SP_SES_HEADER_BND.SAP__PDFHeaderSet"/>
+        <NavigationProperty Name="Footer" Type="ZP_MM_SP_SES_HEADER_BND.SAP__PDFFooterSet"/>
+      </EntityType>
+      <EntityType Name="SAP__FormatSet">
+        <Key>
+          <PropertyRef Name="Id"/>
+        </Key>
+        <Property Name="Id" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="FitToPage" Type="ZP_MM_SP_SES_HEADER_BND.SAP__FitToPage" Nullable="false"/>
+        <Property Name="FontSize" Type="Edm.Int32" Nullable="false"/>
+        <Property Name="Orientation" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PaperSize" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="BorderSize" Type="Edm.Int32" Nullable="false"/>
+        <Property Name="MarginSize" Type="Edm.Int32" Nullable="false"/>
+        <Property Name="FontName" Type="Edm.String" MaxLength="255" Nullable="false"/>
+        <Property Name="Padding" Type="Edm.Int32" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="SAP__PDFStandardSet">
+        <Key>
+          <PropertyRef Name="Id"/>
+        </Key>
+        <Property Name="Id" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="UsePDFAConformance" Type="Edm.Boolean" Nullable="false"/>
+        <Property Name="DoEnableAccessibility" Type="Edm.Boolean" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="SAP__TableColumnsSet">
+        <Key>
+          <PropertyRef Name="Id"/>
+          <PropertyRef Name="Name"/>
+          <PropertyRef Name="Header"/>
+        </Key>
+        <Property Name="Id" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="Name" Type="Edm.String" MaxLength="256" Nullable="false"/>
+        <Property Name="Header" Type="Edm.String" MaxLength="256" Nullable="false"/>
+        <Property Name="HorizontalAlignment" Type="Edm.String" MaxLength="10" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="SAP__CoverPageSet">
+        <Key>
+          <PropertyRef Name="Title"/>
+          <PropertyRef Name="Id"/>
+          <PropertyRef Name="Name"/>
+        </Key>
+        <Property Name="Title" Type="Edm.String" MaxLength="256" Nullable="false"/>
+        <Property Name="Id" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="Name" Type="Edm.String" MaxLength="256" Nullable="false"/>
+        <Property Name="Value" Type="Edm.String" MaxLength="256" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="SAP__SignatureSet">
+        <Key>
+          <PropertyRef Name="Id"/>
+        </Key>
+        <Property Name="Id" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="DoSign" Type="Edm.Boolean" Nullable="false"/>
+        <Property Name="Reason" Type="Edm.String" MaxLength="256" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="SAP__HierarchySet">
+        <Key>
+          <PropertyRef Name="Id"/>
+        </Key>
+        <Property Name="Id" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="DistanceFromRootElement" Type="Edm.String" MaxLength="256" Nullable="false"/>
+        <Property Name="DrillStateElement" Type="Edm.String" MaxLength="256" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="SAP__PDFHeaderSet">
+        <Key>
+          <PropertyRef Name="Id"/>
+        </Key>
+        <Property Name="Id" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="Right" Type="ZP_MM_SP_SES_HEADER_BND.SAP__HeaderFooterField" Nullable="false"/>
+        <Property Name="Left" Type="ZP_MM_SP_SES_HEADER_BND.SAP__HeaderFooterField" Nullable="false"/>
+        <Property Name="Center" Type="ZP_MM_SP_SES_HEADER_BND.SAP__HeaderFooterField" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="SAP__PDFFooterSet">
+        <Key>
+          <PropertyRef Name="Id"/>
+        </Key>
+        <Property Name="Id" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="Right" Type="ZP_MM_SP_SES_HEADER_BND.SAP__HeaderFooterField" Nullable="false"/>
+        <Property Name="Left" Type="ZP_MM_SP_SES_HEADER_BND.SAP__HeaderFooterField" Nullable="false"/>
+        <Property Name="Center" Type="ZP_MM_SP_SES_HEADER_BND.SAP__HeaderFooterField" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="SAP__ValueHelpSet">
+        <Key>
+          <PropertyRef Name="VALUEHELP"/>
+        </Key>
+        <Property Name="VALUEHELP" Type="Edm.String" Nullable="false"/>
+        <Property Name="FIELD_VALUE" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="DESCRIPTION" Type="Edm.String"/>
+      </EntityType>
+      <ComplexType Name="SAP__FitToPage">
+        <Property Name="ErrorRecoveryBehavior" Type="Edm.String" MaxLength="8" Nullable="false"/>
+        <Property Name="IsEnabled" Type="Edm.Boolean" Nullable="false"/>
+        <Property Name="MinimumFontSize" Type="Edm.Int32" Nullable="false"/>
+      </ComplexType>
+      <ComplexType Name="SAP__HeaderFooterField">
+        <Property Name="Type" Type="Edm.String" MaxLength="256" Nullable="false"/>
+      </ComplexType>
+      <Annotations Target="ZP_MM_SP_SES_HEADER_BND.SAP__MyDocumentDescriptions/Id">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZP_MM_SP_SES_HEADER_BND.SAP__FormatSet/Id">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZP_MM_SP_SES_HEADER_BND.SAP__PDFStandardSet/Id">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZP_MM_SP_SES_HEADER_BND.SAP__TableColumnsSet/Id">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZP_MM_SP_SES_HEADER_BND.SAP__CoverPageSet/Id">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZP_MM_SP_SES_HEADER_BND.SAP__SignatureSet/Id">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZP_MM_SP_SES_HEADER_BND.SAP__HierarchySet/Id">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZP_MM_SP_SES_HEADER_BND.SAP__PDFHeaderSet/Id">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZP_MM_SP_SES_HEADER_BND.SAP__PDFFooterSet/Id">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

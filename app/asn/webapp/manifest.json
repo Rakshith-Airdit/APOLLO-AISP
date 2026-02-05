@@ -1,0 +1,530 @@
+{
+  "_version": "1.81.0",
+  "sap.app": {
+    "id": "com.apollo.asn.asn",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.20.1",
+      "toolsId": "f2529785-e05f-47d1-8e3c-3399e11423d4"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/asn/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.144.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.apollo.asn.asn.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "ASNHeadersList",
+          "target": "ASNHeadersList"
+        },
+        {
+          "pattern": "ASNHeaders({key}):?query:",
+          "name": "ASNHeadersObjectPage",
+          "target": "ASNHeadersObjectPage"
+        },
+        {
+          "name": "ConfirmedASNHeadersObjectPage",
+          "pattern": "ConfirmedASNHeaders({ConfirmedASNHeadersKey}):?query:",
+          "target": "ConfirmedASNHeadersObjectPage"
+        }
+      ],
+      "targets": {
+        "ASNHeadersList": {
+          "type": "Component",
+          "id": "ASNHeadersList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/ASNHeaders",
+              "variantManagement": "Page",
+              "navigation": {
+                "ASNHeaders": {
+                  "detail": {
+                    "route": "ASNHeadersObjectPage"
+                  }
+                },
+                "ConfirmedASNHeaders": {
+                  "detail": {
+                    "route": "ConfirmedASNHeadersObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "/ASNStandardHeaders/@com.sap.vocabularies.UI.v1.LineItem#tableView": {
+                  "columns": {
+                    "UpdateHeaderStatus": {
+                      "header": "{i18n>status}",
+                      "position": {
+                        "anchor": "DataField::CreatedByUser",
+                        "placement": "After"
+                      },
+                      "template": "com.apollo.asn.asn.ext.fragment.UpdateHeaderStatus"
+                    },
+                    "DataField::CreationDate": {
+                      "width": "20%"
+                    },
+                    "DataField::to_DeliveryDocumentItem::ReferenceSDDocument": {
+                      "width": "20%"
+                    },
+                    "DataField::DeliveryDocument": {
+                      "width": "20%"
+                    },
+                    "DataField::CreatedByUser": {
+                      "width": "20%"
+                    },
+                    "CreateASNDateColumn": {
+                      "header": "ASN Created Date",
+                      "width": "20%",
+                      "position": {
+                        "anchor": "DataField::DeliveryDocument",
+                        "placement": "After"
+                      },
+                      "template": "com.apollo.asn.asn.ext.fragment.CreateASNDateColumn"
+                    }
+                  }
+                },
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "columns": {
+                    "CreateDocTypeFragment": {
+                      "header": "Doc Type",
+                      "position": {
+                        "anchor": "DataField::PurchasingDocument",
+                        "placement": "After"
+                      },
+                      "template": "com.apollo.asn.asn.ext.fragment.CreateDocTypeFragment",
+                      "width": "14%"
+                    },
+                    "CreateFlag": {
+                      "header": "Country",
+                      "position": {
+                        "anchor": "DataField::CreatedByUser",
+                        "placement": "After"
+                      },
+                      "template": "com.apollo.asn.asn.ext.fragment.CreateFlag",
+                      "width": "14%"
+                    },
+                    "CreateHeaderStatus": {
+                      "header": "Status",
+                      "position": {
+                        "anchor": "CreateFlag",
+                        "placement": "After"
+                      },
+                      "template": "com.apollo.asn.asn.ext.fragment.CreateHeaderStatus",
+                      "width": "14%"
+                    },
+                    "DataField::PurchasingDocument": {
+                      "width": "14%"
+                    },
+                    "DataField::PurchasingDocumentOrderDate": {
+                      "width": "14%"
+                    },
+                    "DataField::POAmount": {
+                      "width": "14%"
+                    },
+                    "DataField::CreatedByUser": {
+                      "width": "14%"
+                    }
+                  }
+                },
+                "/ConfirmedASNHeaders/@com.sap.vocabularies.UI.v1.LineItem#tableView": {
+                  "columns": {
+                    "CreateDocTypeFragment": {
+                      "header": "Doc Type",
+                      "position": {
+                        "anchor": "DataField::PurchasingDocument",
+                        "placement": "After"
+                      },
+                      "template": "com.apollo.asn.asn.ext.fragment.CreateDocTypeFragment",
+                      "width": "14%"
+                    },
+                    "UpdateHeaderStatus": {
+                      "header": "Status",
+                      "position": {
+                        "anchor": "DataField::CreatedByUser",
+                        "placement": "After"
+                      },
+                      "template": "com.apollo.asn.asn.ext.fragment.UpdateHeaderStatus",
+                      "width": "14%"
+                    },
+                    "DataField::PurchasingDocument": {
+                      "width": "14%"
+                    },
+                    "DataField::ASNNumber": {
+                      "width": "14%"
+                    },
+                    "DataField::ActualDeliveryDate": {
+                      "width": "14%"
+                    },
+                    "DataField::PlantName": {
+                      "width": "14%"
+                    },
+                    "DataField::POAmount": {
+                      "width": "14%"
+                    }
+                  }
+                }
+              },
+              "views": {
+                "paths": [
+                  {
+                    "key": "tableView",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionPresentationVariant#tableView"
+                  },
+                  {
+                    "key": "tableView1",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionPresentationVariant#tableView",
+                    "entitySet": "ConfirmedASNHeaders"
+                  }
+                ]
+              },
+              "initialLoad": "Enabled",
+              "defaultTemplateAnnotationPath": "com.sap.vocabularies.UI.v1.SelectionPresentationVariant#tableView"
+            }
+          }
+        },
+        "ASNHeadersObjectPage": {
+          "type": "Component",
+          "id": "ASNHeadersObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/ASNHeaders",
+              "navigation": {},
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.FieldGroup#S2": {
+                  "fields": {
+                    "POAmount": {
+                      "template": "com.apollo.asn.asn.ext.fragment.POAmount",
+                      "label": "PO Amount"
+                    }
+                  }
+                },
+                "@com.sap.vocabularies.UI.v1.FieldGroup#S3": {
+                  "fields": {
+                    "CreateHeaderStatus": {
+                      "template": "com.apollo.asn.asn.ext.fragment.CreateHeaderStatus",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "DataField::CompanyCodeName"
+                      },
+                      "label": "Status"
+                    }
+                  }
+                },
+                "@com.sap.vocabularies.UI.v1.FieldGroup#DeliveryDate": {
+                  "fields": {
+                    "CreateDeliveryDate": {
+                      "template": "com.apollo.asn.asn.ext.fragment.CreateDeliveryDate",
+                      "label": "Actual Delivery Date"
+                    }
+                  }
+                },
+                "to_asnitem/@com.sap.vocabularies.UI.v1.LineItem#ItemOverview": {
+                  "columns": {
+                    "ASNQuantityInput": {
+                      "header": "Enter Quantity",
+                      "position": {
+                        "anchor": "DataField::CreatedASNQty",
+                        "placement": "After"
+                      },
+                      "template": "com.apollo.asn.asn.ext.fragment.ASNQuantityInput"
+                    },
+                    "CreateAsnItemStatus": {
+                      "header": "Status",
+                      "position": {
+                        "anchor": "ASNQuantityInput",
+                        "placement": "After"
+                      },
+                      "template": "com.apollo.asn.asn.ext.fragment.CreateAsnItemStatus"
+                    }
+                  }
+                },
+                "@com.sap.vocabularies.UI.v1.FieldGroup#S1": {
+                  "fields": {
+                    "CreateDocTypeFragment": {
+                      "template": "com.apollo.asn.asn.ext.fragment.CreateDocTypeFragment",
+                      "position": {
+                        "placement": "Before",
+                        "anchor": "DataField::PurchasingDocumentOrderDate"
+                      },
+                      "label": "Doc Type"
+                    }
+                  }
+                }
+              },
+              "content": {
+                "body": {
+                  "sections": {
+                    "CreateShipData": {
+                      "template": "com.apollo.asn.asn.ext.fragment.CreateShipData",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "ItemOverview"
+                      },
+                      "title": "Shipment and Transportation Details"
+                    }
+                  }
+                },
+                "footer": {
+                  "actions": {
+                    "idCreateASN": {
+                      "press": ".extension.com.apollo.asn.asn.ext.controller.ObjectPage.onPressCreateAsn",
+                      "visible": true,
+                      "enabled": true,
+                      "text": "Create"
+                    }
+                  }
+                },
+                "header": {
+                  "anchorBarVisible": true,
+                  "facets": {
+                    "ShowLogs": {
+                      "template": "com.apollo.asn.asn.ext.fragment.ShowLogs",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "S3"
+                      },
+                      "stashed": false,
+                      "requestGroupId": "Heroes",
+                      "flexSettings": {
+                        "designtime": "Default"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ConfirmedASNHeadersObjectPage": {
+          "type": "Component",
+          "id": "ConfirmedASNHeadersObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "navigation": {},
+              "contextPath": "/ConfirmedASNHeaders",
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.FieldGroup#s1": {
+                  "fields": {
+                    "CreateDocTypeFragment": {
+                      "template": "com.apollo.asn.asn.ext.fragment.CreateDocTypeFragment",
+                      "label": "{i18n>docType}"
+                    }
+                  }
+                },
+                "@com.sap.vocabularies.UI.v1.FieldGroup#s2": {
+                  "fields": {
+                    "POAmount": {
+                      "template": "com.apollo.asn.asn.ext.fragment.POAmount",
+                      "label": "PO Amount"
+                    }
+                  }
+                },
+                "@com.sap.vocabularies.UI.v1.FieldGroup#s3": {
+                  "fields": {
+                    "UpdateHeaderStatus": {
+                      "template": "com.apollo.asn.asn.ext.fragment.UpdateHeaderStatus",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "DataField::CompanyCodeName"
+                      },
+                      "label": "Status"
+                    }
+                  }
+                },
+                "@com.sap.vocabularies.UI.v1.FieldGroup#DeliveryDate": {
+                  "fields": {
+                    "UpdateDeliveryDate": {
+                      "template": "com.apollo.asn.asn.ext.fragment.UpdateDeliveryDate",
+                      "label": "Actual Delivery Date"
+                    }
+                  }
+                },
+                "to_asnItems/@com.sap.vocabularies.UI.v1.LineItem#ItemsOverview": {
+                  "columns": {
+                    "UpdateDeliveryQuantity": {
+                      "header": "Created Quantity",
+                      "position": {
+                        "anchor": "DataField::PendingQuantity",
+                        "placement": "After"
+                      },
+                      "template": "com.apollo.asn.asn.ext.fragment.UpdateDeliveryQuantity"
+                    },
+                    "CreateAsnItemStatus": {
+                      "header": "Status",
+                      "position": {
+                        "anchor": "UpdateDeliveryQuantity",
+                        "placement": "After"
+                      },
+                      "template": "com.apollo.asn.asn.ext.fragment.CreateAsnItemStatus"
+                    }
+                  }
+                }
+              },
+              "content": {
+                "body": {
+                  "sections": {
+                    "UpdateShipDate": {
+                      "template": "com.apollo.asn.asn.ext.fragment.UpdateShipDate",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "ItemsOverview"
+                      },
+                      "title": "Transportation and Shipment Details"
+                    }
+                  }
+                },
+                "header": {
+                  "actions": {
+                    "idEditButton": {
+                      "press": ".extension.com.apollo.asn.asn.ext.controller.UpdateASNObject.onPressEdit",
+                      "visible": true,
+                      "enabled": true,
+                      "text": "Edit"
+                    }
+                  }
+                },
+                "footer": {
+                  "actions": {
+                    "idCancelButton": {
+                      "press": ".extension.com.apollo.asn.asn.ext.controller.UpdateASNObject.onPressCancel",
+                      "visible": "{updateDetails>/isEditable}",
+                      "enabled": true,
+                      "text": "Cancel"
+                    },
+                    "idDelete": {
+                      "press": ".extension.com.apollo.asn.asn.ext.controller.UpdateASNObject.onPressDelete",
+                      "visible": "{updateDetails>/isEditable}",
+                      "enabled": true,
+                      "text": "Delete",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "idCancelButton"
+                      }
+                    },
+                    "idSubmitButton": {
+                      "press": ".extension.com.apollo.asn.asn.ext.controller.UpdateASNObject.onPressSubmit",
+                      "visible": "{updateDetails>/isEditable}",
+                      "enabled": true,
+                      "text": "Submit",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "idDelete"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "extends": {
+      "extensions": {
+        "sap.ui.controllerExtensions": {
+          "sap.fe.templates.ListReport.ListReportController": {
+            "controllerName": "com.apollo.asn.asn.ext.controller.ListReport"
+          },
+          "sap.fe.templates.ObjectPage.ObjectPageController": {
+            "controllerName": "com.apollo.asn.asn.ext.controller.ObjectPage"
+          },
+          "sap.fe.templates.ObjectPage.ObjectPageController#com.apollo.asn.asn::ConfirmedASNHeadersObjectPage": {
+            "controllerName": "com.apollo.asn.asn.ext.controller.UpdateASNObject"
+          },
+          "sap.fe.templates.ObjectPage.ObjectPageController#com.apollo.asn.asn::ASNHeadersObjectPage": {
+            "controllerName": "com.apollo.asn.asn.ext.controller.ObjectPage"
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  },
+  "sap.fe": {
+    "app": {
+      "enableLazyLoading": true
+    }
+  },
+  "undefined": {
+    "position": {
+      "anchor": "CreateFlag",
+      "placement": "After"
+    }
+  }
+}

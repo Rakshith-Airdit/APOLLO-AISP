@@ -1,0 +1,548 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+    <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+    <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+  </edmx:Reference>
+  <edmx:DataServices>
+    <Schema Namespace="ZAPI_INBOUND_DELIVERY_SRV" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <Annotation Term="Core.Links">
+        <Collection>
+          <Record>
+            <PropertyValue Property="rel" String="author"/>
+            <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+          </Record>
+        </Collection>
+      </Annotation>
+      <EntityContainer Name="EntityContainer">
+        <EntitySet Name="A_MaintenanceItemObjList" EntityType="ZAPI_INBOUND_DELIVERY_SRV.A_MaintenanceItemObjList"/>
+        <EntitySet Name="A_InbDeliveryDocFlow" EntityType="ZAPI_INBOUND_DELIVERY_SRV.A_InbDeliveryDocFlow"/>
+        <EntitySet Name="A_InbDeliveryHeader" EntityType="ZAPI_INBOUND_DELIVERY_SRV.A_InbDeliveryHeader">
+          <NavigationPropertyBinding Path="to_DeliveryDocumentText" Target="A_InbDeliveryHeaderText"/>
+          <NavigationPropertyBinding Path="to_DeliveryDocumentItem" Target="A_InbDeliveryItem"/>
+          <NavigationPropertyBinding Path="to_DeliveryDocumentPartner" Target="A_InbDeliveryPartner"/>
+        </EntitySet>
+        <EntitySet Name="A_InbDeliveryItem" EntityType="ZAPI_INBOUND_DELIVERY_SRV.A_InbDeliveryItem">
+          <NavigationPropertyBinding Path="to_SerialDeliveryItem" Target="A_InbDeliverySerialNmbr"/>
+          <NavigationPropertyBinding Path="to_DocumentFlow" Target="A_InbDeliveryDocFlow"/>
+          <NavigationPropertyBinding Path="to_DeliveryDocumentItemText" Target="A_InbDeliveryItemText"/>
+        </EntitySet>
+        <EntitySet Name="A_InbDeliveryPartner" EntityType="ZAPI_INBOUND_DELIVERY_SRV.A_InbDeliveryPartner">
+          <NavigationPropertyBinding Path="to_Address" Target="A_InbDeliveryAddress"/>
+        </EntitySet>
+        <EntitySet Name="A_InbDeliverySerialNmbr" EntityType="ZAPI_INBOUND_DELIVERY_SRV.A_InbDeliverySerialNmbr">
+          <NavigationPropertyBinding Path="to_MaintenanceItemObject" Target="A_MaintenanceItemObjList"/>
+        </EntitySet>
+        <EntitySet Name="A_InbDeliveryAddress" EntityType="ZAPI_INBOUND_DELIVERY_SRV.A_InbDeliveryAddress"/>
+        <EntitySet Name="A_InbDeliveryHeaderText" EntityType="ZAPI_INBOUND_DELIVERY_SRV.A_InbDeliveryHeaderText"/>
+        <EntitySet Name="A_InbDeliveryItemText" EntityType="ZAPI_INBOUND_DELIVERY_SRV.A_InbDeliveryItemText"/>
+      </EntityContainer>
+      <EntityType Name="A_MaintenanceItemObjList">
+        <Key>
+          <PropertyRef Name="MaintenanceItemObject"/>
+          <PropertyRef Name="MaintenanceItemObjectList"/>
+        </Key>
+        <Property Name="MaintenanceItemObject" Type="Edm.Int32" Nullable="false"/>
+        <Property Name="MaintenanceItemObjectList" Type="Edm.Int64" Nullable="false"/>
+        <Property Name="Assembly" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="Equipment" Type="Edm.String" MaxLength="18" Nullable="false"/>
+        <Property Name="FunctionalLocation" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="MaintenanceNotification" Type="Edm.String" MaxLength="12" Nullable="false"/>
+        <Property Name="MaintObjectLocAcctAssgmtNmbr" Type="Edm.String" MaxLength="12" Nullable="false"/>
+        <Property Name="Material" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="SerialNumber" Type="Edm.String" MaxLength="18" Nullable="false"/>
+        <Property Name="ManufacturerSerialNumber" Type="Edm.String" MaxLength="30" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="A_InbDeliveryDocFlow">
+        <Key>
+          <PropertyRef Name="PrecedingDocument"/>
+          <PropertyRef Name="PrecedingDocumentItem"/>
+          <PropertyRef Name="SubsequentDocumentCategory"/>
+        </Key>
+        <Property Name="PrecedingDocument" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PrecedingDocumentItem" Type="Edm.String" MaxLength="6" Nullable="false"/>
+        <Property Name="SubsequentDocumentCategory" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="DeliveryVersion" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PrecedingDocumentCategory" Type="Edm.String" MaxLength="4"/>
+        <Property Name="QuantityInBaseUnit" Type="Edm.Decimal" Precision="15" Scale="3"/>
+        <Property Name="SDFulfillmentCalculationRule" Type="Edm.String" MaxLength="1"/>
+        <Property Name="SubsequentDocument" Type="Edm.String" MaxLength="10"/>
+        <Property Name="SubsequentDocumentItem" Type="Edm.String" MaxLength="6"/>
+        <Property Name="TransferOrderInWrhsMgmtIsConfd" Type="Edm.Boolean"/>
+      </EntityType>
+      <EntityType Name="A_InbDeliveryHeader">
+        <Key>
+          <PropertyRef Name="DeliveryDocument"/>
+        </Key>
+        <Property Name="DeliveryDocument" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="ReceivingLocationTimeZone" Type="Edm.String" MaxLength="6"/>
+        <Property Name="ActualDeliveryRoute" Type="Edm.String" MaxLength="6"/>
+        <Property Name="ActualGoodsMovementDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="ActualGoodsMovementTime" Type="Edm.TimeOfDay"/>
+        <Property Name="BillingDocumentDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="BillOfLading" Type="Edm.String" MaxLength="35"/>
+        <Property Name="CompleteDeliveryIsDefined" Type="Edm.Boolean"/>
+        <Property Name="ConfirmationTime" Type="Edm.TimeOfDay"/>
+        <Property Name="CreatedByUser" Type="Edm.String" MaxLength="12"/>
+        <Property Name="CreationDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="CreationTime" Type="Edm.TimeOfDay"/>
+        <Property Name="CustomerGroup" Type="Edm.String" MaxLength="2"/>
+        <Property Name="DeliveryBlockReason" Type="Edm.String" MaxLength="2"/>
+        <Property Name="DeliveryDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="DeliveryDocumentBySupplier" Type="Edm.String" MaxLength="35"/>
+        <Property Name="DeliveryDocumentType" Type="Edm.String" MaxLength="4"/>
+        <Property Name="DeliveryIsInPlant" Type="Edm.Boolean"/>
+        <Property Name="DeliveryPriority" Type="Edm.String" MaxLength="2"/>
+        <Property Name="DeliveryTime" Type="Edm.TimeOfDay"/>
+        <Property Name="DeliveryVersion" Type="Edm.String" MaxLength="4"/>
+        <Property Name="DepreciationPercentage" Type="Edm.Decimal" Precision="5" Scale="2"/>
+        <Property Name="DistrStatusByDecentralizedWrhs" Type="Edm.String" MaxLength="1"/>
+        <Property Name="DocumentDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="ExternalIdentificationType" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ExternalTransportSystem" Type="Edm.String" MaxLength="5"/>
+        <Property Name="FactoryCalendarByCustomer" Type="Edm.String" MaxLength="2"/>
+        <Property Name="GoodsIssueOrReceiptSlipNumber" Type="Edm.String" MaxLength="10"/>
+        <Property Name="GoodsIssueTime" Type="Edm.TimeOfDay"/>
+        <Property Name="HandlingUnitInStock" Type="Edm.String" MaxLength="1"/>
+        <Property Name="HdrGeneralIncompletionStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="HdrGoodsMvtIncompletionStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="HeaderBillgIncompletionStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="HeaderBillingBlockReason" Type="Edm.String" MaxLength="2"/>
+        <Property Name="HeaderDelivIncompletionStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="HeaderGrossWeight" Type="Edm.Decimal" Precision="15" Scale="3"/>
+        <Property Name="HeaderNetWeight" Type="Edm.Decimal" Precision="15" Scale="3"/>
+        <Property Name="HeaderPackingIncompletionSts" Type="Edm.String" MaxLength="1"/>
+        <Property Name="HeaderPickgIncompletionStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="HeaderVolume" Type="Edm.Decimal" Precision="15" Scale="3"/>
+        <Property Name="HeaderVolumeUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="HeaderWeightUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="IncotermsClassification" Type="Edm.String" MaxLength="3"/>
+        <Property Name="IncotermsTransferLocation" Type="Edm.String" MaxLength="28"/>
+        <Property Name="IntercompanyBillingDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="InternalFinancialDocument" Type="Edm.String" MaxLength="10"/>
+        <Property Name="IsDeliveryForSingleWarehouse" Type="Edm.String" MaxLength="1"/>
+        <Property Name="IsExportDelivery" Type="Edm.String" MaxLength="1"/>
+        <Property Name="LastChangeDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="LastChangedByUser" Type="Edm.String" MaxLength="12"/>
+        <Property Name="LoadingDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="LoadingPoint" Type="Edm.String" MaxLength="2"/>
+        <Property Name="LoadingTime" Type="Edm.TimeOfDay"/>
+        <Property Name="MeansOfTransport" Type="Edm.String" MaxLength="20"/>
+        <Property Name="MeansOfTransportRefMaterial" Type="Edm.String" MaxLength="40"/>
+        <Property Name="MeansOfTransportType" Type="Edm.String" MaxLength="4"/>
+        <Property Name="OrderCombinationIsAllowed" Type="Edm.Boolean"/>
+        <Property Name="OrderID" Type="Edm.String" MaxLength="12"/>
+        <Property Name="OverallDelivConfStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OverallDelivReltdBillgStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OverallGoodsMovementStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OverallIntcoBillingStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OverallPackingStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OverallPickingConfStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OverallPickingStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OverallProofOfDeliveryStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OverallSDProcessStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OverallWarehouseActivityStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OvrlItmDelivIncompletionSts" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OvrlItmGdsMvtIncompletionSts" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OvrlItmGeneralIncompletionSts" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OvrlItmPackingIncompletionSts" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OvrlItmPickingIncompletionSts" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PaymentGuaranteeProcedure" Type="Edm.String" MaxLength="6"/>
+        <Property Name="PickedItemsLocation" Type="Edm.String" MaxLength="20"/>
+        <Property Name="PickingDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="PickingTime" Type="Edm.TimeOfDay"/>
+        <Property Name="PlannedGoodsIssueDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="ProofOfDeliveryDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="ProposedDeliveryRoute" Type="Edm.String" MaxLength="6"/>
+        <Property Name="ReceivingPlant" Type="Edm.String" MaxLength="4"/>
+        <Property Name="RouteSchedule" Type="Edm.String" MaxLength="10"/>
+        <Property Name="SalesDistrict" Type="Edm.String" MaxLength="6"/>
+        <Property Name="SalesOffice" Type="Edm.String" MaxLength="4"/>
+        <Property Name="SalesOrganization" Type="Edm.String" MaxLength="4"/>
+        <Property Name="SDDocumentCategory" Type="Edm.String" MaxLength="4"/>
+        <Property Name="ShipmentBlockReason" Type="Edm.String" MaxLength="2"/>
+        <Property Name="ShippingCondition" Type="Edm.String" MaxLength="2"/>
+        <Property Name="ShippingPoint" Type="Edm.String" MaxLength="4"/>
+        <Property Name="ShippingType" Type="Edm.String" MaxLength="2"/>
+        <Property Name="ShipToParty" Type="Edm.String" MaxLength="10"/>
+        <Property Name="SoldToParty" Type="Edm.String" MaxLength="10"/>
+        <Property Name="SpecialProcessingCode" Type="Edm.String" MaxLength="4"/>
+        <Property Name="StatisticsCurrency" Type="Edm.String" MaxLength="5"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10"/>
+        <Property Name="TotalBlockStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="TotalCreditCheckStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="TotalNumberOfPackage" Type="Edm.String" MaxLength="5"/>
+        <Property Name="TransactionCurrency" Type="Edm.String" MaxLength="5"/>
+        <Property Name="TransportationGroup" Type="Edm.String" MaxLength="4"/>
+        <Property Name="TransportationPlanningDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="TransportationPlanningStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="TransportationPlanningTime" Type="Edm.TimeOfDay"/>
+        <Property Name="UnloadingPointName" Type="Edm.String" MaxLength="25"/>
+        <Property Name="Warehouse" Type="Edm.String" MaxLength="3"/>
+        <Property Name="WarehouseGate" Type="Edm.String" MaxLength="3"/>
+        <Property Name="WarehouseStagingArea" Type="Edm.String" MaxLength="10"/>
+        <NavigationProperty Name="to_DeliveryDocumentText" Type="Collection(ZAPI_INBOUND_DELIVERY_SRV.A_InbDeliveryHeaderText)"/>
+        <NavigationProperty Name="to_DeliveryDocumentItem" Type="Collection(ZAPI_INBOUND_DELIVERY_SRV.A_InbDeliveryItem)"/>
+        <NavigationProperty Name="to_DeliveryDocumentPartner" Type="Collection(ZAPI_INBOUND_DELIVERY_SRV.A_InbDeliveryPartner)"/>
+      </EntityType>
+      <EntityType Name="A_InbDeliveryItem">
+        <Key>
+          <PropertyRef Name="DeliveryDocument"/>
+          <PropertyRef Name="DeliveryDocumentItem"/>
+        </Key>
+        <Property Name="DeliveryDocument" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="DeliveryDocumentItem" Type="Edm.String" MaxLength="6" Nullable="false"/>
+        <Property Name="ActualDeliveredQtyInBaseUnit" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="ActualDeliveryQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="AdditionalCustomerGroup1" Type="Edm.String" MaxLength="3"/>
+        <Property Name="AdditionalCustomerGroup2" Type="Edm.String" MaxLength="3"/>
+        <Property Name="AdditionalCustomerGroup3" Type="Edm.String" MaxLength="3"/>
+        <Property Name="AdditionalCustomerGroup4" Type="Edm.String" MaxLength="3"/>
+        <Property Name="AdditionalCustomerGroup5" Type="Edm.String" MaxLength="3"/>
+        <Property Name="AdditionalMaterialGroup1" Type="Edm.String" MaxLength="3"/>
+        <Property Name="AdditionalMaterialGroup2" Type="Edm.String" MaxLength="3"/>
+        <Property Name="AdditionalMaterialGroup3" Type="Edm.String" MaxLength="3"/>
+        <Property Name="AdditionalMaterialGroup4" Type="Edm.String" MaxLength="3"/>
+        <Property Name="AdditionalMaterialGroup5" Type="Edm.String" MaxLength="3"/>
+        <Property Name="AlternateProductNumber" Type="Edm.String" MaxLength="40"/>
+        <Property Name="BaseUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="Batch" Type="Edm.String" MaxLength="10"/>
+        <Property Name="BatchBySupplier" Type="Edm.String" MaxLength="15"/>
+        <Property Name="BatchClassification" Type="Edm.String" MaxLength="18"/>
+        <Property Name="BOMExplosion" Type="Edm.String" MaxLength="8"/>
+        <Property Name="BusinessArea" Type="Edm.String" MaxLength="4"/>
+        <Property Name="ConsumptionPosting" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ControllingArea" Type="Edm.String" MaxLength="4"/>
+        <Property Name="CostCenter" Type="Edm.String" MaxLength="10"/>
+        <Property Name="CreatedByUser" Type="Edm.String" MaxLength="12"/>
+        <Property Name="CreationDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="CreationTime" Type="Edm.TimeOfDay"/>
+        <Property Name="CustEngineeringChgStatus" Type="Edm.String" MaxLength="17"/>
+        <Property Name="DeliveryDocumentItemCategory" Type="Edm.String" MaxLength="4"/>
+        <Property Name="DeliveryDocumentItemText" Type="Edm.String" MaxLength="40"/>
+        <Property Name="DeliveryGroup" Type="Edm.String" MaxLength="3"/>
+        <Property Name="DeliveryQuantityUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="DeliveryRelatedBillingStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="DeliveryToBaseQuantityDnmntr" Type="Edm.Decimal" Precision="5" Scale="0"/>
+        <Property Name="DeliveryToBaseQuantityNmrtr" Type="Edm.Decimal" Precision="5" Scale="0"/>
+        <Property Name="DepartmentClassificationByCust" Type="Edm.String" MaxLength="4"/>
+        <Property Name="DistributionChannel" Type="Edm.String" MaxLength="2"/>
+        <Property Name="Division" Type="Edm.String" MaxLength="2"/>
+        <Property Name="FixedShipgProcgDurationInDays" Type="Edm.Decimal" Precision="5" Scale="2"/>
+        <Property Name="GLAccount" Type="Edm.String" MaxLength="10"/>
+        <Property Name="GoodsMovementReasonCode" Type="Edm.String" MaxLength="4"/>
+        <Property Name="GoodsMovementStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="GoodsMovementType" Type="Edm.String" MaxLength="3"/>
+        <Property Name="HigherLevelItem" Type="Edm.String" MaxLength="6"/>
+        <Property Name="InspectionLot" Type="Edm.String" MaxLength="12"/>
+        <Property Name="InspectionPartialLot" Type="Edm.String" MaxLength="6"/>
+        <Property Name="IntercompanyBillingStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="InternationalArticleNumber" Type="Edm.String" MaxLength="18"/>
+        <Property Name="InventorySpecialStockType" Type="Edm.String" MaxLength="1"/>
+        <Property Name="InventoryValuationType" Type="Edm.String" MaxLength="10"/>
+        <Property Name="IsCompletelyDelivered" Type="Edm.Boolean"/>
+        <Property Name="IsNotGoodsMovementsRelevant" Type="Edm.String" MaxLength="1"/>
+        <Property Name="IsSeparateValuation" Type="Edm.Boolean"/>
+        <Property Name="IssgOrRcvgBatch" Type="Edm.String" MaxLength="10"/>
+        <Property Name="IssgOrRcvgMaterial" Type="Edm.String" MaxLength="40"/>
+        <Property Name="IssgOrRcvgSpclStockInd" Type="Edm.String" MaxLength="1"/>
+        <Property Name="IssgOrRcvgStockCategory" Type="Edm.String" MaxLength="1"/>
+        <Property Name="IssgOrRcvgValuationType" Type="Edm.String" MaxLength="10"/>
+        <Property Name="IssuingOrReceivingPlant" Type="Edm.String" MaxLength="4"/>
+        <Property Name="IssuingOrReceivingStorageLoc" Type="Edm.String" MaxLength="4"/>
+        <Property Name="ItemBillingBlockReason" Type="Edm.String" MaxLength="2"/>
+        <Property Name="ItemBillingIncompletionStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ItemDeliveryIncompletionStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ItemGdsMvtIncompletionSts" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ItemGeneralIncompletionStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ItemGrossWeight" Type="Edm.Decimal" Precision="15" Scale="3"/>
+        <Property Name="ItemIsBillingRelevant" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ItemNetWeight" Type="Edm.Decimal" Precision="15" Scale="3"/>
+        <Property Name="ItemPackingIncompletionStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ItemPickingIncompletionStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ItemVolume" Type="Edm.Decimal" Precision="15" Scale="3"/>
+        <Property Name="ItemVolumeUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="ItemWeightUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="LastChangeDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="LoadingGroup" Type="Edm.String" MaxLength="4"/>
+        <Property Name="ManufactureDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="Material" Type="Edm.String" MaxLength="40"/>
+        <Property Name="MaterialByCustomer" Type="Edm.String" MaxLength="35"/>
+        <Property Name="MaterialFreightGroup" Type="Edm.String" MaxLength="8"/>
+        <Property Name="MaterialGroup" Type="Edm.String" MaxLength="9"/>
+        <Property Name="MaterialIsBatchManaged" Type="Edm.Boolean"/>
+        <Property Name="MaterialIsIntBatchManaged" Type="Edm.Boolean"/>
+        <Property Name="NumberOfSerialNumbers" Type="Edm.Int32"/>
+        <Property Name="OrderID" Type="Edm.String" MaxLength="12"/>
+        <Property Name="OrderItem" Type="Edm.String" MaxLength="4"/>
+        <Property Name="OriginalDeliveryQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="OriginallyRequestedMaterial" Type="Edm.String" MaxLength="40"/>
+        <Property Name="OverdelivTolrtdLmtRatioInPct" Type="Edm.Decimal" Precision="3" Scale="1"/>
+        <Property Name="PackingStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PartialDeliveryIsAllowed" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PaymentGuaranteeForm" Type="Edm.String" MaxLength="2"/>
+        <Property Name="PickingConfirmationStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PickingControl" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PickingStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PrimaryPostingSwitch" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ProductAvailabilityDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="ProductAvailabilityTime" Type="Edm.TimeOfDay"/>
+        <Property Name="ProductConfiguration" Type="Edm.String" MaxLength="18"/>
+        <Property Name="ProductHierarchyNode" Type="Edm.String" MaxLength="18"/>
+        <Property Name="ProfitabilitySegment" Type="Edm.String" MaxLength="10"/>
+        <Property Name="ProfitCenter" Type="Edm.String" MaxLength="10"/>
+        <Property Name="ProofOfDeliveryRelevanceCode" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ProofOfDeliveryStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="QuantityIsFixed" Type="Edm.Boolean"/>
+        <Property Name="ReceivingPoint" Type="Edm.String" MaxLength="25"/>
+        <Property Name="ReferenceDocumentLogicalSystem" Type="Edm.String" MaxLength="10"/>
+        <Property Name="ReferenceSDDocument" Type="Edm.String" MaxLength="10"/>
+        <Property Name="ReferenceSDDocumentCategory" Type="Edm.String" MaxLength="4"/>
+        <Property Name="ReferenceSDDocumentItem" Type="Edm.String" MaxLength="6"/>
+        <Property Name="DeliveryDocumentItemBySupplier" Type="Edm.String" MaxLength="6"/>
+        <Property Name="RetailPromotion" Type="Edm.String" MaxLength="10"/>
+        <Property Name="SalesDocumentItemType" Type="Edm.String" MaxLength="1"/>
+        <Property Name="SalesGroup" Type="Edm.String" MaxLength="3"/>
+        <Property Name="SalesOffice" Type="Edm.String" MaxLength="4"/>
+        <Property Name="SDDocumentCategory" Type="Edm.String" MaxLength="4"/>
+        <Property Name="SDProcessStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ShelfLifeExpirationDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="StatisticsDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="StockType" Type="Edm.String" MaxLength="1"/>
+        <Property Name="StorageBin" Type="Edm.String" MaxLength="10"/>
+        <Property Name="StorageLocation" Type="Edm.String" MaxLength="4"/>
+        <Property Name="StorageType" Type="Edm.String" MaxLength="3"/>
+        <Property Name="SubsequentMovementType" Type="Edm.String" MaxLength="3"/>
+        <Property Name="TransportationGroup" Type="Edm.String" MaxLength="4"/>
+        <Property Name="UnderdelivTolrtdLmtRatioInPct" Type="Edm.Decimal" Precision="3" Scale="1"/>
+        <Property Name="UnlimitedOverdeliveryIsAllowed" Type="Edm.Boolean"/>
+        <Property Name="VarblShipgProcgDurationInDays" Type="Edm.Decimal" Precision="5" Scale="2"/>
+        <Property Name="Warehouse" Type="Edm.String" MaxLength="3"/>
+        <Property Name="WarehouseActivityStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="WarehouseStagingArea" Type="Edm.String" MaxLength="10"/>
+        <Property Name="DeliveryVersion" Type="Edm.String" MaxLength="4"/>
+        <Property Name="WarehouseStockCategory" Type="Edm.String" MaxLength="1"/>
+        <Property Name="WarehouseStorageBin" Type="Edm.String" MaxLength="10"/>
+        <Property Name="StockSegment" Type="Edm.String" MaxLength="40"/>
+        <Property Name="RequirementSegment" Type="Edm.String" MaxLength="40"/>
+        <NavigationProperty Name="to_SerialDeliveryItem" Type="ZAPI_INBOUND_DELIVERY_SRV.A_InbDeliverySerialNmbr"/>
+        <NavigationProperty Name="to_DocumentFlow" Type="Collection(ZAPI_INBOUND_DELIVERY_SRV.A_InbDeliveryDocFlow)"/>
+        <NavigationProperty Name="to_DeliveryDocumentItemText" Type="Collection(ZAPI_INBOUND_DELIVERY_SRV.A_InbDeliveryItemText)"/>
+      </EntityType>
+      <EntityType Name="A_InbDeliveryPartner">
+        <Key>
+          <PropertyRef Name="PartnerFunction"/>
+          <PropertyRef Name="SDDocument"/>
+        </Key>
+        <Property Name="PartnerFunction" Type="Edm.String" MaxLength="2" Nullable="false"/>
+        <Property Name="SDDocument" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="AddressID" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="ContactPerson" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="Customer" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="Personnel" Type="Edm.String" MaxLength="8" Nullable="false"/>
+        <Property Name="SDDocumentItem" Type="Edm.String" MaxLength="6" Nullable="false"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <NavigationProperty Name="to_Address" Type="ZAPI_INBOUND_DELIVERY_SRV.A_InbDeliveryAddress"/>
+      </EntityType>
+      <EntityType Name="A_InbDeliverySerialNmbr">
+        <Key>
+          <PropertyRef Name="MaintenanceItemObjectList"/>
+        </Key>
+        <Property Name="MaintenanceItemObjectList" Type="Edm.Int64" Nullable="false"/>
+        <Property Name="DeliveryDate" Type="Edm.DateTimeOffset" Precision="7" Nullable="false"/>
+        <Property Name="DeliveryDocument" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="DeliveryDocumentItem" Type="Edm.String" MaxLength="6" Nullable="false"/>
+        <Property Name="SDDocumentCategory" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <NavigationProperty Name="to_MaintenanceItemObject" Type="Collection(ZAPI_INBOUND_DELIVERY_SRV.A_MaintenanceItemObjList)"/>
+      </EntityType>
+      <EntityType Name="A_InbDeliveryAddress">
+        <Key>
+          <PropertyRef Name="AddressID"/>
+        </Key>
+        <Property Name="AddressID" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="AdditionalStreetPrefixName" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="AdditionalStreetSuffixName" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="AddressTimeZone" Type="Edm.String" MaxLength="6" Nullable="false"/>
+        <Property Name="Building" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="BusinessPartnerName1" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="BusinessPartnerName2" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="BusinessPartnerName3" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="BusinessPartnerName4" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="CareOfName" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="CityCode" Type="Edm.String" MaxLength="12" Nullable="false"/>
+        <Property Name="CityName" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="CitySearch" Type="Edm.String" MaxLength="25" Nullable="false"/>
+        <Property Name="CompanyPostalCode" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="CorrespondenceLanguage" Type="Edm.String" MaxLength="2" Nullable="false"/>
+        <Property Name="Country" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="County" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="DeliveryServiceNumber" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="DeliveryServiceTypeCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="District" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="FaxNumber" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="Floor" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="FormOfAddress" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="FullName" Type="Edm.String" MaxLength="80" Nullable="false"/>
+        <Property Name="HomeCityName" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="HouseNumber" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="HouseNumberSupplementText" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="Nation" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="Person" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PhoneNumber" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="POBox" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="POBoxDeviatingCityName" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="POBoxDeviatingCountry" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="POBoxDeviatingRegion" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="POBoxIsWithoutNumber" Type="Edm.Boolean" Nullable="false"/>
+        <Property Name="POBoxLobbyName" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="POBoxPostalCode" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PostalCode" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PrfrdCommMediumType" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="Region" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="RoomNumber" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="SearchTerm1" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="StreetName" Type="Edm.String" MaxLength="60" Nullable="false"/>
+        <Property Name="StreetPrefixName" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="StreetSearch" Type="Edm.String" MaxLength="25" Nullable="false"/>
+        <Property Name="StreetSuffixName" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="TaxJurisdiction" Type="Edm.String" MaxLength="15" Nullable="false"/>
+        <Property Name="TransportZone" Type="Edm.String" MaxLength="10" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="A_InbDeliveryHeaderText">
+        <Key>
+          <PropertyRef Name="DeliveryDocument"/>
+          <PropertyRef Name="TextElement"/>
+          <PropertyRef Name="Language"/>
+        </Key>
+        <Property Name="DeliveryDocument" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="TextElement" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="Language" Type="Edm.String" MaxLength="2" Nullable="false"/>
+        <Property Name="TextElementDescription" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="TextElementText" Type="Edm.String" Nullable="false"/>
+        <Property Name="DeliveryLongTextIsFormatted" Type="Edm.Boolean" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="A_InbDeliveryItemText">
+        <Key>
+          <PropertyRef Name="DeliveryDocument"/>
+          <PropertyRef Name="DeliveryDocumentItem"/>
+          <PropertyRef Name="TextElement"/>
+          <PropertyRef Name="Language"/>
+        </Key>
+        <Property Name="DeliveryDocument" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="DeliveryDocumentItem" Type="Edm.String" MaxLength="6" Nullable="false"/>
+        <Property Name="TextElement" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="Language" Type="Edm.String" MaxLength="2" Nullable="false"/>
+        <Property Name="TextElementDescription" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="TextElementText" Type="Edm.String" Nullable="false"/>
+        <Property Name="DeliveryLongTextIsFormatted" Type="Edm.Boolean" Nullable="false"/>
+      </EntityType>
+      <ComplexType Name="DeliveryMessage">
+        <Property Name="CollectiveProcessing" Type="Edm.String" MaxLength="10"/>
+        <Property Name="DeliveryDocument" Type="Edm.String" MaxLength="10"/>
+        <Property Name="DeliveryDocumentItem" Type="Edm.String" MaxLength="6"/>
+        <Property Name="ScheduleLine" Type="Edm.String" MaxLength="4"/>
+        <Property Name="CollectiveProcessingMsgCounter" Type="Edm.String" MaxLength="2"/>
+        <Property Name="SystemMessageIdentification" Type="Edm.String" MaxLength="20"/>
+        <Property Name="SystemMessageNumber" Type="Edm.String" MaxLength="3"/>
+        <Property Name="SystemMessageType" Type="Edm.String" MaxLength="1"/>
+        <Property Name="SystemMessageVariable1" Type="Edm.String" MaxLength="50"/>
+        <Property Name="SystemMessageVariable2" Type="Edm.String" MaxLength="50"/>
+        <Property Name="SystemMessageVariable3" Type="Edm.String" MaxLength="50"/>
+        <Property Name="SystemMessageVariable4" Type="Edm.String" MaxLength="50"/>
+        <Property Name="CollectiveProcessingType" Type="Edm.String" MaxLength="1"/>
+      </ComplexType>
+      <ComplexType Name="PutawayReport">
+        <Property Name="SystemMessageIdentification" Type="Edm.String" MaxLength="20"/>
+        <Property Name="SystemMessageNumber" Type="Edm.String" MaxLength="3"/>
+        <Property Name="SystemMessageType" Type="Edm.String" MaxLength="1"/>
+        <Property Name="SystemMessageVariable1" Type="Edm.String" MaxLength="50"/>
+        <Property Name="SystemMessageVariable2" Type="Edm.String" MaxLength="50"/>
+        <Property Name="SystemMessageVariable3" Type="Edm.String" MaxLength="50"/>
+        <Property Name="SystemMessageVariable4" Type="Edm.String" MaxLength="50"/>
+        <Property Name="Batch" Type="Edm.String" MaxLength="10"/>
+        <Property Name="DeliveryQuantityUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="ActualDeliveryQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="DeliveryDocumentItemText" Type="Edm.String" MaxLength="40"/>
+        <Property Name="Material" Type="Edm.String" MaxLength="40"/>
+        <Property Name="DeliveryDocumentItem" Type="Edm.String" MaxLength="6"/>
+        <Property Name="DeliveryDocument" Type="Edm.String" MaxLength="10"/>
+      </ComplexType>
+      <ComplexType Name="CreatedDeliveryItem">
+        <Property Name="DeliveryDocument" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="DeliveryDocumentItem" Type="Edm.String" MaxLength="6" Nullable="false"/>
+      </ComplexType>
+      <Action Name="ConfirmPutawayAllItems" IsBound="true">
+        <Parameter Name="in" Type="ZAPI_INBOUND_DELIVERY_SRV.A_InbDeliveryHeader"/>
+        <ReturnType Type="Collection(ZAPI_INBOUND_DELIVERY_SRV.PutawayReport)" Nullable="true"/>
+      </Action>
+      <Action Name="PostGoodsReceipt" IsBound="true">
+        <Parameter Name="in" Type="ZAPI_INBOUND_DELIVERY_SRV.A_InbDeliveryHeader"/>
+        <Parameter Name="ActualGoodsMovementDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <ReturnType Type="Collection(ZAPI_INBOUND_DELIVERY_SRV.PutawayReport)" Nullable="true"/>
+      </Action>
+      <Action Name="PutawayAllItems" IsBound="true">
+        <Parameter Name="in" Type="ZAPI_INBOUND_DELIVERY_SRV.A_InbDeliveryHeader"/>
+        <ReturnType Type="Collection(ZAPI_INBOUND_DELIVERY_SRV.PutawayReport)" Nullable="true"/>
+      </Action>
+      <Action Name="ReverseGoodsReceipt" IsBound="true">
+        <Parameter Name="in" Type="ZAPI_INBOUND_DELIVERY_SRV.A_InbDeliveryHeader"/>
+        <Parameter Name="ActualGoodsMovementDate" Type="Edm.DateTimeOffset"/>
+        <ReturnType Type="Collection(ZAPI_INBOUND_DELIVERY_SRV.DeliveryMessage)" Nullable="true"/>
+      </Action>
+      <Action Name="ConfirmPutawayOneItem" IsBound="true">
+        <Parameter Name="in" Type="ZAPI_INBOUND_DELIVERY_SRV.A_InbDeliveryItem"/>
+        <ReturnType Type="Collection(ZAPI_INBOUND_DELIVERY_SRV.PutawayReport)" Nullable="true"/>
+      </Action>
+      <Action Name="PutawayOneItem" IsBound="true">
+        <Parameter Name="in" Type="ZAPI_INBOUND_DELIVERY_SRV.A_InbDeliveryItem"/>
+        <ReturnType Type="Collection(ZAPI_INBOUND_DELIVERY_SRV.PutawayReport)" Nullable="true"/>
+      </Action>
+      <Action Name="CreateBatchSplitItem" IsBound="true">
+        <Parameter Name="in" Type="ZAPI_INBOUND_DELIVERY_SRV.A_InbDeliveryItem"/>
+        <Parameter Name="BatchBySupplier" Type="Edm.String" MaxLength="15"/>
+        <Parameter Name="ManufactureDate" Type="Edm.DateTimeOffset"/>
+        <Parameter Name="ShelfLifeExpirationDate" Type="Edm.DateTimeOffset"/>
+        <Parameter Name="ActualDeliveryQuantity" Type="Edm.Decimal" Precision="3" Scale="3"/>
+        <Parameter Name="Batch" Type="Edm.String" MaxLength="10"/>
+        <Parameter Name="DeliveryQuantityUnit" Type="Edm.String" MaxLength="3"/>
+        <Parameter Name="PutawayQuantityInOrderUnit" Type="Edm.Decimal" Precision="3" Scale="3"/>
+        <ReturnType Type="ZAPI_INBOUND_DELIVERY_SRV.CreatedDeliveryItem"/>
+      </Action>
+      <Action Name="AddSerialNumberToDeliveryItem" IsBound="true">
+        <Parameter Name="in" Type="ZAPI_INBOUND_DELIVERY_SRV.A_InbDeliveryItem"/>
+        <Parameter Name="SerialNumber" Type="Edm.String" MaxLength="18"/>
+        <ReturnType Type="Collection(ZAPI_INBOUND_DELIVERY_SRV.PutawayReport)" Nullable="true"/>
+      </Action>
+      <Action Name="DeleteAllSerialNumbersFromDeliveryItem" IsBound="true">
+        <Parameter Name="in" Type="ZAPI_INBOUND_DELIVERY_SRV.A_InbDeliveryItem"/>
+        <ReturnType Type="Collection(ZAPI_INBOUND_DELIVERY_SRV.PutawayReport)" Nullable="true"/>
+      </Action>
+      <Action Name="DeleteSerialNumberFromDeliveryItem" IsBound="true">
+        <Parameter Name="in" Type="ZAPI_INBOUND_DELIVERY_SRV.A_InbDeliveryItem"/>
+        <Parameter Name="SerialNumber" Type="Edm.String" MaxLength="18"/>
+        <ReturnType Type="Collection(ZAPI_INBOUND_DELIVERY_SRV.PutawayReport)" Nullable="true"/>
+      </Action>
+      <Action Name="SetPutawayQuantityWithBaseQuantity" IsBound="true">
+        <Parameter Name="in" Type="ZAPI_INBOUND_DELIVERY_SRV.A_InbDeliveryItem"/>
+        <Parameter Name="ActualDeliveredQtyInBaseUnit" Type="Edm.Decimal" Precision="3" Scale="3"/>
+        <Parameter Name="BaseUnit" Type="Edm.String" MaxLength="3"/>
+        <ReturnType Type="Collection(ZAPI_INBOUND_DELIVERY_SRV.PutawayReport)" Nullable="true"/>
+      </Action>
+      <Action Name="PutawayOneItemWithBaseQuantity" IsBound="true">
+        <Parameter Name="in" Type="ZAPI_INBOUND_DELIVERY_SRV.A_InbDeliveryItem"/>
+        <Parameter Name="ActualDeliveredQtyInBaseUnit" Type="Edm.Decimal" Precision="3" Scale="3"/>
+        <Parameter Name="BaseUnit" Type="Edm.String" MaxLength="3"/>
+        <ReturnType Type="Collection(ZAPI_INBOUND_DELIVERY_SRV.PutawayReport)" Nullable="true"/>
+      </Action>
+      <Action Name="PutawayOneItemWithSalesQuantity" IsBound="true">
+        <Parameter Name="in" Type="ZAPI_INBOUND_DELIVERY_SRV.A_InbDeliveryItem"/>
+        <Parameter Name="ActualDeliveryQuantity" Type="Edm.Decimal" Precision="3" Scale="3"/>
+        <Parameter Name="DeliveryQuantityUnit" Type="Edm.String" MaxLength="3"/>
+        <ReturnType Type="Collection(ZAPI_INBOUND_DELIVERY_SRV.PutawayReport)" Nullable="true"/>
+      </Action>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

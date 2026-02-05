@@ -1,0 +1,1569 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+    <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+    <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+    <edmx:Include Alias="UI" Namespace="com.sap.vocabularies.UI.v1"/>
+  </edmx:Reference>
+  <edmx:DataServices>
+    <Schema Namespace="AISP.srv.ASNService.ASN" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <Annotation Term="Core.Links">
+        <Collection>
+          <Record>
+            <PropertyValue Property="rel" String="author"/>
+            <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+          </Record>
+        </Collection>
+      </Annotation>
+      <EntityContainer Name="EntityContainer">
+        <EntitySet Name="GenratedASNNumber" EntityType="AISP.srv.ASNService.ASN.GenratedASNNumber"/>
+        <EntitySet Name="ConfirmedASNHeaders" EntityType="AISP.srv.ASNService.ASN.ConfirmedASNHeaders">
+          <NavigationPropertyBinding Path="to_asnItems" Target="ConfirmedASNItems"/>
+          <NavigationPropertyBinding Path="to_deliveryDetail" Target="DeliveryDetails"/>
+        </EntitySet>
+        <EntitySet Name="ConfirmedASNItems" EntityType="AISP.srv.ASNService.ASN.ConfirmedASNItems">
+          <NavigationPropertyBinding Path="aSNHeader" Target="ConfirmedASNHeaders"/>
+        </EntitySet>
+        <EntitySet Name="DeliveryDetails" EntityType="AISP.srv.ASNService.ASN.DeliveryDetails">
+          <NavigationPropertyBinding Path="to_shipmentDetails" Target="ShippingData"/>
+          <NavigationPropertyBinding Path="to_transportDetails" Target="TransportDetails"/>
+          <NavigationPropertyBinding Path="aSNHeader" Target="ConfirmedASNHeaders"/>
+        </EntitySet>
+        <EntitySet Name="TransportDetails" EntityType="AISP.srv.ASNService.ASN.TransportDetails"/>
+        <EntitySet Name="ShippingData" EntityType="AISP.srv.ASNService.ASN.ShippingData"/>
+        <EntitySet Name="ItemPrice" EntityType="AISP.srv.ASNService.ASN.ItemPrice"/>
+        <EntitySet Name="UnitOfMeasures" EntityType="AISP.srv.ASNService.ASN.UnitOfMeasures"/>
+        <EntitySet Name="ASNHeaders" EntityType="AISP.srv.ASNService.ASN.ASNHeaders">
+          <NavigationPropertyBinding Path="to_asnitem" Target="ASNItems"/>
+        </EntitySet>
+        <EntitySet Name="BuyerVH" EntityType="AISP.srv.ASNService.ASN.BuyerVH"/>
+        <EntitySet Name="IntcotermVH" EntityType="AISP.srv.ASNService.ASN.IntcotermVH"/>
+        <EntitySet Name="ASNItems" EntityType="AISP.srv.ASNService.ASN.ASNItems">
+          <NavigationPropertyBinding Path="to_asnitem" Target="ASNHeaders"/>
+        </EntitySet>
+        <EntitySet Name="ASNStandardHeaders" EntityType="AISP.srv.ASNService.ASN.ASNStandardHeaders">
+          <NavigationPropertyBinding Path="to_DeliveryDocumentItem" Target="ASNStandardItems"/>
+        </EntitySet>
+        <EntitySet Name="ASNStandardItems" EntityType="AISP.srv.ASNService.ASN.ASNStandardItems"/>
+        <ActionImport Name="createASN" Action="AISP.srv.ASNService.ASN.createASN" EntitySet="ConfirmedASNHeaders"/>
+        <ActionImport Name="getASN" Action="AISP.srv.ASNService.ASN.getASN"/>
+        <ActionImport Name="updateASN" Action="AISP.srv.ASNService.ASN.updateASN"/>
+        <ActionImport Name="deleteASN" Action="AISP.srv.ASNService.ASN.deleteASN"/>
+        <ActionImport Name="deleteASNItems" Action="AISP.srv.ASNService.ASN.deleteASNItems"/>
+      </EntityContainer>
+      <EntityType Name="GenratedASNNumber">
+        <Key>
+          <PropertyRef Name="identifier"/>
+        </Key>
+        <Property Name="identifier" Type="Edm.String" MaxLength="1" Nullable="false" DefaultValue="A"/>
+        <Property Name="ASNNumber" Type="Edm.String" MaxLength="10"/>
+      </EntityType>
+      <EntityType Name="ConfirmedASNHeaders">
+        <Key>
+          <PropertyRef Name="ASNNumber"/>
+        </Key>
+        <Property Name="ASNNumber" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="ActualDeliveryDate" Type="Edm.Date"/>
+        <Property Name="PurchasingDocument" Type="Edm.String" MaxLength="10"/>
+        <Property Name="PurchasingDocumentCategory" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PurchaseContract" Type="Edm.String" MaxLength="10"/>
+        <Property Name="CompanyCode" Type="Edm.String" MaxLength="4"/>
+        <Property Name="CompanyCodeName" Type="Edm.String" MaxLength="25"/>
+        <Property Name="Country" Type="Edm.String" MaxLength="3"/>
+        <Property Name="CreatedByUser" Type="Edm.String" MaxLength="12"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10"/>
+        <Property Name="SupplierName" Type="Edm.String" MaxLength="80"/>
+        <Property Name="SupplierAccountGroup" Type="Edm.String" MaxLength="4"/>
+        <Property Name="AccountGroupName" Type="Edm.String" MaxLength="30"/>
+        <Property Name="EmailAddress" Type="Edm.String" MaxLength="241"/>
+        <Property Name="BuyerEmail" Type="Edm.String" MaxLength="241"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PlantName" Type="Edm.String" MaxLength="30"/>
+        <Property Name="PurchasingOrganization" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PurchasingGroup" Type="Edm.String" MaxLength="3"/>
+        <Property Name="POAmount" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="DocumentCurrency" Type="Edm.String" MaxLength="5"/>
+        <Property Name="PurchasingDocumentOrderDate" Type="Edm.Date"/>
+        <Property Name="InvoicingParty" Type="Edm.String" MaxLength="10"/>
+        <Property Name="Language" Type="Edm.String" MaxLength="2"/>
+        <Property Name="IncotermsClassification" Type="Edm.String" MaxLength="3"/>
+        <Property Name="IncotermsClassificationName" Type="Edm.String" MaxLength="30"/>
+        <Property Name="IncotermsTransferLocation" Type="Edm.String" MaxLength="28"/>
+        <Property Name="PaymentTerms" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PaymentTermsDescription" Type="Edm.String" MaxLength="1024"/>
+        <Property Name="Status" Type="Edm.String" MaxLength="9"/>
+        <NavigationProperty Name="to_asnItems" Type="Collection(AISP.srv.ASNService.ASN.ConfirmedASNItems)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="to_deliveryDetail" Type="AISP.srv.ASNService.ASN.DeliveryDetails" Partner="aSNHeader">
+          <OnDelete Action="Cascade"/>
+          <ReferentialConstraint Property="ASNNumber" ReferencedProperty="aSNHeader_ASNNumber"/>
+        </NavigationProperty>
+      </EntityType>
+      <EntityType Name="ConfirmedASNItems">
+        <Key>
+          <PropertyRef Name="ASNNumber"/>
+          <PropertyRef Name="PurchasingDocumentItem"/>
+        </Key>
+        <NavigationProperty Name="aSNHeader" Type="AISP.srv.ASNService.ASN.ConfirmedASNHeaders">
+          <ReferentialConstraint Property="aSNHeader_ASNNumber" ReferencedProperty="ASNNumber"/>
+        </NavigationProperty>
+        <Property Name="aSNHeader_ASNNumber" Type="Edm.String" MaxLength="10"/>
+        <Property Name="PurchasingDocument" Type="Edm.String" MaxLength="10"/>
+        <Property Name="ASNNumber" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PurchasingDocumentItem" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="PurchasingDocumentCategory" Type="Edm.String" MaxLength="20"/>
+        <Property Name="ItemType" Type="Edm.String" MaxLength="8"/>
+        <Property Name="Material" Type="Edm.String" MaxLength="18"/>
+        <Property Name="MaterialDescription" Type="Edm.String" MaxLength="40"/>
+        <Property Name="CompanyCode" Type="Edm.String" MaxLength="4"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PlantName" Type="Edm.String" MaxLength="30"/>
+        <Property Name="ConfirmedQty" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="CreatedASNQty" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="PendingQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="NetPrice" Type="Edm.Decimal" Precision="11" Scale="3"/>
+        <Property Name="OrderPriceUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="NetAmount" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="StorageLocation" Type="Edm.String" MaxLength="4"/>
+        <Property Name="MaterialGroup" Type="Edm.String" MaxLength="9"/>
+        <Property Name="OrderQuantityUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="ProductType" Type="Edm.String" MaxLength="2"/>
+        <Property Name="MaterialType" Type="Edm.String" MaxLength="4"/>
+        <Property Name="IncotermsClassification" Type="Edm.String" MaxLength="3"/>
+        <Property Name="IncotermsClassificationName" Type="Edm.String" MaxLength="30"/>
+        <Property Name="IncotermsTransferLocation" Type="Edm.String" MaxLength="28"/>
+        <Property Name="DocumentCurrency" Type="Edm.String" MaxLength="5"/>
+        <Property Name="OrderQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="Asnstatus" Type="Edm.String" MaxLength="19"/>
+      </EntityType>
+      <EntityType Name="DeliveryDetails">
+        <Key>
+          <PropertyRef Name="Vbeln"/>
+          <PropertyRef Name="ebeln"/>
+        </Key>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="Vbeln" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="ebeln" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <NavigationProperty Name="to_shipmentDetails" Type="AISP.srv.ASNService.ASN.ShippingData">
+          <OnDelete Action="Cascade"/>
+          <ReferentialConstraint Property="to_shipmentDetails_Vbeln" ReferencedProperty="Vbeln"/>
+          <ReferentialConstraint Property="to_shipmentDetails_ebeln" ReferencedProperty="ebeln"/>
+        </NavigationProperty>
+        <Property Name="to_shipmentDetails_Vbeln" Type="Edm.String" MaxLength="10"/>
+        <Property Name="to_shipmentDetails_ebeln" Type="Edm.String" MaxLength="10"/>
+        <NavigationProperty Name="to_transportDetails" Type="AISP.srv.ASNService.ASN.TransportDetails">
+          <OnDelete Action="Cascade"/>
+          <ReferentialConstraint Property="to_transportDetails_Vbeln" ReferencedProperty="Vbeln"/>
+          <ReferentialConstraint Property="to_transportDetails_ebeln" ReferencedProperty="ebeln"/>
+        </NavigationProperty>
+        <Property Name="to_transportDetails_Vbeln" Type="Edm.String" MaxLength="10"/>
+        <Property Name="to_transportDetails_ebeln" Type="Edm.String" MaxLength="10"/>
+        <NavigationProperty Name="aSNHeader" Type="AISP.srv.ASNService.ASN.ConfirmedASNHeaders" Partner="to_deliveryDetail">
+          <ReferentialConstraint Property="aSNHeader_ASNNumber" ReferencedProperty="ASNNumber"/>
+        </NavigationProperty>
+        <Property Name="aSNHeader_ASNNumber" Type="Edm.String" MaxLength="10"/>
+      </EntityType>
+      <EntityType Name="TransportDetails">
+        <Key>
+          <PropertyRef Name="Vbeln"/>
+          <PropertyRef Name="ebeln"/>
+        </Key>
+        <Property Name="Vbeln" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="ebeln" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="carrierName" Type="Edm.String"/>
+        <Property Name="transportMode" Type="Edm.String"/>
+        <Property Name="driverName" Type="Edm.String"/>
+        <Property Name="driverWhatsappNumber" Type="Edm.String"/>
+        <Property Name="vehicleNumber" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="ShippingData">
+        <Key>
+          <PropertyRef Name="Vbeln"/>
+          <PropertyRef Name="ebeln"/>
+        </Key>
+        <Property Name="Vbeln" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="ebeln" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="trackingNumber" Type="Edm.String"/>
+        <Property Name="originLocation" Type="Edm.String"/>
+        <Property Name="destinationLocation" Type="Edm.String"/>
+        <Property Name="scheduledDate" Type="Edm.Date"/>
+        <Property Name="expectedDate" Type="Edm.Date"/>
+        <Property Name="shipmentWeight" Type="Edm.Int32"/>
+        <Property Name="measurementText" Type="Edm.String" MaxLength="30"/>
+      </EntityType>
+      <EntityType Name="ItemPrice">
+        <Key>
+          <PropertyRef Name="Ebelp"/>
+          <PropertyRef Name="Ebeln"/>
+        </Key>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="Ebelp" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="Ebeln" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="price" Type="Edm.Decimal" Scale="variable"/>
+      </EntityType>
+      <EntityType Name="UnitOfMeasures">
+        <Key>
+          <PropertyRef Name="UnitCode"/>
+        </Key>
+        <Property Name="UnitCode" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="ISOCode" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="ExternalCode" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="Text" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="DecimalPlaces" Type="Edm.Int32"/>
+      </EntityType>
+      <EntityType Name="ASNHeaders">
+        <Key>
+          <PropertyRef Name="PurchasingDocument"/>
+        </Key>
+        <Property Name="PurchasingDocument" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PurchasingDocumentCategory" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PurchaseContract" Type="Edm.String" MaxLength="10"/>
+        <Property Name="CompanyCode" Type="Edm.String" MaxLength="4"/>
+        <Property Name="CompanyCodeName" Type="Edm.String" MaxLength="25"/>
+        <Property Name="Country" Type="Edm.String" MaxLength="3"/>
+        <Property Name="CreatedByUser" Type="Edm.String" MaxLength="12"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10"/>
+        <Property Name="SupplierName" Type="Edm.String" MaxLength="80"/>
+        <Property Name="SupplierAccountGroup" Type="Edm.String" MaxLength="4"/>
+        <Property Name="AccountGroupName" Type="Edm.String" MaxLength="30"/>
+        <Property Name="EmailAddress" Type="Edm.String" MaxLength="241"/>
+        <Property Name="BuyerEmail" Type="Edm.String" MaxLength="241"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PlantName" Type="Edm.String" MaxLength="30"/>
+        <Property Name="PurchasingOrganization" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PurchasingGroup" Type="Edm.String" MaxLength="3"/>
+        <Property Name="POAmount" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="DocumentCurrency" Type="Edm.String" MaxLength="5"/>
+        <Property Name="PurchasingDocumentOrderDate" Type="Edm.Date"/>
+        <Property Name="InvoicingParty" Type="Edm.String" MaxLength="10"/>
+        <Property Name="Language" Type="Edm.String" MaxLength="2"/>
+        <Property Name="IncotermsClassification" Type="Edm.String" MaxLength="3"/>
+        <Property Name="IncotermsClassificationName" Type="Edm.String" MaxLength="30"/>
+        <Property Name="IncotermsTransferLocation" Type="Edm.String" MaxLength="28"/>
+        <Property Name="PaymentTerms" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PaymentTermsDescription" Type="Edm.String" MaxLength="1024"/>
+        <Property Name="Status" Type="Edm.String" MaxLength="9"/>
+        <NavigationProperty Name="to_asnitem" Type="Collection(AISP.srv.ASNService.ASN.ASNItems)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <Property Name="flag" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="BuyerVH">
+        <Key>
+          <PropertyRef Name="UserName"/>
+        </Key>
+        <Property Name="UserName" Type="Edm.String" MaxLength="12" Nullable="false"/>
+        <Property Name="UserNameTxt" Type="Edm.String" MaxLength="80"/>
+        <Property Name="Department" Type="Edm.String" MaxLength="40"/>
+        <Property Name="Function" Type="Edm.String" MaxLength="40"/>
+        <Property Name="Country" Type="Edm.String" MaxLength="3"/>
+        <Property Name="BuyerEmail" Type="Edm.String" MaxLength="241"/>
+      </EntityType>
+      <EntityType Name="IntcotermVH">
+        <Key>
+          <PropertyRef Name="IncotermsClassification"/>
+        </Key>
+        <Property Name="IncotermsClassification" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="IncotermsClassificationName" Type="Edm.String" MaxLength="30"/>
+      </EntityType>
+      <EntityType Name="ASNItems">
+        <Key>
+          <PropertyRef Name="PurchasingDocument"/>
+          <PropertyRef Name="PurchasingDocumentItem"/>
+        </Key>
+        <Property Name="PurchasingDocument" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PurchasingDocumentItem" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="PurchasingDocumentCategory" Type="Edm.String" MaxLength="20"/>
+        <Property Name="ItemType" Type="Edm.String" MaxLength="8"/>
+        <Property Name="Material" Type="Edm.String" MaxLength="18"/>
+        <Property Name="MaterialDescription" Type="Edm.String" MaxLength="40"/>
+        <Property Name="CompanyCode" Type="Edm.String" MaxLength="4"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PlantName" Type="Edm.String" MaxLength="30"/>
+        <Property Name="ConfirmedQty" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="CreatedASNQty" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="NetPrice" Type="Edm.Decimal" Precision="11" Scale="3"/>
+        <Property Name="OrderPriceUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="NetAmount" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="StorageLocation" Type="Edm.String" MaxLength="4"/>
+        <Property Name="MaterialGroup" Type="Edm.String" MaxLength="9"/>
+        <Property Name="OrderQuantityUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="ProductType" Type="Edm.String" MaxLength="2"/>
+        <Property Name="MaterialType" Type="Edm.String" MaxLength="4"/>
+        <Property Name="IncotermsClassification" Type="Edm.String" MaxLength="3"/>
+        <Property Name="IncotermsClassificationName" Type="Edm.String" MaxLength="30"/>
+        <Property Name="IncotermsTransferLocation" Type="Edm.String" MaxLength="28"/>
+        <Property Name="DocumentCurrency" Type="Edm.String" MaxLength="5"/>
+        <Property Name="OrderQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="Asnstatus" Type="Edm.String" MaxLength="19"/>
+        <NavigationProperty Name="to_asnitem" Type="AISP.srv.ASNService.ASN.ASNHeaders"/>
+        <Property Name="PendingQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+      </EntityType>
+      <EntityType Name="ASNStandardHeaders">
+        <Key>
+          <PropertyRef Name="DeliveryDocument"/>
+        </Key>
+        <Property Name="DeliveryDocument" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="ReceivingLocationTimeZone" Type="Edm.String" MaxLength="6"/>
+        <Property Name="ActualDeliveryRoute" Type="Edm.String" MaxLength="6"/>
+        <Property Name="ActualGoodsMovementDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="ActualGoodsMovementTime" Type="Edm.TimeOfDay"/>
+        <Property Name="BillingDocumentDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="BillOfLading" Type="Edm.String" MaxLength="35"/>
+        <Property Name="CompleteDeliveryIsDefined" Type="Edm.Boolean"/>
+        <Property Name="ConfirmationTime" Type="Edm.TimeOfDay"/>
+        <Property Name="CreatedByUser" Type="Edm.String" MaxLength="12"/>
+        <Property Name="CreationDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="CreationTime" Type="Edm.TimeOfDay"/>
+        <Property Name="CustomerGroup" Type="Edm.String" MaxLength="2"/>
+        <Property Name="DeliveryBlockReason" Type="Edm.String" MaxLength="2"/>
+        <Property Name="DeliveryDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="DeliveryDocumentBySupplier" Type="Edm.String" MaxLength="35"/>
+        <Property Name="DeliveryDocumentType" Type="Edm.String" MaxLength="4"/>
+        <Property Name="DeliveryIsInPlant" Type="Edm.Boolean"/>
+        <Property Name="DeliveryPriority" Type="Edm.String" MaxLength="2"/>
+        <Property Name="DeliveryTime" Type="Edm.TimeOfDay"/>
+        <Property Name="DeliveryVersion" Type="Edm.String" MaxLength="4"/>
+        <Property Name="DepreciationPercentage" Type="Edm.Decimal" Precision="5" Scale="2"/>
+        <Property Name="DistrStatusByDecentralizedWrhs" Type="Edm.String" MaxLength="1"/>
+        <Property Name="DocumentDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="ExternalIdentificationType" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ExternalTransportSystem" Type="Edm.String" MaxLength="5"/>
+        <Property Name="FactoryCalendarByCustomer" Type="Edm.String" MaxLength="2"/>
+        <Property Name="GoodsIssueOrReceiptSlipNumber" Type="Edm.String" MaxLength="10"/>
+        <Property Name="GoodsIssueTime" Type="Edm.TimeOfDay"/>
+        <Property Name="HandlingUnitInStock" Type="Edm.String" MaxLength="1"/>
+        <Property Name="HdrGeneralIncompletionStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="HdrGoodsMvtIncompletionStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="HeaderBillgIncompletionStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="HeaderBillingBlockReason" Type="Edm.String" MaxLength="2"/>
+        <Property Name="HeaderDelivIncompletionStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="HeaderGrossWeight" Type="Edm.Decimal" Precision="15" Scale="3"/>
+        <Property Name="HeaderNetWeight" Type="Edm.Decimal" Precision="15" Scale="3"/>
+        <Property Name="HeaderPackingIncompletionSts" Type="Edm.String" MaxLength="1"/>
+        <Property Name="HeaderPickgIncompletionStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="HeaderVolume" Type="Edm.Decimal" Precision="15" Scale="3"/>
+        <Property Name="HeaderVolumeUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="HeaderWeightUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="IncotermsClassification" Type="Edm.String" MaxLength="3"/>
+        <Property Name="IncotermsTransferLocation" Type="Edm.String" MaxLength="28"/>
+        <Property Name="IntercompanyBillingDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="InternalFinancialDocument" Type="Edm.String" MaxLength="10"/>
+        <Property Name="IsDeliveryForSingleWarehouse" Type="Edm.String" MaxLength="1"/>
+        <Property Name="IsExportDelivery" Type="Edm.String" MaxLength="1"/>
+        <Property Name="LastChangeDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="LastChangedByUser" Type="Edm.String" MaxLength="12"/>
+        <Property Name="LoadingDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="LoadingPoint" Type="Edm.String" MaxLength="2"/>
+        <Property Name="LoadingTime" Type="Edm.TimeOfDay"/>
+        <Property Name="MeansOfTransport" Type="Edm.String" MaxLength="20"/>
+        <Property Name="MeansOfTransportRefMaterial" Type="Edm.String" MaxLength="40"/>
+        <Property Name="MeansOfTransportType" Type="Edm.String" MaxLength="4"/>
+        <Property Name="OrderCombinationIsAllowed" Type="Edm.Boolean"/>
+        <Property Name="OrderID" Type="Edm.String" MaxLength="12"/>
+        <Property Name="OverallDelivConfStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OverallDelivReltdBillgStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OverallGoodsMovementStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OverallIntcoBillingStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OverallPackingStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OverallPickingConfStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OverallPickingStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OverallProofOfDeliveryStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OverallSDProcessStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OverallWarehouseActivityStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OvrlItmDelivIncompletionSts" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OvrlItmGdsMvtIncompletionSts" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OvrlItmGeneralIncompletionSts" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OvrlItmPackingIncompletionSts" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OvrlItmPickingIncompletionSts" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PaymentGuaranteeProcedure" Type="Edm.String" MaxLength="6"/>
+        <Property Name="PickedItemsLocation" Type="Edm.String" MaxLength="20"/>
+        <Property Name="PickingDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="PickingTime" Type="Edm.TimeOfDay"/>
+        <Property Name="PlannedGoodsIssueDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="ProofOfDeliveryDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="ProposedDeliveryRoute" Type="Edm.String" MaxLength="6"/>
+        <Property Name="ReceivingPlant" Type="Edm.String" MaxLength="4"/>
+        <Property Name="RouteSchedule" Type="Edm.String" MaxLength="10"/>
+        <Property Name="SalesDistrict" Type="Edm.String" MaxLength="6"/>
+        <Property Name="SalesOffice" Type="Edm.String" MaxLength="4"/>
+        <Property Name="SalesOrganization" Type="Edm.String" MaxLength="4"/>
+        <Property Name="SDDocumentCategory" Type="Edm.String" MaxLength="4"/>
+        <Property Name="ShipmentBlockReason" Type="Edm.String" MaxLength="2"/>
+        <Property Name="ShippingCondition" Type="Edm.String" MaxLength="2"/>
+        <Property Name="ShippingPoint" Type="Edm.String" MaxLength="4"/>
+        <Property Name="ShippingType" Type="Edm.String" MaxLength="2"/>
+        <Property Name="ShipToParty" Type="Edm.String" MaxLength="10"/>
+        <Property Name="SoldToParty" Type="Edm.String" MaxLength="10"/>
+        <Property Name="SpecialProcessingCode" Type="Edm.String" MaxLength="4"/>
+        <Property Name="StatisticsCurrency" Type="Edm.String" MaxLength="5"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10"/>
+        <Property Name="TotalBlockStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="TotalCreditCheckStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="TotalNumberOfPackage" Type="Edm.String" MaxLength="5"/>
+        <Property Name="TransactionCurrency" Type="Edm.String" MaxLength="5"/>
+        <Property Name="TransportationGroup" Type="Edm.String" MaxLength="4"/>
+        <Property Name="TransportationPlanningDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="TransportationPlanningStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="TransportationPlanningTime" Type="Edm.TimeOfDay"/>
+        <Property Name="UnloadingPointName" Type="Edm.String" MaxLength="25"/>
+        <Property Name="Warehouse" Type="Edm.String" MaxLength="3"/>
+        <Property Name="WarehouseGate" Type="Edm.String" MaxLength="3"/>
+        <Property Name="WarehouseStagingArea" Type="Edm.String" MaxLength="10"/>
+        <NavigationProperty Name="to_DeliveryDocumentItem" Type="Collection(AISP.srv.ASNService.ASN.ASNStandardItems)"/>
+        <Property Name="AsnAmount" Type="Edm.String"/>
+        <Property Name="trackingNumber" Type="Edm.String"/>
+        <Property Name="originLocation" Type="Edm.String"/>
+        <Property Name="destinationLocation" Type="Edm.String"/>
+        <Property Name="scheduledDate" Type="Edm.Date"/>
+        <Property Name="expectedDate" Type="Edm.Date"/>
+        <Property Name="shipmentWeight" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="measurementText" Type="Edm.String" MaxLength="30"/>
+        <Property Name="carrierName" Type="Edm.String"/>
+        <Property Name="transportMode" Type="Edm.String"/>
+        <Property Name="driverName" Type="Edm.String"/>
+        <Property Name="driverWhatsappNumber" Type="Edm.String"/>
+        <Property Name="vehicleNumber" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="ASNStandardItems">
+        <Key>
+          <PropertyRef Name="DeliveryDocument"/>
+          <PropertyRef Name="DeliveryDocumentItem"/>
+        </Key>
+        <Property Name="DeliveryDocument" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="DeliveryDocumentItem" Type="Edm.String" MaxLength="6" Nullable="false"/>
+        <Property Name="ActualDeliveredQtyInBaseUnit" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="ActualDeliveryQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="AdditionalCustomerGroup1" Type="Edm.String" MaxLength="3"/>
+        <Property Name="AdditionalCustomerGroup2" Type="Edm.String" MaxLength="3"/>
+        <Property Name="AdditionalCustomerGroup3" Type="Edm.String" MaxLength="3"/>
+        <Property Name="AdditionalCustomerGroup4" Type="Edm.String" MaxLength="3"/>
+        <Property Name="AdditionalCustomerGroup5" Type="Edm.String" MaxLength="3"/>
+        <Property Name="AdditionalMaterialGroup1" Type="Edm.String" MaxLength="3"/>
+        <Property Name="AdditionalMaterialGroup2" Type="Edm.String" MaxLength="3"/>
+        <Property Name="AdditionalMaterialGroup3" Type="Edm.String" MaxLength="3"/>
+        <Property Name="AdditionalMaterialGroup4" Type="Edm.String" MaxLength="3"/>
+        <Property Name="AdditionalMaterialGroup5" Type="Edm.String" MaxLength="3"/>
+        <Property Name="AlternateProductNumber" Type="Edm.String" MaxLength="40"/>
+        <Property Name="BaseUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="Batch" Type="Edm.String" MaxLength="10"/>
+        <Property Name="BatchBySupplier" Type="Edm.String" MaxLength="15"/>
+        <Property Name="BatchClassification" Type="Edm.String" MaxLength="18"/>
+        <Property Name="BOMExplosion" Type="Edm.String" MaxLength="8"/>
+        <Property Name="BusinessArea" Type="Edm.String" MaxLength="4"/>
+        <Property Name="ConsumptionPosting" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ControllingArea" Type="Edm.String" MaxLength="4"/>
+        <Property Name="CostCenter" Type="Edm.String" MaxLength="10"/>
+        <Property Name="CreatedByUser" Type="Edm.String" MaxLength="12"/>
+        <Property Name="CreationDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="CreationTime" Type="Edm.TimeOfDay"/>
+        <Property Name="CustEngineeringChgStatus" Type="Edm.String" MaxLength="17"/>
+        <Property Name="DeliveryDocumentItemCategory" Type="Edm.String" MaxLength="4"/>
+        <Property Name="DeliveryDocumentItemText" Type="Edm.String" MaxLength="40"/>
+        <Property Name="DeliveryGroup" Type="Edm.String" MaxLength="3"/>
+        <Property Name="DeliveryQuantityUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="DeliveryRelatedBillingStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="DeliveryToBaseQuantityDnmntr" Type="Edm.Decimal" Precision="5" Scale="0"/>
+        <Property Name="DeliveryToBaseQuantityNmrtr" Type="Edm.Decimal" Precision="5" Scale="0"/>
+        <Property Name="DepartmentClassificationByCust" Type="Edm.String" MaxLength="4"/>
+        <Property Name="DistributionChannel" Type="Edm.String" MaxLength="2"/>
+        <Property Name="Division" Type="Edm.String" MaxLength="2"/>
+        <Property Name="FixedShipgProcgDurationInDays" Type="Edm.Decimal" Precision="5" Scale="2"/>
+        <Property Name="GLAccount" Type="Edm.String" MaxLength="10"/>
+        <Property Name="GoodsMovementReasonCode" Type="Edm.String" MaxLength="4"/>
+        <Property Name="GoodsMovementStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="GoodsMovementType" Type="Edm.String" MaxLength="3"/>
+        <Property Name="HigherLevelItem" Type="Edm.String" MaxLength="6"/>
+        <Property Name="InspectionLot" Type="Edm.String" MaxLength="12"/>
+        <Property Name="InspectionPartialLot" Type="Edm.String" MaxLength="6"/>
+        <Property Name="IntercompanyBillingStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="InternationalArticleNumber" Type="Edm.String" MaxLength="18"/>
+        <Property Name="InventorySpecialStockType" Type="Edm.String" MaxLength="1"/>
+        <Property Name="InventoryValuationType" Type="Edm.String" MaxLength="10"/>
+        <Property Name="IsCompletelyDelivered" Type="Edm.Boolean"/>
+        <Property Name="IsNotGoodsMovementsRelevant" Type="Edm.String" MaxLength="1"/>
+        <Property Name="IsSeparateValuation" Type="Edm.Boolean"/>
+        <Property Name="IssgOrRcvgBatch" Type="Edm.String" MaxLength="10"/>
+        <Property Name="IssgOrRcvgMaterial" Type="Edm.String" MaxLength="40"/>
+        <Property Name="IssgOrRcvgSpclStockInd" Type="Edm.String" MaxLength="1"/>
+        <Property Name="IssgOrRcvgStockCategory" Type="Edm.String" MaxLength="1"/>
+        <Property Name="IssgOrRcvgValuationType" Type="Edm.String" MaxLength="10"/>
+        <Property Name="IssuingOrReceivingPlant" Type="Edm.String" MaxLength="4"/>
+        <Property Name="IssuingOrReceivingStorageLoc" Type="Edm.String" MaxLength="4"/>
+        <Property Name="ItemBillingBlockReason" Type="Edm.String" MaxLength="2"/>
+        <Property Name="ItemBillingIncompletionStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ItemDeliveryIncompletionStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ItemGdsMvtIncompletionSts" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ItemGeneralIncompletionStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ItemGrossWeight" Type="Edm.Decimal" Precision="15" Scale="3"/>
+        <Property Name="ItemIsBillingRelevant" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ItemNetWeight" Type="Edm.Decimal" Precision="15" Scale="3"/>
+        <Property Name="ItemPackingIncompletionStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ItemPickingIncompletionStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ItemVolume" Type="Edm.Decimal" Precision="15" Scale="3"/>
+        <Property Name="ItemVolumeUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="ItemWeightUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="LastChangeDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="LoadingGroup" Type="Edm.String" MaxLength="4"/>
+        <Property Name="ManufactureDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="Material" Type="Edm.String" MaxLength="40"/>
+        <Property Name="MaterialByCustomer" Type="Edm.String" MaxLength="35"/>
+        <Property Name="MaterialFreightGroup" Type="Edm.String" MaxLength="8"/>
+        <Property Name="MaterialGroup" Type="Edm.String" MaxLength="9"/>
+        <Property Name="MaterialIsBatchManaged" Type="Edm.Boolean"/>
+        <Property Name="MaterialIsIntBatchManaged" Type="Edm.Boolean"/>
+        <Property Name="NumberOfSerialNumbers" Type="Edm.Int32"/>
+        <Property Name="OrderID" Type="Edm.String" MaxLength="12"/>
+        <Property Name="OrderItem" Type="Edm.String" MaxLength="4"/>
+        <Property Name="OriginalDeliveryQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="OriginallyRequestedMaterial" Type="Edm.String" MaxLength="40"/>
+        <Property Name="OverdelivTolrtdLmtRatioInPct" Type="Edm.Decimal" Precision="3" Scale="1"/>
+        <Property Name="PackingStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PartialDeliveryIsAllowed" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PaymentGuaranteeForm" Type="Edm.String" MaxLength="2"/>
+        <Property Name="PickingConfirmationStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PickingControl" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PickingStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PrimaryPostingSwitch" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ProductAvailabilityDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="ProductAvailabilityTime" Type="Edm.TimeOfDay"/>
+        <Property Name="ProductConfiguration" Type="Edm.String" MaxLength="18"/>
+        <Property Name="ProductHierarchyNode" Type="Edm.String" MaxLength="18"/>
+        <Property Name="ProfitabilitySegment" Type="Edm.String" MaxLength="10"/>
+        <Property Name="ProfitCenter" Type="Edm.String" MaxLength="10"/>
+        <Property Name="ProofOfDeliveryRelevanceCode" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ProofOfDeliveryStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="QuantityIsFixed" Type="Edm.Boolean"/>
+        <Property Name="ReceivingPoint" Type="Edm.String" MaxLength="25"/>
+        <Property Name="ReferenceDocumentLogicalSystem" Type="Edm.String" MaxLength="10"/>
+        <Property Name="ReferenceSDDocument" Type="Edm.String" MaxLength="10"/>
+        <Property Name="ReferenceSDDocumentCategory" Type="Edm.String" MaxLength="4"/>
+        <Property Name="ReferenceSDDocumentItem" Type="Edm.String" MaxLength="6"/>
+        <Property Name="DeliveryDocumentItemBySupplier" Type="Edm.String" MaxLength="6"/>
+        <Property Name="RetailPromotion" Type="Edm.String" MaxLength="10"/>
+        <Property Name="SalesDocumentItemType" Type="Edm.String" MaxLength="1"/>
+        <Property Name="SalesGroup" Type="Edm.String" MaxLength="3"/>
+        <Property Name="SalesOffice" Type="Edm.String" MaxLength="4"/>
+        <Property Name="SDDocumentCategory" Type="Edm.String" MaxLength="4"/>
+        <Property Name="SDProcessStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ShelfLifeExpirationDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="StatisticsDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="StockType" Type="Edm.String" MaxLength="1"/>
+        <Property Name="StorageBin" Type="Edm.String" MaxLength="10"/>
+        <Property Name="StorageLocation" Type="Edm.String" MaxLength="4"/>
+        <Property Name="StorageType" Type="Edm.String" MaxLength="3"/>
+        <Property Name="SubsequentMovementType" Type="Edm.String" MaxLength="3"/>
+        <Property Name="TransportationGroup" Type="Edm.String" MaxLength="4"/>
+        <Property Name="UnderdelivTolrtdLmtRatioInPct" Type="Edm.Decimal" Precision="3" Scale="1"/>
+        <Property Name="UnlimitedOverdeliveryIsAllowed" Type="Edm.Boolean"/>
+        <Property Name="VarblShipgProcgDurationInDays" Type="Edm.Decimal" Precision="5" Scale="2"/>
+        <Property Name="Warehouse" Type="Edm.String" MaxLength="3"/>
+        <Property Name="WarehouseActivityStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="WarehouseStagingArea" Type="Edm.String" MaxLength="10"/>
+        <Property Name="DeliveryVersion" Type="Edm.String" MaxLength="4"/>
+        <Property Name="WarehouseStockCategory" Type="Edm.String" MaxLength="1"/>
+        <Property Name="WarehouseStorageBin" Type="Edm.String" MaxLength="10"/>
+        <Property Name="StockSegment" Type="Edm.String" MaxLength="40"/>
+        <Property Name="RequirementSegment" Type="Edm.String" MaxLength="40"/>
+        <Property Name="ConfirmedQuantity" Type="Edm.String"/>
+        <Property Name="AsnQuantity" Type="Edm.String"/>
+        <Property Name="Price" Type="Edm.String"/>
+      </EntityType>
+      <ComplexType Name="ASNItemPayload">
+        <Property Name="Ebeln" Type="Edm.String" MaxLength="10"/>
+        <Property Name="Ebelp" Type="Edm.String" MaxLength="6"/>
+        <Property Name="Deliveryqty" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="price" Type="Edm.Decimal" Precision="13" Scale="3"/>
+      </ComplexType>
+      <ComplexType Name="ShipmentDetailsPayload">
+        <Property Name="trackingNumber" Type="Edm.String"/>
+        <Property Name="originLocation" Type="Edm.String"/>
+        <Property Name="destinationLocation" Type="Edm.String"/>
+        <Property Name="scheduledDate" Type="Edm.Date"/>
+        <Property Name="expectedDate" Type="Edm.Date"/>
+        <Property Name="shipmentWeight" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="measurementText" Type="Edm.String" MaxLength="30"/>
+      </ComplexType>
+      <ComplexType Name="TransportDetailsPayload">
+        <Property Name="carrierName" Type="Edm.String"/>
+        <Property Name="transportMode" Type="Edm.String"/>
+        <Property Name="driverName" Type="Edm.String"/>
+        <Property Name="driverWhatsappNumber" Type="Edm.String"/>
+        <Property Name="vehicleNumber" Type="Edm.String"/>
+      </ComplexType>
+      <ComplexType Name="DeliveryDetailsPayload">
+        <Property Name="to_shipmentDetails" Type="AISP.srv.ASNService.ASN.ShipmentDetailsPayload"/>
+        <Property Name="to_transportDetails" Type="AISP.srv.ASNService.ASN.TransportDetailsPayload"/>
+      </ComplexType>
+      <ComplexType Name="ap_AISP_srv_ASNService_ASN_createASN_Items">
+        <Property Name="PurchasingDocumentItem" Type="Edm.String" MaxLength="5"/>
+        <Property Name="CreatedASNQty" Type="Edm.Decimal" Precision="13" Scale="3"/>
+      </ComplexType>
+      <ComplexType Name="ap_AISP_srv_ASNService_ASN_updateASN_Items">
+        <Property Name="PurchasingDocumentItem" Type="Edm.String" MaxLength="5"/>
+        <Property Name="CreatedASNQty" Type="Edm.Decimal" Precision="13" Scale="3"/>
+      </ComplexType>
+      <Action Name="createASN" IsBound="false">
+        <Parameter Name="PONumber" Type="Edm.String" MaxLength="10"/>
+        <Parameter Name="ASNNumber" Type="Edm.String" MaxLength="20"/>
+        <Parameter Name="Items" Type="Collection(AISP.srv.ASNService.ASN.ap_AISP_srv_ASNService_ASN_createASN_Items)" Nullable="true"/>
+        <Parameter Name="DeliveryDetails" Type="AISP.srv.ASNService.ASN.DeliveryDetailsPayload"/>
+        <Parameter Name="ActualDeliveryDate" Type="Edm.Date"/>
+        <ReturnType Type="AISP.srv.ASNService.ASN.ConfirmedASNHeaders"/>
+      </Action>
+      <Action Name="getASN" IsBound="false">
+        <Parameter Name="poNumber" Type="Edm.String"/>
+        <ReturnType Type="Collection(Edm.String)" Nullable="true"/>
+      </Action>
+      <Action Name="updateASN" IsBound="false">
+        <Parameter Name="ASNNumber" Type="Edm.String" MaxLength="10"/>
+        <Parameter Name="Items" Type="Collection(AISP.srv.ASNService.ASN.ap_AISP_srv_ASNService_ASN_updateASN_Items)" Nullable="true"/>
+        <Parameter Name="DeliveryDetails" Type="AISP.srv.ASNService.ASN.DeliveryDetailsPayload"/>
+        <Parameter Name="ActualDeliveryDate" Type="Edm.Date"/>
+        <ReturnType Type="Edm.String"/>
+      </Action>
+      <Action Name="deleteASN" IsBound="false">
+        <Parameter Name="asnNos" Type="Collection(Edm.String)" Nullable="true"/>
+        <ReturnType Type="Edm.String"/>
+      </Action>
+      <Action Name="deleteASNItems" IsBound="false">
+        <Parameter Name="asnNo" Type="Edm.String"/>
+        <Parameter Name="items" Type="Collection(AISP.srv.ASNService.ASN.ASNItemPayload)" Nullable="true"/>
+        <ReturnType Type="Edm.String"/>
+      </Action>
+      <Annotations Target="AISP.srv.ASNService.ASN.ConfirmedASNHeaders">
+        <Annotation Term="UI.LineItem" Qualifier="tableView">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PurchasingDocument"/>
+              <PropertyValue Property="Label" String="PurchasingDocument"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ASNNumber"/>
+              <PropertyValue Property="Label" String="ASNNumber"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ActualDeliveryDate"/>
+              <PropertyValue Property="Label" String="ActualDeliveryDate"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PlantName"/>
+              <PropertyValue Property="Label" String="PlantName"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="POAmount"/>
+              <PropertyValue Property="Label" String="POAmount"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.SelectionPresentationVariant" Qualifier="tableView">
+          <Record Type="UI.SelectionPresentationVariantType">
+            <PropertyValue Property="PresentationVariant">
+              <Record Type="UI.PresentationVariantType">
+                <PropertyValue Property="Visualizations">
+                  <Collection>
+                    <AnnotationPath>@UI.LineItem#tableView</AnnotationPath>
+                  </Collection>
+                </PropertyValue>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="SelectionVariant">
+              <Record Type="UI.SelectionVariantType">
+                <PropertyValue Property="SelectOptions">
+                  <Collection/>
+                </PropertyValue>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Text" String="Table View ConfirmedASNHeaders"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.HeaderFacets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="s1"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#s1"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="s2"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#s2"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="s3"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#s3"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="s1">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="PurchasingDocumentOrderDate"/>
+                  <PropertyValue Property="Label" String="PurchasingDocumentOrderDate"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="s2">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="ActualDeliveryDate"/>
+                  <PropertyValue Property="Label" String="ActualDeliveryDate"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="s3">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="CompanyCodeName"/>
+                  <PropertyValue Property="Label" String="CompanyCodeName"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.Facets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Label" String="Delivery Date"/>
+              <PropertyValue Property="ID" String="DeliveryDate"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#DeliveryDate"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Label" String="Items Overview"/>
+              <PropertyValue Property="ID" String="ItemsOverview"/>
+              <PropertyValue Property="Target" AnnotationPath="to_asnItems/@UI.LineItem#ItemsOverview"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="DeliveryDate">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection/>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.DeleteHidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.EntityContainer/ConfirmedASNHeaders">
+        <Annotation Term="UI.SelectionPresentationVariant" Qualifier="tableView">
+          <Record Type="UI.SelectionPresentationVariantType">
+            <PropertyValue Property="PresentationVariant">
+              <Record Type="UI.PresentationVariantType">
+                <PropertyValue Property="Visualizations">
+                  <Collection>
+                    <AnnotationPath>@UI.LineItem#tableView</AnnotationPath>
+                  </Collection>
+                </PropertyValue>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="SelectionVariant">
+              <Record Type="UI.SelectionVariantType">
+                <PropertyValue Property="SelectOptions">
+                  <Collection/>
+                </PropertyValue>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Text" String="Table View ConfirmedASNHeaders"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.DeleteHidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ConfirmedASNItems">
+        <Annotation Term="UI.LineItem" Qualifier="ItemsOverview">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PurchasingDocumentItem"/>
+              <PropertyValue Property="Label" String="PurchasingDocumentItem"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="MaterialDescription"/>
+              <PropertyValue Property="Label" String="MaterialDescription"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="OrderQuantity"/>
+              <PropertyValue Property="Label" String="OrderQuantity"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="NetPrice"/>
+              <PropertyValue Property="Label" String="NetPrice"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ConfirmedQty"/>
+              <PropertyValue Property="Label" String="ConfirmedQty"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PendingQuantity"/>
+              <PropertyValue Property="Label" String="PendingQuantity"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="CreatedASNQty"/>
+              <PropertyValue Property="Label" String="CreatedASNQty"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.DeliveryDetails/createdAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.DeliveryDetails/createdBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.DeliveryDetails/modifiedAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.DeliveryDetails/modifiedBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ItemPrice/createdAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ItemPrice/createdBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ItemPrice/modifiedAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ItemPrice/modifiedBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ASNHeaders">
+        <Annotation Term="UI.FieldGroup" Qualifier="GeneratedGroup">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Label" String="{@i18n>AsnHeader.PurchasingDocument}"/>
+                  <PropertyValue Property="Value" Path="PurchasingDocument"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Label" String="{@i18n>AsnHeader.PurchasingDocumentCategory}"/>
+                  <PropertyValue Property="Value" Path="PurchasingDocumentCategory"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Label" String="{@i18n>AsnHeader.PurchaseContract}"/>
+                  <PropertyValue Property="Value" Path="PurchaseContract"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Label" String="{@i18n>AsnHeader.CompanyCode}"/>
+                  <PropertyValue Property="Value" Path="CompanyCode"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Label" String="{@i18n>AsnHeader.CompanyCodeName}"/>
+                  <PropertyValue Property="Value" Path="CompanyCodeName"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Label" String="{@i18n>AsnHeader.Country}"/>
+                  <PropertyValue Property="Value" Path="Country"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Label" String="{@i18n>AsnHeader.CreatedByUser}"/>
+                  <PropertyValue Property="Value" Path="CreatedByUser"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Label" String="{@i18n>AsnHeader.Supplier}"/>
+                  <PropertyValue Property="Value" Path="Supplier"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Label" String="{@i18n>AsnHeader.SupplierName}"/>
+                  <PropertyValue Property="Value" Path="SupplierName"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Label" String="{@i18n>AsnHeader.EmailAddress}"/>
+                  <PropertyValue Property="Value" Path="EmailAddress"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Label" String="{@i18n>AsnHeader.Plant}"/>
+                  <PropertyValue Property="Value" Path="Plant"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Label" String="{@i18n>AsnHeader.PlantName}"/>
+                  <PropertyValue Property="Value" Path="PlantName"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Label" String="{@i18n>AsnHeader.POAmount}"/>
+                  <PropertyValue Property="Value" Path="POAmount"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Label" String="{@i18n>AsnHeader.DocumentCurrency}"/>
+                  <PropertyValue Property="Value" Path="DocumentCurrency"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Label" String="{@i18n>AsnHeader.Status}"/>
+                  <PropertyValue Property="Value" Path="Status"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.Facets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Label" String="{@i18n>AsnFacet.DeliveryDate}"/>
+              <PropertyValue Property="ID" String="DeliveryDate"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#DeliveryDate"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Label" String="Item Overview"/>
+              <PropertyValue Property="ID" String="ItemOverview"/>
+              <PropertyValue Property="Target" AnnotationPath="to_asnitem/@UI.LineItem#ItemOverview"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="{@i18n>AsnHeader.PurchasingDocument}"/>
+              <PropertyValue Property="Value" Path="PurchasingDocument"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="{@i18n>AsnHeader.PurchasingDocumentOrderDate}"/>
+              <PropertyValue Property="Value" Path="PurchasingDocumentOrderDate"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="{@i18n>AsnHeader.CreatedByUser}"/>
+              <PropertyValue Property="Value" Path="CreatedByUser"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.SelectionFields">
+          <Collection>
+            <PropertyPath>PurchasingDocument</PropertyPath>
+            <PropertyPath>PurchasingDocumentOrderDate</PropertyPath>
+            <PropertyPath>Status</PropertyPath>
+            <PropertyPath>POAmount</PropertyPath>
+            <PropertyPath>CreatedByUser</PropertyPath>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.HeaderFacets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="S1"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#S1"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="S2"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#S2"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="S3"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#S3"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="S1">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="PurchasingDocumentOrderDate"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="S2">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="IncotermsClassificationName"/>
+                  <PropertyValue Property="Label" String="Incoterms Classification"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="S3">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="CompanyCodeName"/>
+                  <PropertyValue Property="Label" String="Company Name"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="DeliveryDate">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection/>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.SelectionPresentationVariant" Qualifier="tableView">
+          <Record Type="UI.SelectionPresentationVariantType">
+            <PropertyValue Property="PresentationVariant">
+              <Record Type="UI.PresentationVariantType">
+                <PropertyValue Property="Visualizations">
+                  <Collection>
+                    <AnnotationPath>@UI.LineItem</AnnotationPath>
+                  </Collection>
+                </PropertyValue>
+                <PropertyValue Property="SortOrder">
+                  <Collection>
+                    <Record Type="Common.SortOrderType">
+                      <PropertyValue Property="Property" PropertyPath="PurchasingDocumentOrderDate"/>
+                      <PropertyValue Property="Descending" Bool="true"/>
+                    </Record>
+                  </Collection>
+                </PropertyValue>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="SelectionVariant">
+              <Record Type="UI.SelectionVariantType">
+                <PropertyValue Property="SelectOptions">
+                  <Collection>
+                    <Record Type="UI.SelectOptionType">
+                      <PropertyValue Property="PropertyName" PropertyPath="PurchasingDocumentCategory"/>
+                      <PropertyValue Property="Ranges">
+                        <Collection>
+                          <Record Type="UI.SelectionRangeType">
+                            <PropertyValue Property="Sign" EnumMember="UI.SelectionRangeSignType/I"/>
+                            <PropertyValue Property="Option" EnumMember="UI.SelectionRangeOptionType/EQ"/>
+                            <PropertyValue Property="Low" String="F"/>
+                          </Record>
+                        </Collection>
+                      </PropertyValue>
+                    </Record>
+                    <Record Type="UI.SelectOptionType">
+                      <PropertyValue Property="PropertyName" PropertyPath="Status"/>
+                      <PropertyValue Property="Ranges">
+                        <Collection>
+                          <Record Type="UI.SelectionRangeType">
+                            <PropertyValue Property="Sign" EnumMember="UI.SelectionRangeSignType/I"/>
+                            <PropertyValue Property="Option" EnumMember="UI.SelectionRangeOptionType/NE"/>
+                            <PropertyValue Property="Low" String="Submitted"/>
+                          </Record>
+                        </Collection>
+                      </PropertyValue>
+                    </Record>
+                  </Collection>
+                </PropertyValue>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Text" String="Open"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="Open"/>
+            <PropertyValue Property="TypeNamePlural" String="Open Po's"/>
+            <PropertyValue Property="ImageUrl" String="./images/ObjectPage.png"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="PurchasingDocument"/>
+              </Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.DeleteHidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.EntityContainer/ASNHeaders">
+        <Annotation Term="UI.SelectionPresentationVariant" Qualifier="tableView">
+          <Record Type="UI.SelectionPresentationVariantType">
+            <PropertyValue Property="PresentationVariant">
+              <Record Type="UI.PresentationVariantType">
+                <PropertyValue Property="Visualizations">
+                  <Collection>
+                    <AnnotationPath>@UI.LineItem</AnnotationPath>
+                  </Collection>
+                </PropertyValue>
+                <PropertyValue Property="SortOrder">
+                  <Collection>
+                    <Record Type="Common.SortOrderType">
+                      <PropertyValue Property="Property" PropertyPath="PurchasingDocumentOrderDate"/>
+                      <PropertyValue Property="Descending" Bool="true"/>
+                    </Record>
+                  </Collection>
+                </PropertyValue>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="SelectionVariant">
+              <Record Type="UI.SelectionVariantType">
+                <PropertyValue Property="SelectOptions">
+                  <Collection>
+                    <Record Type="UI.SelectOptionType">
+                      <PropertyValue Property="PropertyName" PropertyPath="PurchasingDocumentCategory"/>
+                      <PropertyValue Property="Ranges">
+                        <Collection>
+                          <Record Type="UI.SelectionRangeType">
+                            <PropertyValue Property="Sign" EnumMember="UI.SelectionRangeSignType/I"/>
+                            <PropertyValue Property="Option" EnumMember="UI.SelectionRangeOptionType/EQ"/>
+                            <PropertyValue Property="Low" String="F"/>
+                          </Record>
+                        </Collection>
+                      </PropertyValue>
+                    </Record>
+                    <Record Type="UI.SelectOptionType">
+                      <PropertyValue Property="PropertyName" PropertyPath="Status"/>
+                      <PropertyValue Property="Ranges">
+                        <Collection>
+                          <Record Type="UI.SelectionRangeType">
+                            <PropertyValue Property="Sign" EnumMember="UI.SelectionRangeSignType/I"/>
+                            <PropertyValue Property="Option" EnumMember="UI.SelectionRangeOptionType/NE"/>
+                            <PropertyValue Property="Low" String="Submitted"/>
+                          </Record>
+                        </Collection>
+                      </PropertyValue>
+                    </Record>
+                  </Collection>
+                </PropertyValue>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Text" String="Open"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.DeleteHidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ASNHeaders/PurchasingDocument">
+        <Annotation Term="Common.Label" String="{@i18n>AsnHeader.PurchasingDocument}"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="ASNHeaders"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="PurchasingDocument"/>
+                  <PropertyValue Property="ValueListProperty" String="PurchasingDocument"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.ValueListWithFixedValues" Bool="false"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ASNHeaders/PurchasingDocumentCategory">
+        <Annotation Term="Common.Label" String="{@i18n>AsnHeader.PurchasingDocumentCategory}"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="ASNHeaders"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="PurchasingDocumentCategory"/>
+                  <PropertyValue Property="ValueListProperty" String="PurchasingDocumentCategory"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.ValueListWithFixedValues" Bool="false"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ASNHeaders/CreatedByUser">
+        <Annotation Term="Common.Label" String="{@i18n>AsnHeader.CreatedByUser}"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="BuyerVH"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="CreatedByUser"/>
+                  <PropertyValue Property="ValueListProperty" String="UserName"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="BuyerEmail"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="UserNameTxt"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.ValueListWithFixedValues" Bool="false"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ASNHeaders/POAmount">
+        <Annotation Term="Common.Label" String="{@i18n>AsnHeader.POAmount}"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="ASNHeaders"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="POAmount"/>
+                  <PropertyValue Property="ValueListProperty" String="POAmount"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.ValueListWithFixedValues" Bool="false"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ASNHeaders/PurchasingDocumentOrderDate">
+        <Annotation Term="Common.Label" String="{@i18n>AsnHeader.PurchasingDocumentOrderDate}"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="ASNHeaders"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="PurchasingDocumentOrderDate"/>
+                  <PropertyValue Property="ValueListProperty" String="PurchasingDocumentOrderDate"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.ValueListWithFixedValues" Bool="false"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ASNHeaders/Status">
+        <Annotation Term="Common.Label" String="{@i18n>AsnHeader.Status}"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="ASNHeaders"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="Status"/>
+                  <PropertyValue Property="ValueListProperty" String="Status"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.ValueListWithFixedValues" Bool="false"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ASNHeaders/flag">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ASNItems">
+        <Annotation Term="UI.LineItem" Qualifier="ItemOverview">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PurchasingDocumentItem"/>
+              <PropertyValue Property="Label" String="{@i18n>AsnItem.PurchasingDocumentItem}"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="MaterialDescription"/>
+              <PropertyValue Property="Label" String="{@i18n>AsnItem.MaterialDescription}"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="OrderQuantityUnit"/>
+              <PropertyValue Property="Label" String="{@i18n>AsnItem.OrderQuantityUnit}"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="Plant"/>
+              <PropertyValue Property="Label" String="{@i18n>AsnItem.Plant}"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="OrderQuantity"/>
+              <PropertyValue Property="Label" String="{@i18n>AsnItem.OrderQuantity}"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="NetPrice"/>
+              <PropertyValue Property="Label" String="{@i18n>AsnItem.NetPrice}"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="NetAmount"/>
+              <PropertyValue Property="Label" String="{@i18n>AsnItem.NetAmount}"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ConfirmedQty"/>
+              <PropertyValue Property="Label" String="{@i18n>AsnItem.ConfirmedQty}"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="CreatedASNQty"/>
+              <PropertyValue Property="Label" String="{@i18n>AsnItem.CreatedASNQty}"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ASNItems/PendingQuantity">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ASNStandardHeaders">
+        <Annotation Term="UI.LineItem" Qualifier="tableView">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="to_DeliveryDocumentItem/ReferenceSDDocument"/>
+              <PropertyValue Property="Label" String="{@i18n>ASN.DocumentNo}"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="DeliveryDocument"/>
+              <PropertyValue Property="Label" String="{@i18n>ASN.ASNNumber}"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="CreatedByUser"/>
+              <PropertyValue Property="Label" String="{@i18n>ASN.CreatedByUser}"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.SelectionPresentationVariant" Qualifier="tableView">
+          <Record Type="UI.SelectionPresentationVariantType">
+            <PropertyValue Property="Text" String="Submitted"/>
+            <PropertyValue Property="PresentationVariant">
+              <Record Type="UI.PresentationVariantType">
+                <PropertyValue Property="Visualizations">
+                  <Collection>
+                    <AnnotationPath>@UI.LineItem#tableView</AnnotationPath>
+                  </Collection>
+                </PropertyValue>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="SelectionVariant">
+              <Record Type="UI.SelectionVariantType">
+                <PropertyValue Property="SelectOptions">
+                  <Collection/>
+                </PropertyValue>
+              </Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="Submitted"/>
+            <PropertyValue Property="TypeNamePlural" String="Submitted Po's"/>
+            <PropertyValue Property="ImageUrl" String="./images/Approved.png"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="DeliveryDocument"/>
+              </Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.HeaderFacets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="s1"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#s1"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="s2"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#s2"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="s3"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#s3"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="s1">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="DeliveryDocumentType"/>
+                  <PropertyValue Property="Label" String="DeliveryDocumentType"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="DeliveryDate"/>
+                  <PropertyValue Property="Label" String="DeliveryDate"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="s2">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="IncotermsClassification"/>
+                  <PropertyValue Property="Label" String="IncotermsClassification"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="Supplier"/>
+                  <PropertyValue Property="Label" String="Supplier"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="s3">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="CreationDate"/>
+                  <PropertyValue Property="Label" String="CreationDate"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.Facets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Label" String="Delivery Date"/>
+              <PropertyValue Property="ID" String="DeliveryDate"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#DeliveryDate"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Label" String="Items Overview"/>
+              <PropertyValue Property="ID" String="ItemsOverview"/>
+              <PropertyValue Property="Target" AnnotationPath="to_DeliveryDocumentItem/@UI.LineItem#ItemsOverview"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="DeliveryDate">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection/>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.DeleteHidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.EntityContainer/ASNStandardHeaders">
+        <Annotation Term="UI.SelectionPresentationVariant" Qualifier="tableView">
+          <Record Type="UI.SelectionPresentationVariantType">
+            <PropertyValue Property="Text" String="Submitted"/>
+            <PropertyValue Property="PresentationVariant">
+              <Record Type="UI.PresentationVariantType">
+                <PropertyValue Property="Visualizations">
+                  <Collection>
+                    <AnnotationPath>@UI.LineItem#tableView</AnnotationPath>
+                  </Collection>
+                </PropertyValue>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="SelectionVariant">
+              <Record Type="UI.SelectionVariantType">
+                <PropertyValue Property="SelectOptions">
+                  <Collection/>
+                </PropertyValue>
+              </Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.DeleteHidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ASNStandardHeaders/AsnAmount">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ASNStandardHeaders/trackingNumber">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ASNStandardHeaders/originLocation">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ASNStandardHeaders/destinationLocation">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ASNStandardHeaders/scheduledDate">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ASNStandardHeaders/expectedDate">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ASNStandardHeaders/shipmentWeight">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ASNStandardHeaders/measurementText">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ASNStandardHeaders/carrierName">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ASNStandardHeaders/transportMode">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ASNStandardHeaders/driverName">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ASNStandardHeaders/driverWhatsappNumber">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ASNStandardHeaders/vehicleNumber">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ASNStandardItems">
+        <Annotation Term="UI.LineItem" Qualifier="ItemsOverview">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="DeliveryDocumentItem"/>
+              <PropertyValue Property="Label" String="{@i18n>AsnItem.DeliveryDocumentItem}"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="Material"/>
+              <PropertyValue Property="Label" String="{@i18n>AsnItem.Material}"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="Plant"/>
+              <PropertyValue Property="Label" String="{@i18n>AsnItem.Plant}"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ReferenceSDDocument"/>
+              <PropertyValue Property="Label" String="{@i18n>AsnItem.ReferenceSDDocument}"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="DeliveryDocument"/>
+              <PropertyValue Property="Label" String="{@i18n>AsnItem.DeliveryDocument}"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ConfirmedQuantity"/>
+              <PropertyValue Property="Label" String="{@i18n>AsnItem.ConfirmedQuantity}"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="AsnQuantity"/>
+              <PropertyValue Property="Label" String="{@i18n>AsnItem.AsnQuantity}"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ASNStandardItems/ConfirmedQuantity">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ASNStandardItems/AsnQuantity">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.ASNService.ASN.ASNStandardItems/Price">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

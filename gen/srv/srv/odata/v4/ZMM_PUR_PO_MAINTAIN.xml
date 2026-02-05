@@ -1,0 +1,1253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+    <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+    <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+  </edmx:Reference>
+  <edmx:DataServices>
+    <Schema Namespace="ZMM_PUR_PO_MAINTAIN" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <Annotation Term="Core.Links">
+        <Collection>
+          <Record>
+            <PropertyValue Property="rel" String="author"/>
+            <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+          </Record>
+        </Collection>
+      </Annotation>
+      <EntityContainer Name="EntityContainer">
+        <EntitySet Name="VHUnitOfMeasures" EntityType="ZMM_PUR_PO_MAINTAIN.VHUnitOfMeasures"/>
+        <EntitySet Name="F4WBSElements" EntityType="ZMM_PUR_PO_MAINTAIN.F4WBSElements"/>
+        <EntitySet Name="F4FunctionalAreas" EntityType="ZMM_PUR_PO_MAINTAIN.F4FunctionalAreas"/>
+        <EntitySet Name="VHCountryRegions" EntityType="ZMM_PUR_PO_MAINTAIN.VHCountryRegions"/>
+        <EntitySet Name="F4TaxCodes" EntityType="ZMM_PUR_PO_MAINTAIN.F4TaxCodes"/>
+        <EntitySet Name="POHeaderLists" EntityType="ZMM_PUR_PO_MAINTAIN.POHeaderLists"/>
+        <EntitySet Name="VHConditionQuantityUnits" EntityType="ZMM_PUR_PO_MAINTAIN.VHConditionQuantityUnits"/>
+        <EntitySet Name="VHOutlineAgreementItems" EntityType="ZMM_PUR_PO_MAINTAIN.VHOutlineAgreementItems"/>
+        <EntitySet Name="POHeaders" EntityType="ZMM_PUR_PO_MAINTAIN.POHeaders">
+          <NavigationPropertyBinding Path="Items" Target="POItems"/>
+          <NavigationPropertyBinding Path="DraftAdministrativeData" Target="DraftAdministratives"/>
+          <NavigationPropertyBinding Path="TwinEntity" Target="POHeaders"/>
+        </EntitySet>
+        <EntitySet Name="VHMaterialGroups" EntityType="ZMM_PUR_PO_MAINTAIN.VHMaterialGroups"/>
+        <EntitySet Name="VHSuppliers" EntityType="ZMM_PUR_PO_MAINTAIN.VHSuppliers"/>
+        <EntitySet Name="VHPaymentTerms" EntityType="ZMM_PUR_PO_MAINTAIN.VHPaymentTerms"/>
+        <EntitySet Name="VHPurchasingOrganizations" EntityType="ZMM_PUR_PO_MAINTAIN.VHPurchasingOrganizations"/>
+        <EntitySet Name="VHPlants" EntityType="ZMM_PUR_PO_MAINTAIN.VHPlants"/>
+        <EntitySet Name="VHCompanyCodes" EntityType="ZMM_PUR_PO_MAINTAIN.VHCompanyCodes"/>
+        <EntitySet Name="VHMaterials" EntityType="ZMM_PUR_PO_MAINTAIN.VHMaterials"/>
+        <EntitySet Name="VHPurchasingGroups" EntityType="ZMM_PUR_PO_MAINTAIN.VHPurchasingGroups"/>
+        <EntitySet Name="VHIncotermsClassifications" EntityType="ZMM_PUR_PO_MAINTAIN.VHIncotermsClassifications"/>
+        <EntitySet Name="VHProductTypes" EntityType="ZMM_PUR_PO_MAINTAIN.VHProductTypes"/>
+        <EntitySet Name="VHPurchaseContractItems" EntityType="ZMM_PUR_PO_MAINTAIN.VHPurchaseContractItems"/>
+        <EntitySet Name="VHIncotermsVersions" EntityType="ZMM_PUR_PO_MAINTAIN.VHIncotermsVersions"/>
+        <EntitySet Name="VHServicePerformers" EntityType="ZMM_PUR_PO_MAINTAIN.VHServicePerformers"/>
+        <EntitySet Name="VHStorageLocations" EntityType="ZMM_PUR_PO_MAINTAIN.VHStorageLocations"/>
+        <EntitySet Name="DraftAdministratives" EntityType="ZMM_PUR_PO_MAINTAIN.DraftAdministratives"/>
+        <EntitySet Name="UserDetails" EntityType="ZMM_PUR_PO_MAINTAIN.UserDetails"/>
+        <EntitySet Name="VHInforecords" EntityType="ZMM_PUR_PO_MAINTAIN.VHInforecords"/>
+        <EntitySet Name="POCreateRefDocs" EntityType="ZMM_PUR_PO_MAINTAIN.POCreateRefDocs"/>
+        <EntitySet Name="VHSalesOrderItems" EntityType="ZMM_PUR_PO_MAINTAIN.VHSalesOrderItems"/>
+        <EntitySet Name="VHCurrencies" EntityType="ZMM_PUR_PO_MAINTAIN.VHCurrencies"/>
+        <EntitySet Name="F4CostCenters" EntityType="ZMM_PUR_PO_MAINTAIN.F4CostCenters"/>
+        <EntitySet Name="F4GeneralLedgerAccounts" EntityType="ZMM_PUR_PO_MAINTAIN.F4GeneralLedgerAccounts"/>
+        <EntitySet Name="F4TaxJurisdictions" EntityType="ZMM_PUR_PO_MAINTAIN.F4TaxJurisdictions"/>
+        <EntitySet Name="POItems" EntityType="ZMM_PUR_PO_MAINTAIN.POItems">
+          <NavigationPropertyBinding Path="VHConditionTypes" Target="VHConditionTypes"/>
+          <NavigationPropertyBinding Path="PriceConditions" Target="POPricingElements"/>
+          <NavigationPropertyBinding Path="TwinEntity" Target="POItems"/>
+        </EntitySet>
+        <EntitySet Name="VHWBSElements" EntityType="ZMM_PUR_PO_MAINTAIN.VHWBSElements"/>
+        <EntitySet Name="VHPOCreateRefDocs" EntityType="ZMM_PUR_PO_MAINTAIN.VHPOCreateRefDocs"/>
+        <EntitySet Name="VHAcctAssgmtCategories" EntityType="ZMM_PUR_PO_MAINTAIN.VHAcctAssgmtCategories"/>
+        <EntitySet Name="VHItemCategories" EntityType="ZMM_PUR_PO_MAINTAIN.VHItemCategories"/>
+        <EntitySet Name="VHConditionTypes" EntityType="ZMM_PUR_PO_MAINTAIN.VHConditionTypes">
+          <NavigationPropertyBinding Path="PricingElementConditionTypes" Target="POItems"/>
+        </EntitySet>
+        <EntitySet Name="TaxJurisdictionSearchHelps" EntityType="ZMM_PUR_PO_MAINTAIN.TaxJurisdictionSearchHelps"/>
+        <EntitySet Name="VHCustomers" EntityType="ZMM_PUR_PO_MAINTAIN.VHCustomers"/>
+        <EntitySet Name="POPricingElements" EntityType="ZMM_PUR_PO_MAINTAIN.POPricingElements"/>
+        <EntitySet Name="VHConditionRateValueUnits" EntityType="ZMM_PUR_PO_MAINTAIN.VHConditionRateValueUnits"/>
+        <EntitySet Name="SAP__Currencies" EntityType="ZMM_PUR_PO_MAINTAIN.SAP__Currencies"/>
+        <EntitySet Name="SAP__UnitsOfMeasure" EntityType="ZMM_PUR_PO_MAINTAIN.SAP__UnitsOfMeasure"/>
+        <EntitySet Name="SAP__MyDocumentDescriptions" EntityType="ZMM_PUR_PO_MAINTAIN.SAP__MyDocumentDescriptions">
+          <NavigationPropertyBinding Path="Format" Target="SAP__FormatSet"/>
+          <NavigationPropertyBinding Path="TableColumns" Target="SAP__TableColumnsSet"/>
+          <NavigationPropertyBinding Path="CoverPage" Target="SAP__CoverPageSet"/>
+          <NavigationPropertyBinding Path="Signature" Target="SAP__SignatureSet"/>
+          <NavigationPropertyBinding Path="PDFStandard" Target="SAP__PDFStandardSet"/>
+          <NavigationPropertyBinding Path="Hierarchy" Target="SAP__HierarchySet"/>
+          <NavigationPropertyBinding Path="Header" Target="SAP__PDFHeaderSet"/>
+          <NavigationPropertyBinding Path="Footer" Target="SAP__PDFFooterSet"/>
+        </EntitySet>
+        <EntitySet Name="SAP__FormatSet" EntityType="ZMM_PUR_PO_MAINTAIN.SAP__FormatSet"/>
+        <EntitySet Name="SAP__PDFStandardSet" EntityType="ZMM_PUR_PO_MAINTAIN.SAP__PDFStandardSet"/>
+        <EntitySet Name="SAP__TableColumnsSet" EntityType="ZMM_PUR_PO_MAINTAIN.SAP__TableColumnsSet"/>
+        <EntitySet Name="SAP__CoverPageSet" EntityType="ZMM_PUR_PO_MAINTAIN.SAP__CoverPageSet"/>
+        <EntitySet Name="SAP__SignatureSet" EntityType="ZMM_PUR_PO_MAINTAIN.SAP__SignatureSet"/>
+        <EntitySet Name="SAP__HierarchySet" EntityType="ZMM_PUR_PO_MAINTAIN.SAP__HierarchySet"/>
+        <EntitySet Name="SAP__PDFHeaderSet" EntityType="ZMM_PUR_PO_MAINTAIN.SAP__PDFHeaderSet"/>
+        <EntitySet Name="SAP__PDFFooterSet" EntityType="ZMM_PUR_PO_MAINTAIN.SAP__PDFFooterSet"/>
+        <EntitySet Name="SAP__ValueHelpSet" EntityType="ZMM_PUR_PO_MAINTAIN.SAP__ValueHelpSet"/>
+        <ActionImport Name="Edit" Action="ZMM_PUR_PO_MAINTAIN.Edit" EntitySet="POHeaders"/>
+        <ActionImport Name="Copy" Action="ZMM_PUR_PO_MAINTAIN.Copy" EntitySet="POHeaders"/>
+        <ActionImport Name="Prepare" Action="ZMM_PUR_PO_MAINTAIN.Prepare" EntitySet="POHeaders"/>
+        <ActionImport Name="POCreateItem" Action="ZMM_PUR_PO_MAINTAIN.POCreateItem" EntitySet="POItems"/>
+        <ActionImport Name="POEdit" Action="ZMM_PUR_PO_MAINTAIN.POEdit" EntitySet="POHeaders"/>
+        <ActionImport Name="POActivate" Action="ZMM_PUR_PO_MAINTAIN.POActivate" EntitySet="POHeaders"/>
+        <ActionImport Name="POClear" Action="ZMM_PUR_PO_MAINTAIN.POClear" EntitySet="POHeaders"/>
+        <ActionImport Name="PODelete" Action="ZMM_PUR_PO_MAINTAIN.PODelete" EntitySet="POHeaders"/>
+        <ActionImport Name="POCreate" Action="ZMM_PUR_PO_MAINTAIN.POCreate" EntitySet="POHeaders"/>
+        <ActionImport Name="POPrepare" Action="ZMM_PUR_PO_MAINTAIN.POPrepare" EntitySet="POHeaders"/>
+        <ActionImport Name="POCreateWithRefInit" Action="ZMM_PUR_PO_MAINTAIN.POCreateWithRefInit" EntitySet="POHeaders"/>
+        <ActionImport Name="PODeleteItem" Action="ZMM_PUR_PO_MAINTAIN.PODeleteItem" EntitySet="POItems"/>
+        <ActionImport Name="POCreateInitCheck" Action="ZMM_PUR_PO_MAINTAIN.POCreateInitCheck" EntitySet="POHeaders"/>
+        <ActionImport Name="POUndoDeleteItem" Action="ZMM_PUR_PO_MAINTAIN.POUndoDeleteItem" EntitySet="POItems"/>
+        <ActionImport Name="POEditInitCheck" Action="ZMM_PUR_PO_MAINTAIN.POEditInitCheck" EntitySet="POHeaders"/>
+        <ActionImport Name="POCopy" Action="ZMM_PUR_PO_MAINTAIN.POCopy" EntitySet="POHeaders"/>
+        <ActionImport Name="Activate" Action="ZMM_PUR_PO_MAINTAIN.Activate" EntitySet="POHeaders"/>
+        <ActionImport Name="POCreateWithRefCopyDoc" Action="ZMM_PUR_PO_MAINTAIN.POCreateWithRefCopyDoc" EntitySet="POHeaders"/>
+        <ActionImport Name="POFeatureCheck" Action="ZMM_PUR_PO_MAINTAIN.POFeatureCheck" EntitySet="POHeaders"/>
+      </EntityContainer>
+      <EntityType Name="VHUnitOfMeasures">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.String" Nullable="false"/>
+        <Property Name="Material" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="MaterialName" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="UnitOfMeasure" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="UnitOfMeasureName" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="UnitOfMeasureExt" Type="Edm.String" Nullable="false"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="PlantName" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="Cnt" Type="Edm.Int32" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="F4WBSElements">
+        <Key>
+          <PropertyRef Name="WBSElementInternalID"/>
+          <PropertyRef Name="ProjectDefinition"/>
+        </Key>
+        <Property Name="WBSElementInternalID" Type="Edm.String" MaxLength="24" Nullable="false"/>
+        <Property Name="ProjectDefinition" Type="Edm.String" MaxLength="24" Nullable="false"/>
+        <Property Name="WBSElementName" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="WBSElementShortID" Type="Edm.String" MaxLength="16" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="F4FunctionalAreas">
+        <Key>
+          <PropertyRef Name="FunctionalArea"/>
+        </Key>
+        <Property Name="FunctionalArea" Type="Edm.String" MaxLength="16" Nullable="false"/>
+        <Property Name="FunctionalAreaName" Type="Edm.String" MaxLength="25" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHCountryRegions">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.String" Nullable="false"/>
+        <Property Name="AddressCountry" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="AddressRegion" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="AddressCountryName" Type="Edm.String" MaxLength="15" Nullable="false"/>
+        <Property Name="AddressRegionName" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="Cnt" Type="Edm.Int32" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="F4TaxCodes">
+        <Key>
+          <PropertyRef Name="TaxCalculationProcedure"/>
+          <PropertyRef Name="TaxCode"/>
+        </Key>
+        <Property Name="TaxCalculationProcedure" Type="Edm.String" MaxLength="6" Nullable="false"/>
+        <Property Name="TaxCode" Type="Edm.String" MaxLength="2" Nullable="false"/>
+        <Property Name="TaxCodeName" Type="Edm.String" MaxLength="50" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="POHeaderLists">
+        <Key>
+          <PropertyRef Name="Id"/>
+        </Key>
+        <Property Name="Id" Type="Edm.String" Nullable="false"/>
+        <Property Name="Cnt" Type="Edm.Int32" Nullable="false"/>
+        <Property Name="PurchaseOrder" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PurchaseOrderItem" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="PurchasingDocumentCategory" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="PurchasingDocumentType" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="PurgDocumentTypeDescription" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="SupplierName" Type="Edm.String" MaxLength="35" Nullable="false"/>
+        <Property Name="CompanyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="CompanyCodeName" Type="Edm.String" MaxLength="25" Nullable="false"/>
+        <Property Name="PurchasingOrganization" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="PurchasingOrganizationName" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="PurchasingGroup" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="PurchasingGroupName" Type="Edm.String" MaxLength="18" Nullable="false"/>
+        <Property Name="EditState" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="StatusText" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="StatusKey" Type="Edm.String" MaxLength="2" Nullable="false"/>
+        <Property Name="PurchaseOrderNetAmount" Type="Edm.Decimal" Precision="19" Scale="2" Nullable="false"/>
+        <Property Name="Currency" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="Material" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="MaterialName" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="NumberOfOverdueItems" Type="Edm.Int32" Nullable="false"/>
+        <Property Name="NumberOfItems" Type="Edm.Int32" Nullable="false"/>
+        <Property Name="ApprovalStatusText" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="Approver" Type="Edm.String" MaxLength="12" Nullable="false"/>
+        <Property Name="ApproverName" Type="Edm.String" MaxLength="80" Nullable="false"/>
+        <Property Name="LockedByUser" Type="Edm.String" MaxLength="12" Nullable="false"/>
+        <Property Name="LockedByUserFullName" Type="Edm.String" MaxLength="80" Nullable="false"/>
+        <Property Name="OutdatedLockByUser" Type="Edm.String" MaxLength="12" Nullable="false"/>
+        <Property Name="OutdatedLockByUserFullName" Type="Edm.String" MaxLength="80" Nullable="false"/>
+        <Property Name="WeightedRelevance" Type="Edm.Decimal" Precision="29" Scale="6"/>
+        <Property Name="IsEditableInFiori" Type="Edm.Boolean" Nullable="false"/>
+        <Property Name="ServicePerformer" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="ServicePerformerName" Type="Edm.String" MaxLength="80" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHConditionQuantityUnits">
+        <Key>
+          <PropertyRef Name="Conditionquantityunit"/>
+        </Key>
+        <Property Name="Conditionquantityunit" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="Unitofmeasurelongname" Type="Edm.String" MaxLength="30" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHOutlineAgreementItems">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.String" Nullable="false"/>
+        <Property Name="PurchasingDocument" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PurchasingDocumentItem" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="PurchasingDocumentCategory" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="PurchasingDocumentCategoryName" Type="Edm.String" MaxLength="60" Nullable="false"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="SupplierName" Type="Edm.String" MaxLength="80" Nullable="false"/>
+        <Property Name="CreationDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="ValidityStartDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="ValidityEndDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="Material" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="MaterialName" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="PlantName" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="PurchasingDocumentItemText" Type="Edm.String" MaxLength="40" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="POHeaders">
+        <Key>
+          <PropertyRef Name="Id"/>
+        </Key>
+        <Property Name="Id" Type="Edm.String" MaxLength="32" Nullable="false"/>
+        <Property Name="PurchaseOrder" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PurchaseOrderHeaderDraftKey" Type="Edm.String" MaxLength="32" Nullable="false"/>
+        <Property Name="TwinPurchaseOrderDraftKey" Type="Edm.String" MaxLength="32" Nullable="false"/>
+        <Property Name="PurchasingDocumentCategory" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="PurgDocumentTypeDescription" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="PurchasingDocumentType" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="CompanyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="CompanyCodeName" Type="Edm.String" MaxLength="25" Nullable="false"/>
+        <Property Name="PurchasingOrganization" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="PurchasingOrganizationName" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="PurchasingGroup" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="PurchasingGroupName" Type="Edm.String" MaxLength="18" Nullable="false"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="SupplierName" Type="Edm.String" MaxLength="35" Nullable="false"/>
+        <Property Name="Currency" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="ExchangeRate" Type="Edm.String" MaxLength="12" Nullable="false"/>
+        <Property Name="PaymentTerms" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="PaymentTermsName" Type="Edm.String" MaxLength="1333" Nullable="false"/>
+        <Property Name="CashDiscount1Days" Type="Edm.Decimal" Precision="3" Scale="0" Nullable="false"/>
+        <Property Name="CashDiscount2Days" Type="Edm.Decimal" Precision="3" Scale="0" Nullable="false"/>
+        <Property Name="CashDiscount3Days" Type="Edm.Decimal" Precision="3" Scale="0" Nullable="false"/>
+        <Property Name="CashDiscount1Percent" Type="Edm.Decimal" Precision="5" Scale="3" Nullable="false"/>
+        <Property Name="CashDiscount2Percent" Type="Edm.Decimal" Precision="5" Scale="3" Nullable="false"/>
+        <Property Name="IncotermsClassification" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="IncotermsClassificationName" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="IncotermsTransferLocation" Type="Edm.String" MaxLength="28" Nullable="false"/>
+        <Property Name="IncotermsVersion" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="IncotermsVersionName" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="IncotermsLocation1" Type="Edm.String" MaxLength="70" Nullable="false"/>
+        <Property Name="IncotermsLocation2" Type="Edm.String" MaxLength="70" Nullable="false"/>
+        <Property Name="UserName" Type="Edm.String" MaxLength="12" Nullable="false"/>
+        <Property Name="LockedByUser" Type="Edm.String" MaxLength="12" Nullable="false"/>
+        <Property Name="LockedByUserFullName" Type="Edm.String" MaxLength="80" Nullable="false"/>
+        <Property Name="OutdatedLockByUser" Type="Edm.String" MaxLength="12" Nullable="false"/>
+        <Property Name="OutdatedLockByUserFullName" Type="Edm.String" MaxLength="80" Nullable="false"/>
+        <Property Name="PurchaseOrderDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="LastChangeDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="LastChangeUser" Type="Edm.String" MaxLength="12" Nullable="false"/>
+        <Property Name="InvoicingParty" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="InvoicingPartyName" Type="Edm.String" MaxLength="35" Nullable="false"/>
+        <Property Name="NumberOfItems" Type="Edm.Int32" Nullable="false"/>
+        <Property Name="NumberOfOverdueItems" Type="Edm.Int32" Nullable="false"/>
+        <Property Name="NumberOfDaysInApproval" Type="Edm.Int32" Nullable="false"/>
+        <Property Name="ReleaseIsNotCompleted" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="IsHeld" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="PurchaseOrderNetAmount" Type="Edm.Decimal" Precision="15" Scale="2" Nullable="false"/>
+        <Property Name="StatusKey" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="StatusText" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="EditState" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="IsDraft" Type="Edm.Boolean" Nullable="false"/>
+        <Property Name="HasTwin" Type="Edm.Boolean" Nullable="false"/>
+        <Property Name="ApprovalStatusText" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="Approver" Type="Edm.String" MaxLength="12" Nullable="false"/>
+        <Property Name="ApproverName" Type="Edm.String" MaxLength="80" Nullable="false"/>
+        <Property Name="ApproverNote" Type="Edm.String" Nullable="false"/>
+        <Property Name="PurchasingDocumentCondition" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PricingProcedure" Type="Edm.String" MaxLength="6" Nullable="false"/>
+        <Property Name="PurchaseOrderAddressNumber" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="AddressName" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="AddressStreet" Type="Edm.String" MaxLength="70" Nullable="false"/>
+        <Property Name="AddressHouseNumber" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="AddressPostalCode" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="AddressCity" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="AddressPhoneNumber" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="AddressFaxNumber" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="AddressRegion" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="AddressRegionName" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="AddressCountry" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="AddressCountryName" Type="Edm.String" MaxLength="50" Nullable="false"/>
+        <Property Name="AddressLanguage" Type="Edm.String" MaxLength="2" Nullable="false"/>
+        <Property Name="Cnt" Type="Edm.Int32" Nullable="false"/>
+        <Property Name="IsEditableInFiori" Type="Edm.Boolean" Nullable="false"/>
+        <Property Name="OutputControlType" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="OutputStatusNast" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="OutputStatusTextNast" Type="Edm.String" MaxLength="60" Nullable="false"/>
+        <Property Name="OutputStatusTimestampNast" Type="Edm.DateTimeOffset"/>
+        <Property Name="UxFcSupplier" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcPurchasingOrganization" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcPurchasingGroup" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcCompanyCode" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcCurrency" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcExchangeRate" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcPaymentTerms" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcIncotermsClassification" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcIncotermsTransferLocation" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcIncotermsVersion" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcIncotermsLocation1" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcIncotermsLocation2" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcPaymentTermsDetails" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcAddressDetails" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcInvoicingParty" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcPurchaseOrderDate" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcStatusText" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcApprovalStatusText" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcApproverName" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcPurchaseOrderNetAmount" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcPurchaseOrder" Type="Edm.Byte" Nullable="false"/>
+        <NavigationProperty Name="Items" Type="Collection(ZMM_PUR_PO_MAINTAIN.POItems)"/>
+        <NavigationProperty Name="DraftAdministrativeData" Type="ZMM_PUR_PO_MAINTAIN.DraftAdministratives"/>
+        <NavigationProperty Name="TwinEntity" Type="ZMM_PUR_PO_MAINTAIN.POHeaders"/>
+      </EntityType>
+      <EntityType Name="VHMaterialGroups">
+        <Key>
+          <PropertyRef Name="MaterialGroup"/>
+        </Key>
+        <Property Name="MaterialGroup" Type="Edm.String" MaxLength="9" Nullable="false"/>
+        <Property Name="MaterialGroupName" Type="Edm.String" MaxLength="20" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHSuppliers">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.String" Nullable="false"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="SupplierName" Type="Edm.String" MaxLength="80" Nullable="false"/>
+        <Property Name="CountryKey" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="CountryName" Type="Edm.String" MaxLength="50" Nullable="false"/>
+        <Property Name="City" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="PostalCode" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="Region" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="RegionName" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="CompanyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="Cnt" Type="Edm.Int32" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHPaymentTerms">
+        <Key>
+          <PropertyRef Name="PaymentTerms"/>
+          <PropertyRef Name="PaymentTermsValidityMonthDay"/>
+        </Key>
+        <Property Name="PaymentTerms" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="PaymentTermsValidityMonthDay" Type="Edm.String" MaxLength="2" Nullable="false"/>
+        <Property Name="DaysFromBaselineDateForPayt1" Type="Edm.Decimal" Precision="3" Scale="0" Nullable="false"/>
+        <Property Name="DaysFromBaselineDateForPayt2" Type="Edm.Decimal" Precision="3" Scale="0" Nullable="false"/>
+        <Property Name="DaysFromBaselineDateForPayt3" Type="Edm.Decimal" Precision="3" Scale="0" Nullable="false"/>
+        <Property Name="CashDiscountPercentageRate1" Type="Edm.Decimal" Precision="5" Scale="3" Nullable="false"/>
+        <Property Name="CashDiscountPercentageRate2" Type="Edm.Decimal" Precision="5" Scale="3" Nullable="false"/>
+        <Property Name="PaymentTermsName" Type="Edm.String" MaxLength="1333" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHPurchasingOrganizations">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.String" Nullable="false"/>
+        <Property Name="PurchasingOrganization" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="PurchasingOrganizationName" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="CompanyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="Cnt" Type="Edm.Int32" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHPlants">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.String" Nullable="false"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="PlantName" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="PurchasingOrganization" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="Material" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="Cnt" Type="Edm.Int32" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHCompanyCodes">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.String" Nullable="false"/>
+        <Property Name="CompanyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="CompanyCodeName" Type="Edm.String" MaxLength="25" Nullable="false"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="Cnt" Type="Edm.Int32" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHMaterials">
+        <Key>
+          <PropertyRef Name="Material"/>
+          <PropertyRef Name="Plant"/>
+        </Key>
+        <Property Name="Material" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="MaterialName" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="PlantName" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="MaterialGroup" Type="Edm.String" MaxLength="9" Nullable="false"/>
+        <Property Name="MaterialGroupName" Type="Edm.String" MaxLength="20" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHPurchasingGroups">
+        <Key>
+          <PropertyRef Name="PurchasingGroup"/>
+        </Key>
+        <Property Name="PurchasingGroup" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="PurchasingGroupName" Type="Edm.String" MaxLength="18" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHIncotermsClassifications">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.String" Nullable="false"/>
+        <Property Name="IncotermsClassification" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="IncotermsVersion" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="LocationIsMandatory" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="IncotermsClassificationName" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="Cnt" Type="Edm.Int32" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHProductTypes">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.String" Nullable="false"/>
+        <Property Name="ProductType" Type="Edm.String" Nullable="false"/>
+        <Property Name="ProductTypeName" Type="Edm.String" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHPurchaseContractItems">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.String" Nullable="false"/>
+        <Property Name="PurchaseContract" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PurchaseContractItem" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="SupplierName" Type="Edm.String" MaxLength="80" Nullable="false"/>
+        <Property Name="Material" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="MaterialName" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="PlantName" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="PurchaseContractItemText" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="CreationDate" Type="Edm.DateTimeOffset" Precision="7" Nullable="false"/>
+        <Property Name="Cnt" Type="Edm.Int32" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHIncotermsVersions">
+        <Key>
+          <PropertyRef Name="IncotermsVersion"/>
+        </Key>
+        <Property Name="IncotermsVersion" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="IncotermsVersionName" Type="Edm.String" MaxLength="30" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHServicePerformers">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.String" Nullable="false"/>
+        <Property Name="ServicePerformer" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="ServicePerformerName" Type="Edm.String" MaxLength="80" Nullable="false"/>
+        <Property Name="FirstName" Type="Edm.String" Nullable="false"/>
+        <Property Name="LastName" Type="Edm.String" Nullable="false"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="SupplierName" Type="Edm.String" MaxLength="80" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHStorageLocations">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.String" Nullable="false"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="StorageLocation" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="StorageLocationName" Type="Edm.String" MaxLength="16" Nullable="false"/>
+        <Property Name="Cnt" Type="Edm.Int32" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="DraftAdministratives">
+        <Key>
+          <PropertyRef Name="Id"/>
+        </Key>
+        <Property Name="Id" Type="Edm.String" MaxLength="32" Nullable="false"/>
+        <Property Name="EntityName" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="EntityID" Type="Edm.Binary" MaxLength="16" Nullable="false"/>
+        <Property Name="CreatedAt" Type="Edm.DateTimeOffset" Precision="7" Nullable="false"/>
+        <Property Name="CreatedBy" Type="Edm.String" MaxLength="12" Nullable="false"/>
+        <Property Name="LastChangedAt" Type="Edm.DateTimeOffset" Precision="7" Nullable="false"/>
+        <Property Name="LastChangedBy" Type="Edm.String" MaxLength="12" Nullable="false"/>
+        <Property Name="ExclusiveSince" Type="Edm.DateTimeOffset" Precision="7" Nullable="false"/>
+        <Property Name="ExclusiveBy" Type="Edm.String" MaxLength="12" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="UserDetails">
+        <Key>
+          <PropertyRef Name="User"/>
+          <PropertyRef Name="PurchaseOrder"/>
+        </Key>
+        <Property Name="User" Type="Edm.String" MaxLength="12" Nullable="false"/>
+        <Property Name="PurchaseOrder" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="UserFullName" Type="Edm.String" MaxLength="80" Nullable="false"/>
+        <Property Name="UserMobile" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="UserPhone" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="UserEmail" Type="Edm.String" MaxLength="241" Nullable="false"/>
+        <Property Name="UserCompany" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="UserCompanyPostCode" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="UserCompanyCity" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="UserCompanyStreet" Type="Edm.String" MaxLength="60" Nullable="false"/>
+        <Property Name="UserCompanyHousenumber" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="UserCompanyRegion" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="UserCompanyCountry" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="UserDepartment" Type="Edm.String" MaxLength="40" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHInforecords">
+        <Key>
+          <PropertyRef Name="PurchasingInforecord"/>
+          <PropertyRef Name="PurchasingOrganization"/>
+          <PropertyRef Name="PurchasingInforecordCategory"/>
+          <PropertyRef Name="Plant"/>
+        </Key>
+        <Property Name="PurchasingInforecord" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PurchasingOrganization" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="PurchasingInforecordCategory" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="SupplierName" Type="Edm.String" MaxLength="80" Nullable="false"/>
+        <Property Name="PurchasingOrganizationName" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="PlantName" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="Material" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="MaterialName" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="Materialgroup" Type="Edm.String" MaxLength="9" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="POCreateRefDocs">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.String" Nullable="false"/>
+        <Property Name="PurchaseOrder" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PurchaseOrderItem" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="PurchasingDocumentCategory" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="PurchasingInfoRecord" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PurchasingInfoRecordCategory" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="Material" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="MaterialName" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="MaterialGroup" Type="Edm.String" MaxLength="9" Nullable="false"/>
+        <Property Name="MaterialGroupName" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="SupplierName" Type="Edm.String" MaxLength="35" Nullable="false"/>
+        <Property Name="PurchasingDocumentType" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="PurchasingDocumentItemText" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="PurchasingDocumentItemQuantity" Type="Edm.Decimal" Precision="19" Scale="3" Nullable="false"/>
+        <Property Name="PurchaseOrderItemQuantityUnit" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="PurgDocNetPriceAmount" Type="Edm.Decimal" Precision="19" Scale="2" Nullable="false"/>
+        <Property Name="IsDeleted" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="Currency" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="PriceUnit" Type="Edm.Decimal" Precision="5" Scale="0" Nullable="false"/>
+        <Property Name="PurchaseOrderPriceUnit" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="PurchaseOrderPriceUnitName" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="PlantName" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="PurchasingOrganization" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="PurchasingGroup" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="PurchasingGroupName" Type="Edm.String" MaxLength="18" Nullable="false"/>
+        <Property Name="CompanyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="WBSElementInternalID" Type="Edm.String" MaxLength="8" Nullable="false"/>
+        <Property Name="CustomerProjectName" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="CostCenter" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="CostCenterName" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="ControllingArea" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="SalesOrder" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="SalesOrderItem" Type="Edm.String" MaxLength="6" Nullable="false"/>
+        <Property Name="GLAccount" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="GLAccountName" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="ServicePerformer" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="ServicePerformerName" Type="Edm.String" MaxLength="80" Nullable="false"/>
+        <Property Name="Cnt" Type="Edm.Int32" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHSalesOrderItems">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.String" Nullable="false"/>
+        <Property Name="SalesOrder" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="SalesOrderItem" Type="Edm.String" MaxLength="6" Nullable="false"/>
+        <Property Name="SalesOrderCreatedByUser" Type="Edm.String" MaxLength="12" Nullable="false"/>
+        <Property Name="Material" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="ProductionPlant" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="SalesOrderItemText" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="SalesOrderSoldToParty" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="SalesOrderSalesOrganization" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="SalesOrderDistributionChannel" Type="Edm.String" MaxLength="2" Nullable="false"/>
+        <Property Name="SalesOrderOrganizationDivision" Type="Edm.String" MaxLength="2" Nullable="false"/>
+        <Property Name="SalesGroup" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="SalesOffice" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="Cnt" Type="Edm.Int32" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHCurrencies">
+        <Key>
+          <PropertyRef Name="Currency"/>
+        </Key>
+        <Property Name="Currency" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="CurrencyName" Type="Edm.String" MaxLength="40" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="F4CostCenters">
+        <Key>
+          <PropertyRef Name="CostCenter"/>
+          <PropertyRef Name="ControllingArea"/>
+        </Key>
+        <Property Name="CostCenter" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="ControllingArea" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="CompanyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="CostCenterCategory" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="PersonResponsible" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="UserResponsible" Type="Edm.String" MaxLength="12" Nullable="false"/>
+        <Property Name="CostCenterName" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="Language" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="ValidFrom" Type="Edm.DateTimeOffset" Nullable="false"/>
+        <Property Name="ValidTo" Type="Edm.DateTimeOffset" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="F4GeneralLedgerAccounts">
+        <Key>
+          <PropertyRef Name="CompanyCode"/>
+          <PropertyRef Name="ChartOfAccounts"/>
+        </Key>
+        <Property Name="CompanyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="ChartOfAccounts" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="ReconciliationID" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="GroupAccountNumber" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="AlternativeAccountNumber" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="GLAccountName" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="GLAccount" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="GeneralLedgerAccountDescription" Type="Edm.String" MaxLength="50" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="F4TaxJurisdictions">
+        <Key>
+          <PropertyRef Name="TaxJurisdictionCalcProcedure"/>
+          <PropertyRef Name="TaxJurisdiction"/>
+        </Key>
+        <Property Name="TaxJurisdictionCalcProcedure" Type="Edm.String" MaxLength="6" Nullable="false"/>
+        <Property Name="TaxJurisdiction" Type="Edm.String" MaxLength="15" Nullable="false"/>
+        <Property Name="TaxJurisdictionName" Type="Edm.String" MaxLength="50" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="POItems">
+        <Key>
+          <PropertyRef Name="Id"/>
+        </Key>
+        <Property Name="Id" Type="Edm.String" MaxLength="63" Nullable="false"/>
+        <Property Name="ParentId" Type="Edm.String" MaxLength="32" Nullable="false"/>
+        <Property Name="PurchaseOrderItemDraftKey" Type="Edm.String" MaxLength="32" Nullable="false"/>
+        <Property Name="PurchaseOrderHeaderDraftKey" Type="Edm.String" MaxLength="32" Nullable="false"/>
+        <Property Name="PurchaseOrder" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PurchaseOrderItem" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="TwinPurchaseOrderItemDraftKey" Type="Edm.String" MaxLength="32" Nullable="false"/>
+        <Property Name="PurchasingDocumentItemText" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="Material" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="MaterialName" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="MaterialGroup" Type="Edm.String" MaxLength="9" Nullable="false"/>
+        <Property Name="MaterialGroupName" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="ProductType" Type="Edm.String" MaxLength="2" Nullable="false"/>
+        <Property Name="ProductTypeName" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="PlantName" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="PurgDocItemQuantityUnit" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="PurgDocItemQuantityUnitName" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="PurgDocItemQuantity" Type="Edm.Decimal" Precision="13" Scale="3" Nullable="false"/>
+        <Property Name="PurgDocNetPriceAmount" Type="Edm.Decimal" Precision="11" Scale="3"/>
+        <Property Name="PurchaseOrderItemNetAmount" Type="Edm.Decimal" Precision="13" Scale="2" Nullable="false"/>
+        <Property Name="Currency" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="NetPriceIsDerived" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="PriceUnit" Type="Edm.Decimal" Precision="5" Scale="0" Nullable="false"/>
+        <Property Name="PurchaseOrderPriceUnit" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="PurchaseOrderPriceUnitName" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="Customer" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="CustomerName" Type="Edm.String" MaxLength="80" Nullable="false"/>
+        <Property Name="ServicePerformer" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="ServicePerformerName" Type="Edm.String" MaxLength="80" Nullable="false"/>
+        <Property Name="TaxCode" Type="Edm.String" MaxLength="2" Nullable="false"/>
+        <Property Name="TaxCodeName" Type="Edm.String" MaxLength="50" Nullable="false"/>
+        <Property Name="TaxCalculationProcedure" Type="Edm.String" MaxLength="6" Nullable="false"/>
+        <Property Name="TaxJurisdiction" Type="Edm.String" MaxLength="15" Nullable="false"/>
+        <Property Name="TaxJurisdictionName" Type="Edm.String" MaxLength="50" Nullable="false"/>
+        <Property Name="GoodsReceiptIsExpected" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="GoodsReceiptIsNonValuated" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="InvoiceIsExpected" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="InvoiceIsGoodsReceiptBased" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="OverdelivTolrtdLmtRatioInPct" Type="Edm.Decimal" Precision="3" Scale="1" Nullable="false"/>
+        <Property Name="UnlimitedOverdeliveryIsAllowed" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="UnderdelivTolrtdLmtRatioInPct" Type="Edm.Decimal" Precision="3" Scale="1" Nullable="false"/>
+        <Property Name="MaterialQtyToBaseQtyNmntr" Type="Edm.Decimal" Precision="5" Scale="0" Nullable="false"/>
+        <Property Name="MaterialQtyToBaseQtyDmntr" Type="Edm.Decimal" Precision="5" Scale="0" Nullable="false"/>
+        <Property Name="OrdPrcUnitToOrdUnitNmntr" Type="Edm.Decimal" Precision="5" Scale="0" Nullable="false"/>
+        <Property Name="OrdPrcUnitToOrdUnitDmmntr" Type="Edm.Decimal" Precision="5" Scale="0" Nullable="false"/>
+        <Property Name="PurchasingInfoRecord" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="RefPurchaseOutlineAgreement" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="RefPurchOutlineAgrmtItem" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="PurchasingDocumentItemCategory" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="PurgDocItemCategoryName" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="PurgDocExternalItemCategory" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="AccountAssignmentCategory" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="AcctAssignmentCategoryName" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="IsDeleted" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="PurgDocEffectiveItemAmount" Type="Edm.Decimal" Precision="13" Scale="2" Nullable="false"/>
+        <Property Name="CostCenter" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="CostCenterName" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="ControllingArea" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="ProfitCenter" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="ProfitCenterName" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="WBSElementInternalID" Type="Edm.String" MaxLength="22" Nullable="false"/>
+        <Property Name="CustProjWorkPackageName" Type="Edm.String" MaxLength="63" Nullable="false"/>
+        <Property Name="CustomerProjectName" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="FunctionalArea" Type="Edm.String" MaxLength="16" Nullable="false"/>
+        <Property Name="FunctionalAreaText" Type="Edm.String" MaxLength="25" Nullable="false"/>
+        <Property Name="SalesOrder" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="SalesOrderItem" Type="Edm.String" MaxLength="6" Nullable="false"/>
+        <Property Name="StorageLocation" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="StorageLocationName" Type="Edm.String" MaxLength="16" Nullable="false"/>
+        <Property Name="GLAccount" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="GLAccountName" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="FreeTextInput" Type="Edm.String" MaxLength="85" Nullable="false"/>
+        <Property Name="DeliveryDate" Type="Edm.String" MaxLength="8" Nullable="false"/>
+        <Property Name="PerformancePeriodStartDate" Type="Edm.Date"/>
+        <Property Name="PerformancePeriodEndDate" Type="Edm.Date"/>
+        <Property Name="IncotermsClassification" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="IncotermsClassificationName" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="IncotermsTransferLocation" Type="Edm.String" MaxLength="29" Nullable="false"/>
+        <Property Name="IncotermsVersion" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="IncotermsVersionName" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="IncotermsLocation1" Type="Edm.String" MaxLength="70" Nullable="false"/>
+        <Property Name="IncotermsLocation2" Type="Edm.String" MaxLength="70" Nullable="false"/>
+        <Property Name="IsCompletelyDelivered" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="IsFinallyInvoiced" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="EditState" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="IsDraft" Type="Edm.Boolean" Nullable="false"/>
+        <Property Name="HasTwin" Type="Edm.Boolean" Nullable="false"/>
+        <Property Name="UserName" Type="Edm.String" MaxLength="12" Nullable="false"/>
+        <Property Name="LastChangeUser" Type="Edm.String" MaxLength="12" Nullable="false"/>
+        <Property Name="LastChangeDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="DeliveryAddressNumber" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="DeliveryAddressName" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="DeliveryAddressStreet" Type="Edm.String" MaxLength="62" Nullable="false"/>
+        <Property Name="DeliveryAddressHouseNumber" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="DeliveryAddressPostalCode" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="DeliveryAddressCity" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="DeliveryAddressRegion" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="DeliveryAddressRegionName" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="DeliveryAddressCountryKey" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="DeliveryAddressCountryName" Type="Edm.String" MaxLength="50" Nullable="false"/>
+        <Property Name="PurchasingOrganization" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="PurchasingGroup" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="PurchasingDocumentType" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="ServicePackage" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="OverallLimitAmount" Type="Edm.Decimal" Precision="13" Scale="2" Nullable="false"/>
+        <Property Name="OverallLimitAmountIsUnlimited" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="ExpectedOverallLimitAmount" Type="Edm.Decimal" Precision="13" Scale="2" Nullable="false"/>
+        <Property Name="UxFcMaterial" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcMaterialGroup" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcPlant" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcPurgDocItemQuantityUnit" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcPurgDocItemQuantity" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcPurgDocNetPriceAmount" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcPurchaseOrderItemNetAmount" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcPriceUnit" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcPurchaseOrderPriceUnit" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcTaxCode" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcTaxJurisdiction" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcGoodsReceiptIsExpected" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcGoodsReceiptIsNonValuated" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcInvoiceIsExpected" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcInvoiceIsGoodsReceiptBased" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcOverdelivTolrtdLmtRatioInPct" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcUnlimitedOverdeliveryIsAllowed" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcUnderdelivTolrtdLmtRatioInPct" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcPurchasingInfoRecord" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcPurgDocExternalItemCategory" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcAccountAssignmentCategory" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcCostCenter" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcProfitCenter" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcWBSElementInternalID" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcFunctionalArea" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcSalesOrder" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcSalesOrderItem" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcStorageLocation" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcGLAccount" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcDeliveryAddress" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcFreeTextInput" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcDeliveryDate" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcPerformancePeriod" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcIncotermsClassification" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcIncotermsTransferLocation" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcIncotermsVersion" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcIncotermsLocation1" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcIncotermsLocation2" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcIsCompletelyDelivered" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcIsFinallyInvoiced" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcRefPurchaseOutlineAgreement" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcRefPurchOutlineAgrmtItem" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcServicePerformer" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcProductType" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcCustomer" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcOverallLimitAmount" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcOverallLimitAmtIsUnlimited" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcExpectedOverallLimitAmount" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="UxFcPurchasingDocumentItemText" Type="Edm.Byte" Nullable="false"/>
+        <NavigationProperty Name="VHConditionTypes" Type="Collection(ZMM_PUR_PO_MAINTAIN.VHConditionTypes)"/>
+        <NavigationProperty Name="PriceConditions" Type="Collection(ZMM_PUR_PO_MAINTAIN.POPricingElements)"/>
+        <NavigationProperty Name="TwinEntity" Type="ZMM_PUR_PO_MAINTAIN.POItems"/>
+      </EntityType>
+      <EntityType Name="VHWBSElements">
+        <Key>
+          <PropertyRef Name="WBSElement"/>
+          <PropertyRef Name="PurchasingOrganization"/>
+        </Key>
+        <Property Name="WBSElement" Type="Edm.String" MaxLength="50" Nullable="false"/>
+        <Property Name="PurchasingOrganization" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="WBSElementInternalID" Type="Edm.String" MaxLength="24" Nullable="false"/>
+        <Property Name="CustomerProjectName" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="CompanyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="CustProjWorkPackageName" Type="Edm.String" MaxLength="60" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHPOCreateRefDocs">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.String" Nullable="false"/>
+        <Property Name="PurchaseOrder" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PurchaseOrderItem" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="PurchasingDocumentCategory" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="PurchasingInfoRecord" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PurchasingInfoRecordCategory" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="Material" Type="Edm.String" MaxLength="18" Nullable="false"/>
+        <Property Name="MaterialName" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="MaterialGroup" Type="Edm.String" MaxLength="9" Nullable="false"/>
+        <Property Name="MaterialGroupName" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="SupplierName" Type="Edm.String" MaxLength="35" Nullable="false"/>
+        <Property Name="SupplierAddressCountry" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="SupplierAddressCountryName" Type="Edm.String" MaxLength="50" Nullable="false"/>
+        <Property Name="SupplierAddressCity" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="PurchasingDocumentItemText" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="PurchasingDocumentItemQuantity" Type="Edm.Decimal" Precision="19" Scale="3" Nullable="false"/>
+        <Property Name="PurchaseOrderItemQuantityUnit" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="PurgDocNetPriceAmount" Type="Edm.Decimal" Precision="19" Scale="2" Nullable="false"/>
+        <Property Name="IsDeleted" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="Currency" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="PriceUnit" Type="Edm.Decimal" Precision="3" Scale="0" Nullable="false"/>
+        <Property Name="PurchaseOrderPriceUnit" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="PurchaseOrderPriceUnitName" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="PlantName" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="PurchasingOrganization" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="PurchasingOrganizationName" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="PurchasingGroup" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="PurchasingGroupName" Type="Edm.String" MaxLength="18" Nullable="false"/>
+        <Property Name="CompanyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="CompanyCodeName" Type="Edm.String" MaxLength="25" Nullable="false"/>
+        <Property Name="WBSElementInternalID" Type="Edm.String" MaxLength="8" Nullable="false"/>
+        <Property Name="CustomerProjectName" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="CostCenter" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="CostCenterName" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="ControllingArea" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="SalesOrder" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="SalesOrderItem" Type="Edm.String" MaxLength="6" Nullable="false"/>
+        <Property Name="SalesOrderCreatedByUser" Type="Edm.String" MaxLength="12" Nullable="false"/>
+        <Property Name="SalesOrderSoldToParty" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="SalesOrderSalesOrganization" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="SalesOrderDistributionChannel" Type="Edm.String" MaxLength="2" Nullable="false"/>
+        <Property Name="SalesOrderOrganizationDivision" Type="Edm.String" MaxLength="2" Nullable="false"/>
+        <Property Name="ServicePerformer" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="ServicePerformerName" Type="Edm.String" MaxLength="80" Nullable="false"/>
+        <Property Name="Cnt" Type="Edm.Int32" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHAcctAssgmtCategories">
+        <Key>
+          <PropertyRef Name="AccountAssignmentCategory"/>
+        </Key>
+        <Property Name="AccountAssignmentCategory" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="AcctAssignmentCategoryName" Type="Edm.String" MaxLength="20" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHItemCategories">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.String" Nullable="false"/>
+        <Property Name="PurchasingDocumentItemCategory" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="PurgDocItemCategoryName" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="PurgDocExternalItemCategory" Type="Edm.String" MaxLength="1" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHConditionTypes">
+        <Key>
+          <PropertyRef Name="ConditionType"/>
+          <PropertyRef Name="SuperordinateDocument"/>
+          <PropertyRef Name="SuperordinateDocumentItem"/>
+        </Key>
+        <Property Name="ConditionType" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="SuperordinateDocument" Type="Edm.String" MaxLength="32" Nullable="false"/>
+        <Property Name="SuperordinateDocumentItem" Type="Edm.String" MaxLength="70" Nullable="false"/>
+        <Property Name="ConditionTypeName" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <NavigationProperty Name="PricingElementConditionTypes" Type="ZMM_PUR_PO_MAINTAIN.POItems"/>
+      </EntityType>
+      <EntityType Name="TaxJurisdictionSearchHelps">
+        <Key>
+          <PropertyRef Name="TaxJurisdiction"/>
+        </Key>
+        <Property Name="TaxJurisdiction" Type="Edm.String" MaxLength="15" Nullable="false"/>
+        <Property Name="Country" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="Region" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="ZipCode" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="City" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="County" Type="Edm.String" MaxLength="40" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHCustomers">
+        <Key>
+          <PropertyRef Name="Customer"/>
+        </Key>
+        <Property Name="Customer" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="CustomerName" Type="Edm.String" MaxLength="80" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="POPricingElements">
+        <Key>
+          <PropertyRef Name="SuperordinateDocument"/>
+          <PropertyRef Name="SuperordinateDocumentItem"/>
+          <PropertyRef Name="PricingDocument"/>
+          <PropertyRef Name="PricingDocumentItem"/>
+          <PropertyRef Name="PricingProcedureStep"/>
+          <PropertyRef Name="PricingProcedureCounter"/>
+        </Key>
+        <Property Name="SuperordinateDocument" Type="Edm.String" MaxLength="32" Nullable="false"/>
+        <Property Name="SuperordinateDocumentItem" Type="Edm.String" MaxLength="70" Nullable="false"/>
+        <Property Name="PricingDocument" Type="Edm.String" MaxLength="32" Nullable="false"/>
+        <Property Name="PricingDocumentItem" Type="Edm.String" MaxLength="6" Nullable="false"/>
+        <Property Name="PricingProcedureStep" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="PricingProcedureCounter" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="ConditionType" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="ConditionTypeName" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="ConditionCalculationType" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="CndnCalculationTypeName" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="ConditionInactiveReason" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="ConditionInactiveReasonName" Type="Edm.String" MaxLength="60" Nullable="false"/>
+        <Property Name="ConditionIsForStatistics" Type="Edm.Boolean" Nullable="false"/>
+        <Property Name="ConditionClass" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="ConditionClassName" Type="Edm.String" MaxLength="60" Nullable="false"/>
+        <Property Name="ConditionCategory" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="ConditionCategoryName" Type="Edm.String" MaxLength="60" Nullable="false"/>
+        <Property Name="ConditionControl" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="ConditionControlName" Type="Edm.String" MaxLength="60" Nullable="false"/>
+        <Property Name="ConditionOrigin" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="ConditionOriginName" Type="Edm.String" MaxLength="60" Nullable="false"/>
+        <Property Name="ConditionIsManuallyChanged" Type="Edm.Boolean" Nullable="false"/>
+        <Property Name="PricingDate" Type="Edm.String" MaxLength="14" Nullable="false"/>
+        <Property Name="ConditionIsGroupCondition" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="TaxCode" Type="Edm.String" MaxLength="2" Nullable="false"/>
+        <Property Name="TaxCodeName" Type="Edm.String" MaxLength="50" Nullable="false"/>
+        <Property Name="ConditionBaseAmount" Type="Edm.Decimal" Precision="24" Scale="9" Nullable="false"/>
+        <Property Name="ConditionBaseQuantity" Type="Edm.Decimal" Precision="24" Scale="9" Nullable="false"/>
+        <Property Name="ConditionBaseQuantityUnit" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="ConditionBaseValue" Type="Edm.Decimal" Precision="24" Scale="9" Nullable="false"/>
+        <Property Name="ConditionBaseValueIntlUnit" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="ConditionBaseValueUnit" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="ConditionRateAmount" Type="Edm.Decimal" Precision="11" Scale="9" Nullable="false"/>
+        <Property Name="ConditionRateValueIntlUnit" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="ConditionCurrency" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="ConditionRateQuantity" Type="Edm.Decimal" Precision="11" Scale="9" Nullable="false"/>
+        <Property Name="ConditionRateQuantityUnit" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="ConditionQuantity" Type="Edm.Decimal" Precision="5" Scale="0" Nullable="false"/>
+        <Property Name="ConditionQuantityUnit" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="ConditionRateValue" Type="Edm.Decimal" Precision="11" Scale="9" Nullable="false"/>
+        <Property Name="ConditionRateValueUnit" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="ConditionAmount" Type="Edm.Decimal" Precision="13" Scale="3" Nullable="false"/>
+        <Property Name="TransactionCurrency" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="ConditionRoundingOffDiff" Type="Edm.Decimal" Precision="6" Scale="3" Nullable="false"/>
+        <Property Name="CompanyCodeCurrency" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="PriceDetnExchangeRate" Type="Edm.String" MaxLength="12" Nullable="false"/>
+        <Property Name="ExchangeRateDate" Type="Edm.DateTimeOffset" Precision="7" Nullable="false"/>
+        <Property Name="ConditionRateValue_fc" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="ConditionRateValueUnit_fc" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="ConditionCurrency_fc" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="ConditionAmount_fc" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="ConditionQuantity_fc" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="ConditionQuantityUnit_fc" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="ConditionIsDeletable" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="ConditionType_fc" Type="Edm.Byte" Nullable="false"/>
+        <Property Name="PricingScaleBasis" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="PricingScaleBasisName" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="PricingScaleType" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="PricingScaleTypeName" Type="Edm.String" MaxLength="60" Nullable="false"/>
+        <Property Name="ConditionScaleBaseAmount" Type="Edm.Decimal" Precision="16" Scale="3" Nullable="false"/>
+        <Property Name="ConditionScaleBaseCurrency" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="ConditionScaleBaseQuantity" Type="Edm.Decimal" Precision="13" Scale="3" Nullable="false"/>
+        <Property Name="ConditionScaleQuantityUnit" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="ConditionScaleBaseValue" Type="Edm.Decimal" Precision="24" Scale="9" Nullable="false"/>
+        <Property Name="CndnScaleBaseValIntlUnit" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="ConditionScaleBaseValUnit" Type="Edm.String" MaxLength="5" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHConditionRateValueUnits">
+        <Key>
+          <PropertyRef Name="ConditionCalculationType"/>
+          <PropertyRef Name="ConditionRateValueUnit"/>
+        </Key>
+        <Property Name="ConditionCalculationType" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="ConditionRateValueUnit" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="ConditionRateValueUnitName" Type="Edm.String" MaxLength="40" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="SAP__Currencies">
+        <Key>
+          <PropertyRef Name="CurrencyCode"/>
+        </Key>
+        <Property Name="CurrencyCode" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="ISOCode" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="Text" Type="Edm.String" MaxLength="15" Nullable="false"/>
+        <Property Name="DecimalPlaces" Type="Edm.Byte" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="SAP__UnitsOfMeasure">
+        <Key>
+          <PropertyRef Name="UnitCode"/>
+        </Key>
+        <Property Name="UnitCode" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="ISOCode" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="ExternalCode" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="Text" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="DecimalPlaces" Type="Edm.Int32"/>
+      </EntityType>
+      <EntityType Name="SAP__MyDocumentDescriptions">
+        <Key>
+          <PropertyRef Name="Id"/>
+        </Key>
+        <Property Name="Id" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="CreatedBy" Type="Edm.String" MaxLength="12" Nullable="false"/>
+        <Property Name="CreatedAt" Type="Edm.DateTimeOffset" Nullable="false"/>
+        <Property Name="FileName" Type="Edm.String" MaxLength="256" Nullable="false"/>
+        <Property Name="Title" Type="Edm.String" MaxLength="256" Nullable="false"/>
+        <NavigationProperty Name="Format" Type="ZMM_PUR_PO_MAINTAIN.SAP__FormatSet"/>
+        <NavigationProperty Name="TableColumns" Type="Collection(ZMM_PUR_PO_MAINTAIN.SAP__TableColumnsSet)"/>
+        <NavigationProperty Name="CoverPage" Type="Collection(ZMM_PUR_PO_MAINTAIN.SAP__CoverPageSet)"/>
+        <NavigationProperty Name="Signature" Type="ZMM_PUR_PO_MAINTAIN.SAP__SignatureSet"/>
+        <NavigationProperty Name="PDFStandard" Type="ZMM_PUR_PO_MAINTAIN.SAP__PDFStandardSet"/>
+        <NavigationProperty Name="Hierarchy" Type="ZMM_PUR_PO_MAINTAIN.SAP__HierarchySet"/>
+        <NavigationProperty Name="Header" Type="ZMM_PUR_PO_MAINTAIN.SAP__PDFHeaderSet"/>
+        <NavigationProperty Name="Footer" Type="ZMM_PUR_PO_MAINTAIN.SAP__PDFFooterSet"/>
+      </EntityType>
+      <EntityType Name="SAP__FormatSet">
+        <Key>
+          <PropertyRef Name="Id"/>
+        </Key>
+        <Property Name="Id" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="FitToPage" Type="ZMM_PUR_PO_MAINTAIN.SAP__FitToPage" Nullable="false"/>
+        <Property Name="FontSize" Type="Edm.Int32" Nullable="false"/>
+        <Property Name="Orientation" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PaperSize" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="BorderSize" Type="Edm.Int32" Nullable="false"/>
+        <Property Name="MarginSize" Type="Edm.Int32" Nullable="false"/>
+        <Property Name="FontName" Type="Edm.String" MaxLength="255" Nullable="false"/>
+        <Property Name="Padding" Type="Edm.Int32" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="SAP__PDFStandardSet">
+        <Key>
+          <PropertyRef Name="Id"/>
+        </Key>
+        <Property Name="Id" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="UsePDFAConformance" Type="Edm.Boolean" Nullable="false"/>
+        <Property Name="DoEnableAccessibility" Type="Edm.Boolean" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="SAP__TableColumnsSet">
+        <Key>
+          <PropertyRef Name="Id"/>
+          <PropertyRef Name="Name"/>
+          <PropertyRef Name="Header"/>
+        </Key>
+        <Property Name="Id" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="Name" Type="Edm.String" MaxLength="256" Nullable="false"/>
+        <Property Name="Header" Type="Edm.String" MaxLength="256" Nullable="false"/>
+        <Property Name="HorizontalAlignment" Type="Edm.String" MaxLength="10" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="SAP__CoverPageSet">
+        <Key>
+          <PropertyRef Name="Title"/>
+          <PropertyRef Name="Id"/>
+          <PropertyRef Name="Name"/>
+        </Key>
+        <Property Name="Title" Type="Edm.String" MaxLength="256" Nullable="false"/>
+        <Property Name="Id" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="Name" Type="Edm.String" MaxLength="256" Nullable="false"/>
+        <Property Name="Value" Type="Edm.String" MaxLength="256" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="SAP__SignatureSet">
+        <Key>
+          <PropertyRef Name="Id"/>
+        </Key>
+        <Property Name="Id" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="DoSign" Type="Edm.Boolean" Nullable="false"/>
+        <Property Name="Reason" Type="Edm.String" MaxLength="256" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="SAP__HierarchySet">
+        <Key>
+          <PropertyRef Name="Id"/>
+        </Key>
+        <Property Name="Id" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="DistanceFromRootElement" Type="Edm.String" MaxLength="256" Nullable="false"/>
+        <Property Name="DrillStateElement" Type="Edm.String" MaxLength="256" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="SAP__PDFHeaderSet">
+        <Key>
+          <PropertyRef Name="Id"/>
+        </Key>
+        <Property Name="Id" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="Right" Type="ZMM_PUR_PO_MAINTAIN.SAP__HeaderFooterField" Nullable="false"/>
+        <Property Name="Left" Type="ZMM_PUR_PO_MAINTAIN.SAP__HeaderFooterField" Nullable="false"/>
+        <Property Name="Center" Type="ZMM_PUR_PO_MAINTAIN.SAP__HeaderFooterField" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="SAP__PDFFooterSet">
+        <Key>
+          <PropertyRef Name="Id"/>
+        </Key>
+        <Property Name="Id" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="Right" Type="ZMM_PUR_PO_MAINTAIN.SAP__HeaderFooterField" Nullable="false"/>
+        <Property Name="Left" Type="ZMM_PUR_PO_MAINTAIN.SAP__HeaderFooterField" Nullable="false"/>
+        <Property Name="Center" Type="ZMM_PUR_PO_MAINTAIN.SAP__HeaderFooterField" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="SAP__ValueHelpSet">
+        <Key>
+          <PropertyRef Name="VALUEHELP"/>
+        </Key>
+        <Property Name="VALUEHELP" Type="Edm.String" Nullable="false"/>
+        <Property Name="FIELD_VALUE" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="DESCRIPTION" Type="Edm.String"/>
+      </EntityType>
+      <ComplexType Name="SAP__FitToPage">
+        <Property Name="ErrorRecoveryBehavior" Type="Edm.String" MaxLength="8" Nullable="false"/>
+        <Property Name="IsEnabled" Type="Edm.Boolean" Nullable="false"/>
+        <Property Name="MinimumFontSize" Type="Edm.Int32" Nullable="false"/>
+      </ComplexType>
+      <ComplexType Name="SAP__HeaderFooterField">
+        <Property Name="Type" Type="Edm.String" MaxLength="256" Nullable="false"/>
+      </ComplexType>
+      <Action Name="Edit" IsBound="false">
+        <Parameter Name="Id" Type="Edm.String"/>
+        <ReturnType Type="ZMM_PUR_PO_MAINTAIN.POHeaders"/>
+      </Action>
+      <Action Name="Copy" IsBound="false">
+        <Parameter Name="Id" Type="Edm.String"/>
+        <ReturnType Type="ZMM_PUR_PO_MAINTAIN.POHeaders"/>
+      </Action>
+      <Action Name="Prepare" IsBound="false">
+        <Parameter Name="Id" Type="Edm.String"/>
+        <ReturnType Type="ZMM_PUR_PO_MAINTAIN.POHeaders"/>
+      </Action>
+      <Action Name="POCreateItem" IsBound="false">
+        <Parameter Name="Key" Type="Edm.String"/>
+        <ReturnType Type="ZMM_PUR_PO_MAINTAIN.POItems"/>
+      </Action>
+      <Action Name="POEdit" IsBound="false">
+        <Parameter Name="PurchaseOrder" Type="Edm.String" MaxLength="10"/>
+        <ReturnType Type="ZMM_PUR_PO_MAINTAIN.POHeaders"/>
+      </Action>
+      <Action Name="POActivate" IsBound="false">
+        <Parameter Name="Key" Type="Edm.String"/>
+        <ReturnType Type="ZMM_PUR_PO_MAINTAIN.POHeaders"/>
+      </Action>
+      <Action Name="POClear" IsBound="false">
+        <Parameter Name="Key" Type="Edm.String"/>
+        <ReturnType Type="ZMM_PUR_PO_MAINTAIN.POHeaders"/>
+      </Action>
+      <Action Name="PODelete" IsBound="false">
+        <Parameter Name="Key" Type="Edm.String"/>
+        <ReturnType Type="ZMM_PUR_PO_MAINTAIN.POHeaders"/>
+      </Action>
+      <Action Name="POCreate" IsBound="false">
+        <ReturnType Type="ZMM_PUR_PO_MAINTAIN.POHeaders"/>
+      </Action>
+      <Action Name="POPrepare" IsBound="false">
+        <Parameter Name="Key" Type="Edm.String"/>
+        <ReturnType Type="ZMM_PUR_PO_MAINTAIN.POHeaders"/>
+      </Action>
+      <Action Name="POCreateWithRefInit" IsBound="false">
+        <ReturnType Type="ZMM_PUR_PO_MAINTAIN.POHeaders"/>
+      </Action>
+      <Action Name="PODeleteItem" IsBound="false">
+        <Parameter Name="Key" Type="Edm.String"/>
+        <ReturnType Type="ZMM_PUR_PO_MAINTAIN.POItems"/>
+      </Action>
+      <Action Name="POCreateInitCheck" IsBound="false">
+        <ReturnType Type="ZMM_PUR_PO_MAINTAIN.POHeaders"/>
+      </Action>
+      <Action Name="POUndoDeleteItem" IsBound="false">
+        <Parameter Name="Key" Type="Edm.String"/>
+        <ReturnType Type="ZMM_PUR_PO_MAINTAIN.POItems"/>
+      </Action>
+      <Action Name="POEditInitCheck" IsBound="false">
+        <Parameter Name="PurchaseOrder" Type="Edm.String" MaxLength="10"/>
+        <ReturnType Type="ZMM_PUR_PO_MAINTAIN.POHeaders"/>
+      </Action>
+      <Action Name="POCopy" IsBound="false">
+        <Parameter Name="PurchaseOrder" Type="Edm.String" MaxLength="10"/>
+        <ReturnType Type="ZMM_PUR_PO_MAINTAIN.POHeaders"/>
+      </Action>
+      <Action Name="Activate" IsBound="false">
+        <Parameter Name="Id" Type="Edm.String"/>
+        <ReturnType Type="ZMM_PUR_PO_MAINTAIN.POHeaders"/>
+      </Action>
+      <Action Name="POCreateWithRefCopyDoc" IsBound="false">
+        <Parameter Name="PurchaseOrder" Type="Edm.String" MaxLength="10"/>
+        <Parameter Name="PurchaseOrderItem" Type="Edm.String" MaxLength="5"/>
+        <Parameter Name="PurchasingInfoRecord" Type="Edm.String" MaxLength="10"/>
+        <Parameter Name="PurchasingOrganization" Type="Edm.String" MaxLength="4"/>
+        <Parameter Name="PurchasingInfoRecordCategory" Type="Edm.String" MaxLength="1"/>
+        <Parameter Name="Plant" Type="Edm.String" MaxLength="4"/>
+        <Parameter Name="Key" Type="Edm.String"/>
+        <ReturnType Type="ZMM_PUR_PO_MAINTAIN.POHeaders"/>
+      </Action>
+      <Action Name="POFeatureCheck" IsBound="false">
+        <Parameter Name="Id" Type="Edm.String"/>
+        <ReturnType Type="ZMM_PUR_PO_MAINTAIN.POHeaders"/>
+      </Action>
+      <Annotations Target="ZMM_PUR_PO_MAINTAIN.SAP__MyDocumentDescriptions/Id">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZMM_PUR_PO_MAINTAIN.SAP__FormatSet/Id">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZMM_PUR_PO_MAINTAIN.SAP__PDFStandardSet/Id">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZMM_PUR_PO_MAINTAIN.SAP__TableColumnsSet/Id">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZMM_PUR_PO_MAINTAIN.SAP__CoverPageSet/Id">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZMM_PUR_PO_MAINTAIN.SAP__SignatureSet/Id">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZMM_PUR_PO_MAINTAIN.SAP__HierarchySet/Id">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZMM_PUR_PO_MAINTAIN.SAP__PDFHeaderSet/Id">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZMM_PUR_PO_MAINTAIN.SAP__PDFFooterSet/Id">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

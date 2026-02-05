@@ -1,0 +1,20 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m">
+    <VBox
+        core:require="{ handler: 'com/apollo/asn/asn/ext/fragment/CreateAsnItemStatus'}"
+        width="100%"
+    >
+
+                                
+                            <ObjectStatus
+                                 text="{path: 'Asnstatus', formatter: 'handler.pendingValue'}"
+                                inverted="true"
+                                active="true"
+                                state="{path: 'Asnstatus', formatter: 'handler.statusToState'}"
+                                reactiveAreaMode="Overlay"
+                            />
+                      
+
+        <!-- <Text text="he"></Text> -->
+    </VBox>
+	<!-- <Button core:require="{ handler: 'com/apollo/asn/asn/ext/fragment/CreateAsnItemStatus'}" text="Sample Text" press="handler.onPress" /> -->
+</core:FragmentDefinition>

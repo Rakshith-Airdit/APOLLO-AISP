@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+    <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+    <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+  </edmx:Reference>
+  <edmx:DataServices>
+    <Schema Namespace="ZAPI_SERVICE_ENTRY_SHEET_SRV" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <Annotation Term="Core.Links">
+        <Collection>
+          <Record>
+            <PropertyValue Property="rel" String="author"/>
+            <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+          </Record>
+        </Collection>
+      </Annotation>
+      <EntityContainer Name="EntityContainer">
+        <EntitySet Name="A_ServiceEntrySheet" EntityType="ZAPI_SERVICE_ENTRY_SHEET_SRV.A_ServiceEntrySheet">
+          <NavigationPropertyBinding Path="to_ServiceEntrySheetItem" Target="A_ServiceEntrySheetItem"/>
+        </EntitySet>
+        <EntitySet Name="A_ServiceEntrySheetItem" EntityType="ZAPI_SERVICE_ENTRY_SHEET_SRV.A_ServiceEntrySheetItem">
+          <NavigationPropertyBinding Path="to_AccountAssignment" Target="A_SrvcEntrShtAcctAssignment"/>
+        </EntitySet>
+        <EntitySet Name="A_SrvcEntrShtAcctAssignment" EntityType="ZAPI_SERVICE_ENTRY_SHEET_SRV.A_SrvcEntrShtAcctAssignment"/>
+        <ActionImport Name="SubmitForApproval" Action="ZAPI_SERVICE_ENTRY_SHEET_SRV.SubmitForApproval"/>
+        <ActionImport Name="RevokeApproval" Action="ZAPI_SERVICE_ENTRY_SHEET_SRV.RevokeApproval"/>
+        <ActionImport Name="WithdrawFromApproval" Action="ZAPI_SERVICE_ENTRY_SHEET_SRV.WithdrawFromApproval"/>
+      </EntityContainer>
+      <EntityType Name="A_ServiceEntrySheet">
+        <Key>
+          <PropertyRef Name="ServiceEntrySheet"/>
+        </Key>
+        <Property Name="ServiceEntrySheet" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="ApprovalDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="ApprovalStatus" Type="Edm.String" MaxLength="2"/>
+        <Property Name="SESWorkflowStatus" Type="Edm.String" MaxLength="2"/>
+        <Property Name="CreatedByUser" Type="Edm.String" MaxLength="12"/>
+        <Property Name="CreationDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="PurchasingOrganization" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PurchasingGroup" Type="Edm.String" MaxLength="3"/>
+        <Property Name="IsEndOfPurposeBlocked" Type="Edm.String" MaxLength="1"/>
+        <Property Name="Currency" Type="Edm.String" MaxLength="5"/>
+        <Property Name="IsDeleted" Type="Edm.String" MaxLength="1"/>
+        <Property Name="LastChangeDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="LastChangedByUser" Type="Edm.String" MaxLength="12"/>
+        <Property Name="MaterialDocument" Type="Edm.String" MaxLength="10"/>
+        <Property Name="MaterialDocumentYear" Type="Edm.String" MaxLength="4"/>
+        <Property Name="OriginObjectType" Type="Edm.String" MaxLength="2"/>
+        <Property Name="PurchaseOrder" Type="Edm.String" MaxLength="10"/>
+        <Property Name="ResponsiblePerson" Type="Edm.String" MaxLength="8"/>
+        <Property Name="ServiceEntrySheetName" Type="Edm.String" MaxLength="40"/>
+        <Property Name="ServiceEntrySheetUUID" Type="Edm.Guid"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10"/>
+        <Property Name="PurgDocExternalSystem" Type="Edm.String" MaxLength="60"/>
+        <Property Name="PurgDocExternalReference" Type="Edm.String" MaxLength="70"/>
+        <Property Name="ExternalRevisionDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="PostingDate" Type="Edm.Date"/>
+        <NavigationProperty Name="to_ServiceEntrySheetItem" Type="Collection(ZAPI_SERVICE_ENTRY_SHEET_SRV.A_ServiceEntrySheetItem)"/>
+      </EntityType>
+      <EntityType Name="A_ServiceEntrySheetItem">
+        <Key>
+          <PropertyRef Name="ServiceEntrySheet"/>
+          <PropertyRef Name="ServiceEntrySheetItem"/>
+        </Key>
+        <Property Name="ServiceEntrySheet" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="ServiceEntrySheetItem" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="AccountAssignmentCategory" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ConfirmedQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="CreatedByUser" Type="Edm.String" MaxLength="12"/>
+        <Property Name="CreationDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="PurchasingOrganization" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PurchasingGroup" Type="Edm.String" MaxLength="3"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4"/>
+        <Property Name="Currency" Type="Edm.String" MaxLength="5"/>
+        <Property Name="IsDeleted" Type="Edm.String" MaxLength="1"/>
+        <Property Name="LastChangeDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="LastChangedByUser" Type="Edm.String" MaxLength="12"/>
+        <Property Name="SESItemMaterialGroupIsInitial" Type="Edm.Boolean"/>
+        <Property Name="MaterialGroup" Type="Edm.String" MaxLength="9"/>
+        <Property Name="MultipleAcctAssgmtDistribution" Type="Edm.String" MaxLength="1"/>
+        <Property Name="NetAmount" Type="Edm.Decimal" Precision="14" Scale="3"/>
+        <Property Name="NetPriceAmount" Type="Edm.Decimal" Precision="14" Scale="3"/>
+        <Property Name="OriginObject" Type="Edm.String" MaxLength="12"/>
+        <Property Name="PurchaseOrder" Type="Edm.String" MaxLength="10"/>
+        <Property Name="PurchaseOrderItem" Type="Edm.String" MaxLength="5"/>
+        <Property Name="PurchaseContract" Type="Edm.String" MaxLength="10"/>
+        <Property Name="PurchaseContractItem" Type="Edm.String" MaxLength="5"/>
+        <Property Name="QuantityUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="Service" Type="Edm.String" MaxLength="40"/>
+        <Property Name="ServiceEntrySheetItemDesc" Type="Edm.String" MaxLength="40"/>
+        <Property Name="ServiceEntrySheetItemUUID" Type="Edm.Guid"/>
+        <Property Name="ServiceEntrySheetUUID" Type="Edm.Guid"/>
+        <Property Name="ServicePerformanceDate" Type="Edm.Date"/>
+        <Property Name="ServicePerformanceEndDate" Type="Edm.Date"/>
+        <Property Name="ServicePerformer" Type="Edm.String" MaxLength="10"/>
+        <Property Name="WorkItem" Type="Edm.String" MaxLength="10"/>
+        <Property Name="PurgDocItemExternalReference" Type="Edm.String" MaxLength="70"/>
+        <Property Name="SESItemIsFinalEntry" Type="Edm.Boolean"/>
+        <Property Name="SESItemTaxCodeIsInitial" Type="Edm.Boolean"/>
+        <Property Name="TaxCode" Type="Edm.String" MaxLength="2"/>
+        <Property Name="SESItemTaxCountryCodeIsInitial" Type="Edm.Boolean"/>
+        <Property Name="TaxCountry" Type="Edm.String" MaxLength="3"/>
+        <Property Name="SESItmTaxJurisdictionIsInitial" Type="Edm.Boolean"/>
+        <Property Name="TaxJurisdiction" Type="Edm.String" MaxLength="15"/>
+        <NavigationProperty Name="to_AccountAssignment" Type="Collection(ZAPI_SERVICE_ENTRY_SHEET_SRV.A_SrvcEntrShtAcctAssignment)"/>
+      </EntityType>
+      <EntityType Name="A_SrvcEntrShtAcctAssignment">
+        <Key>
+          <PropertyRef Name="ServiceEntrySheet"/>
+          <PropertyRef Name="ServiceEntrySheetItem"/>
+          <PropertyRef Name="AccountAssignment"/>
+        </Key>
+        <Property Name="ServiceEntrySheet" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="ServiceEntrySheetItem" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="AccountAssignment" Type="Edm.String" MaxLength="2" Nullable="false"/>
+        <Property Name="AccountAssignmentUUID" Type="Edm.Guid"/>
+        <Property Name="PurchasingOrganization" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PurchasingGroup" Type="Edm.String" MaxLength="3"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4"/>
+        <Property Name="BusinessArea" Type="Edm.String" MaxLength="4"/>
+        <Property Name="CommitmentItem" Type="Edm.String" MaxLength="24"/>
+        <Property Name="ControllingArea" Type="Edm.String" MaxLength="4"/>
+        <Property Name="CostCenter" Type="Edm.String" MaxLength="10"/>
+        <Property Name="CostObject" Type="Edm.String" MaxLength="12"/>
+        <Property Name="CreatedByUser" Type="Edm.String" MaxLength="12"/>
+        <Property Name="CreationDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="EarmarkedFundsDocument" Type="Edm.String" MaxLength="10"/>
+        <Property Name="FixedAsset" Type="Edm.String" MaxLength="4"/>
+        <Property Name="FunctionalArea" Type="Edm.String" MaxLength="16"/>
+        <Property Name="Fund" Type="Edm.String" MaxLength="10"/>
+        <Property Name="FundsCenter" Type="Edm.String" MaxLength="16"/>
+        <Property Name="GLAccount" Type="Edm.String" MaxLength="10"/>
+        <Property Name="IsDeleted" Type="Edm.Boolean"/>
+        <Property Name="LastChangeDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="LastChangedByUser" Type="Edm.String" MaxLength="12"/>
+        <Property Name="MasterFixedAsset" Type="Edm.String" MaxLength="12"/>
+        <Property Name="MultipleAcctAssgmtDistrPercent" Type="Edm.Decimal" Precision="3" Scale="1"/>
+        <Property Name="NetworkActivityInternalID" Type="Edm.String" MaxLength="8"/>
+        <Property Name="OrderID" Type="Edm.String" MaxLength="12"/>
+        <Property Name="PartnerAccountNumber" Type="Edm.String" MaxLength="10"/>
+        <Property Name="ProfitCenter" Type="Edm.String" MaxLength="10"/>
+        <Property Name="ProfitabilitySegment" Type="Edm.String" MaxLength="10"/>
+        <Property Name="ProjectNetwork" Type="Edm.String" MaxLength="12"/>
+        <Property Name="ProjectNetworkInternalID" Type="Edm.String" MaxLength="10"/>
+        <Property Name="Quantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="QuantityUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="RealEstateObject" Type="Edm.String" MaxLength="40"/>
+        <Property Name="RefDocAccountAssignment" Type="Edm.String" MaxLength="2"/>
+        <Property Name="SalesOrder" Type="Edm.String" MaxLength="10"/>
+        <Property Name="SalesOrderItem" Type="Edm.String" MaxLength="6"/>
+        <Property Name="SalesOrderScheduleLine" Type="Edm.String" MaxLength="4"/>
+        <Property Name="ServiceEntrySheetItemUUID" Type="Edm.Guid"/>
+        <Property Name="ServiceEntrySheetUUID" Type="Edm.Guid"/>
+        <Property Name="WBSElementInternalID" Type="Edm.String" MaxLength="8"/>
+        <Property Name="WBSElement" Type="Edm.String" MaxLength="24"/>
+        <Property Name="ServiceDocumentType" Type="Edm.String" MaxLength="4"/>
+        <Property Name="ServiceDocument" Type="Edm.String" MaxLength="10"/>
+        <Property Name="ServiceDocumentItem" Type="Edm.String" MaxLength="6"/>
+        <Property Name="Currency" Type="Edm.String" MaxLength="5"/>
+        <Property Name="NetAmount" Type="Edm.Decimal" Precision="14" Scale="3"/>
+      </EntityType>
+      <ComplexType Name="ChangeStatusExportParameters">
+        <Property Name="Approvalstatus" Type="Edm.String" MaxLength="2" Nullable="false"/>
+      </ComplexType>
+      <Action Name="SubmitForApproval" IsBound="false">
+        <Parameter Name="ServiceEntrySheet" Type="Edm.String" MaxLength="10"/>
+        <ReturnType Type="ZAPI_SERVICE_ENTRY_SHEET_SRV.ChangeStatusExportParameters"/>
+      </Action>
+      <Action Name="RevokeApproval" IsBound="false">
+        <Parameter Name="ServiceEntrySheet" Type="Edm.String" MaxLength="10"/>
+        <Parameter Name="PostingDate" Type="Edm.String" MaxLength="8"/>
+        <ReturnType Type="ZAPI_SERVICE_ENTRY_SHEET_SRV.ChangeStatusExportParameters"/>
+      </Action>
+      <Action Name="WithdrawFromApproval" IsBound="false">
+        <Parameter Name="ServiceEntrySheet" Type="Edm.String" MaxLength="10"/>
+        <ReturnType Type="ZAPI_SERVICE_ENTRY_SHEET_SRV.ChangeStatusExportParameters"/>
+      </Action>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

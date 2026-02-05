@@ -1,0 +1,362 @@
+@server=http://localhost:4004
+@username=alice
+@password=
+
+
+### A_ServiceEntrySheet
+# @name A_ServiceEntrySheet_GET
+GET {{server}}/odata/v4/zapi-service-entry-sheet-srv/A_ServiceEntrySheet
+Authorization: Basic {{username}}:{{password}}
+
+
+### A_ServiceEntrySheet
+# @name A_ServiceEntrySheet_POST
+POST {{server}}/odata/v4/zapi-service-entry-sheet-srv/A_ServiceEntrySheet
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ServiceEntrySheet": "t-23858272",
+  "ApprovalDateTime": "2023-11-04T00:00:00.000Z",
+  "ApprovalStatus": "72",
+  "SESWorkflowStatus": "72",
+  "CreatedByUser": "ser-23858272",
+  "CreationDateTime": "2003-03-14T00:00:00.000Z",
+  "PurchasingOrganization": "8272",
+  "PurchasingGroup": "272",
+  "IsEndOfPurposeBlocked": "2",
+  "Currency": "58272",
+  "IsDeleted": "2",
+  "LastChangeDateTime": "2003-11-19T00:00:00.000Z",
+  "LastChangedByUser": "ser-23858272",
+  "MaterialDocument": "t-23858272",
+  "MaterialDocumentYear": "8272",
+  "OriginObjectType": "72",
+  "PurchaseOrder": "r-23858272",
+  "ResponsiblePerson": "23858272",
+  "ServiceEntrySheetName": "ServiceEntrySheetName-23858272",
+  "ServiceEntrySheetUUID": "23858272-d283-4349-aed3-4561db3f0f66",
+  "Supplier": "r-23858272",
+  "PurgDocExternalSystem": "PurgDocExternalSystem-23858272",
+  "PurgDocExternalReference": "PurgDocExternalReference-23858272",
+  "ExternalRevisionDateTime": "2016-05-30T00:00:00.000Z",
+  "PostingDate": "2023-11-12"
+}
+
+
+### A_ServiceEntrySheet
+# @name A_ServiceEntrySheet_PATCH
+PATCH {{server}}/odata/v4/zapi-service-entry-sheet-srv/A_ServiceEntrySheet/t-23858272
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ServiceEntrySheet": "t-23858272",
+  "ApprovalDateTime": "2023-11-04T00:00:00.000Z",
+  "ApprovalStatus": "72",
+  "SESWorkflowStatus": "72",
+  "CreatedByUser": "ser-23858272",
+  "CreationDateTime": "2003-03-14T00:00:00.000Z",
+  "PurchasingOrganization": "8272",
+  "PurchasingGroup": "272",
+  "IsEndOfPurposeBlocked": "2",
+  "Currency": "58272",
+  "IsDeleted": "2",
+  "LastChangeDateTime": "2003-11-19T00:00:00.000Z",
+  "LastChangedByUser": "ser-23858272",
+  "MaterialDocument": "t-23858272",
+  "MaterialDocumentYear": "8272",
+  "OriginObjectType": "72",
+  "PurchaseOrder": "r-23858272",
+  "ResponsiblePerson": "23858272",
+  "ServiceEntrySheetName": "ServiceEntrySheetName-23858272",
+  "ServiceEntrySheetUUID": "23858272-d283-4349-aed3-4561db3f0f66",
+  "Supplier": "r-23858272",
+  "PurgDocExternalSystem": "PurgDocExternalSystem-23858272",
+  "PurgDocExternalReference": "PurgDocExternalReference-23858272",
+  "ExternalRevisionDateTime": "2016-05-30T00:00:00.000Z",
+  "PostingDate": "2023-11-12"
+}
+
+
+### A_ServiceEntrySheet
+# @name A_ServiceEntrySheet_DELETE
+DELETE {{server}}/odata/v4/zapi-service-entry-sheet-srv/A_ServiceEntrySheet/t-23858272
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### A_ServiceEntrySheetItem
+# @name A_ServiceEntrySheetItem_GET
+GET {{server}}/odata/v4/zapi-service-entry-sheet-srv/A_ServiceEntrySheetItem
+Authorization: Basic {{username}}:{{password}}
+
+
+### A_ServiceEntrySheetItem
+# @name A_ServiceEntrySheetItem_POST
+POST {{server}}/odata/v4/zapi-service-entry-sheet-srv/A_ServiceEntrySheetItem
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ServiceEntrySheet": "m-23640954",
+  "ServiceEntrySheetItem": "40954",
+  "AccountAssignmentCategory": "4",
+  "ConfirmedQuantity": 9760365918.008,
+  "CreatedByUser": "ser-23640954",
+  "CreationDateTime": "2014-01-30T00:00:00.000Z",
+  "PurchasingOrganization": "0954",
+  "PurchasingGroup": "954",
+  "Plant": "0954",
+  "Currency": "40954",
+  "IsDeleted": "4",
+  "LastChangeDateTime": "2002-02-25T00:00:00.000Z",
+  "LastChangedByUser": "ser-23640954",
+  "SESItemMaterialGroupIsInitial": true,
+  "MaterialGroup": "-23640954",
+  "MultipleAcctAssgmtDistribution": "4",
+  "NetAmount": 78415069915.539,
+  "NetPriceAmount": 81305406555.89,
+  "OriginObject": "ect-23640954",
+  "PurchaseOrder": "r-23640954",
+  "PurchaseOrderItem": "40954",
+  "PurchaseContract": "t-23640954",
+  "PurchaseContractItem": "40954",
+  "QuantityUnit": "954",
+  "Service": "Service-23640954",
+  "ServiceEntrySheetItemDesc": "ServiceEntrySheetItemDesc-23640954",
+  "ServiceEntrySheetItemUUID": "23640954-613f-431e-8a58-9c661f22fe78",
+  "ServiceEntrySheetUUID": "23640954-3315-4997-a6cf-26b6158c966d",
+  "ServicePerformanceDate": "2010-06-29",
+  "ServicePerformanceEndDate": "2000-02-01",
+  "ServicePerformer": "r-23640954",
+  "WorkItem": "m-23640954",
+  "PurgDocItemExternalReference": "PurgDocItemExternalReference-23640954",
+  "SESItemIsFinalEntry": true,
+  "SESItemTaxCodeIsInitial": true,
+  "TaxCode": "54",
+  "SESItemTaxCountryCodeIsInitial": true,
+  "TaxCountry": "954",
+  "SESItmTaxJurisdictionIsInitial": true,
+  "TaxJurisdiction": "iction-23640954"
+}
+
+
+### A_ServiceEntrySheetItem
+# @name A_ServiceEntrySheetItem_PATCH
+PATCH {{server}}/odata/v4/zapi-service-entry-sheet-srv/A_ServiceEntrySheetItem(ServiceEntrySheet='m-23640954',ServiceEntrySheetItem='40954')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ServiceEntrySheet": "m-23640954",
+  "ServiceEntrySheetItem": "40954",
+  "AccountAssignmentCategory": "4",
+  "ConfirmedQuantity": 9760365918.008,
+  "CreatedByUser": "ser-23640954",
+  "CreationDateTime": "2014-01-30T00:00:00.000Z",
+  "PurchasingOrganization": "0954",
+  "PurchasingGroup": "954",
+  "Plant": "0954",
+  "Currency": "40954",
+  "IsDeleted": "4",
+  "LastChangeDateTime": "2002-02-25T00:00:00.000Z",
+  "LastChangedByUser": "ser-23640954",
+  "SESItemMaterialGroupIsInitial": true,
+  "MaterialGroup": "-23640954",
+  "MultipleAcctAssgmtDistribution": "4",
+  "NetAmount": 78415069915.539,
+  "NetPriceAmount": 81305406555.89,
+  "OriginObject": "ect-23640954",
+  "PurchaseOrder": "r-23640954",
+  "PurchaseOrderItem": "40954",
+  "PurchaseContract": "t-23640954",
+  "PurchaseContractItem": "40954",
+  "QuantityUnit": "954",
+  "Service": "Service-23640954",
+  "ServiceEntrySheetItemDesc": "ServiceEntrySheetItemDesc-23640954",
+  "ServiceEntrySheetItemUUID": "23640954-613f-431e-8a58-9c661f22fe78",
+  "ServiceEntrySheetUUID": "23640954-3315-4997-a6cf-26b6158c966d",
+  "ServicePerformanceDate": "2010-06-29",
+  "ServicePerformanceEndDate": "2000-02-01",
+  "ServicePerformer": "r-23640954",
+  "WorkItem": "m-23640954",
+  "PurgDocItemExternalReference": "PurgDocItemExternalReference-23640954",
+  "SESItemIsFinalEntry": true,
+  "SESItemTaxCodeIsInitial": true,
+  "TaxCode": "54",
+  "SESItemTaxCountryCodeIsInitial": true,
+  "TaxCountry": "954",
+  "SESItmTaxJurisdictionIsInitial": true,
+  "TaxJurisdiction": "iction-23640954"
+}
+
+
+### A_ServiceEntrySheetItem
+# @name A_ServiceEntrySheetItem_DELETE
+DELETE {{server}}/odata/v4/zapi-service-entry-sheet-srv/A_ServiceEntrySheetItem(ServiceEntrySheet='m-23640954',ServiceEntrySheetItem='40954')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### A_SrvcEntrShtAcctAssignment
+# @name A_SrvcEntrShtAcctAssignment_GET
+GET {{server}}/odata/v4/zapi-service-entry-sheet-srv/A_SrvcEntrShtAcctAssignment
+Authorization: Basic {{username}}:{{password}}
+
+
+### A_SrvcEntrShtAcctAssignment
+# @name A_SrvcEntrShtAcctAssignment_POST
+POST {{server}}/odata/v4/zapi-service-entry-sheet-srv/A_SrvcEntrShtAcctAssignment
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ServiceEntrySheet": "t-28478588",
+  "ServiceEntrySheetItem": "78588",
+  "AccountAssignment": "88",
+  "AccountAssignmentUUID": "28478588-839d-46a5-9590-ebbd4e1656d3",
+  "PurchasingOrganization": "8588",
+  "PurchasingGroup": "588",
+  "Plant": "8588",
+  "BusinessArea": "8588",
+  "CommitmentItem": "CommitmentItem-28478588",
+  "ControllingArea": "8588",
+  "CostCenter": "r-28478588",
+  "CostObject": "ect-28478588",
+  "CreatedByUser": "ser-28478588",
+  "CreationDateTime": "2002-10-14T00:00:00.000Z",
+  "EarmarkedFundsDocument": "t-28478588",
+  "FixedAsset": "8588",
+  "FunctionalArea": "nalArea-28478588",
+  "Fund": "d-28478588",
+  "FundsCenter": "sCenter-28478588",
+  "GLAccount": "t-28478588",
+  "IsDeleted": true,
+  "LastChangeDateTime": "2012-09-02T00:00:00.000Z",
+  "LastChangedByUser": "ser-28478588",
+  "MasterFixedAsset": "set-28478588",
+  "MultipleAcctAssgmtDistrPercent": 61.6,
+  "NetworkActivityInternalID": "28478588",
+  "OrderID": "rID-28478588",
+  "PartnerAccountNumber": "r-28478588",
+  "ProfitCenter": "r-28478588",
+  "ProfitabilitySegment": "t-28478588",
+  "ProjectNetwork": "ork-28478588",
+  "ProjectNetworkInternalID": "D-28478588",
+  "Quantity": 6647646814.729,
+  "QuantityUnit": "588",
+  "RealEstateObject": "RealEstateObject-28478588",
+  "RefDocAccountAssignment": "88",
+  "SalesOrder": "r-28478588",
+  "SalesOrderItem": "478588",
+  "SalesOrderScheduleLine": "8588",
+  "ServiceEntrySheetItemUUID": "28478588-bc5b-42df-957c-c081ce0e30be",
+  "ServiceEntrySheetUUID": "28478588-3b1b-47ec-babe-b3c2e6709f22",
+  "WBSElementInternalID": "28478588",
+  "WBSElement": "WBSElement-28478588",
+  "ServiceDocumentType": "8588",
+  "ServiceDocument": "t-28478588",
+  "ServiceDocumentItem": "478588",
+  "Currency": "78588",
+  "NetAmount": 21614695087.928
+}
+
+
+### A_SrvcEntrShtAcctAssignment
+# @name A_SrvcEntrShtAcctAssignment_PATCH
+PATCH {{server}}/odata/v4/zapi-service-entry-sheet-srv/A_SrvcEntrShtAcctAssignment(ServiceEntrySheet='t-28478588',ServiceEntrySheetItem='78588',AccountAssignment='88')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ServiceEntrySheet": "t-28478588",
+  "ServiceEntrySheetItem": "78588",
+  "AccountAssignment": "88",
+  "AccountAssignmentUUID": "28478588-839d-46a5-9590-ebbd4e1656d3",
+  "PurchasingOrganization": "8588",
+  "PurchasingGroup": "588",
+  "Plant": "8588",
+  "BusinessArea": "8588",
+  "CommitmentItem": "CommitmentItem-28478588",
+  "ControllingArea": "8588",
+  "CostCenter": "r-28478588",
+  "CostObject": "ect-28478588",
+  "CreatedByUser": "ser-28478588",
+  "CreationDateTime": "2002-10-14T00:00:00.000Z",
+  "EarmarkedFundsDocument": "t-28478588",
+  "FixedAsset": "8588",
+  "FunctionalArea": "nalArea-28478588",
+  "Fund": "d-28478588",
+  "FundsCenter": "sCenter-28478588",
+  "GLAccount": "t-28478588",
+  "IsDeleted": true,
+  "LastChangeDateTime": "2012-09-02T00:00:00.000Z",
+  "LastChangedByUser": "ser-28478588",
+  "MasterFixedAsset": "set-28478588",
+  "MultipleAcctAssgmtDistrPercent": 61.6,
+  "NetworkActivityInternalID": "28478588",
+  "OrderID": "rID-28478588",
+  "PartnerAccountNumber": "r-28478588",
+  "ProfitCenter": "r-28478588",
+  "ProfitabilitySegment": "t-28478588",
+  "ProjectNetwork": "ork-28478588",
+  "ProjectNetworkInternalID": "D-28478588",
+  "Quantity": 6647646814.729,
+  "QuantityUnit": "588",
+  "RealEstateObject": "RealEstateObject-28478588",
+  "RefDocAccountAssignment": "88",
+  "SalesOrder": "r-28478588",
+  "SalesOrderItem": "478588",
+  "SalesOrderScheduleLine": "8588",
+  "ServiceEntrySheetItemUUID": "28478588-bc5b-42df-957c-c081ce0e30be",
+  "ServiceEntrySheetUUID": "28478588-3b1b-47ec-babe-b3c2e6709f22",
+  "WBSElementInternalID": "28478588",
+  "WBSElement": "WBSElement-28478588",
+  "ServiceDocumentType": "8588",
+  "ServiceDocument": "t-28478588",
+  "ServiceDocumentItem": "478588",
+  "Currency": "78588",
+  "NetAmount": 21614695087.928
+}
+
+
+### A_SrvcEntrShtAcctAssignment
+# @name A_SrvcEntrShtAcctAssignment_DELETE
+DELETE {{server}}/odata/v4/zapi-service-entry-sheet-srv/A_SrvcEntrShtAcctAssignment(ServiceEntrySheet='t-28478588',ServiceEntrySheetItem='78588',AccountAssignment='88')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SubmitForApproval
+# @name SubmitForApproval_POST
+POST {{server}}/odata/v4/zapi-service-entry-sheet-srv/SubmitForApproval
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ServiceEntrySheet": "et-6122245"
+}
+
+
+### RevokeApproval
+# @name RevokeApproval_POST
+POST {{server}}/odata/v4/zapi-service-entry-sheet-srv/RevokeApproval
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ServiceEntrySheet": "t-21665112",
+  "PostingDate": "21665112"
+}
+
+
+### WithdrawFromApproval
+# @name WithdrawFromApproval_POST
+POST {{server}}/odata/v4/zapi-service-entry-sheet-srv/WithdrawFromApproval
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ServiceEntrySheet": "et-7027408"
+}

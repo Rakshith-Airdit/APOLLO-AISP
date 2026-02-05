@@ -1,0 +1,10 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m">
+<VBox core:require="{ handler: 'com/apollo/asn/asn/ext/fragment/CreateASNDateColumn'}">
+
+<Text text="{path:'CreationDate', formatter: 'handler.changeDateFormate'}"></Text>
+
+</VBox>
+<!-- <DatePicker         valueFormat="yyyy-MM-dd"
+        displayFormat="dd.MM.yyyy" dateValue="{CreationDate}"editable="false" ></DatePicker> -->
+	<!-- <Button core:require="{ handler: 'com/apollo/asn/asn/ext/fragment/CreateASNDateColumn'}" text="Sample Text" press="handler.onPress" /> -->
+</core:FragmentDefinition>

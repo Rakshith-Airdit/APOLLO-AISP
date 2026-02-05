@@ -1,0 +1,17 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m">
+    <HBox core:require="{ handler: 'com/apollo/asn/asn/ext/fragment/UpdateDeliveryDate'}">
+        <DatePicker
+            value="{updateDetails>/deliveryDate}"
+            valueFormat="yyyy-MM-dd"
+            displayFormat="dd.MM.yyyy"
+            width="100%"
+            visible="{updateDetails>/isEditable}"
+            change="handler.onChooseDate"
+        />
+        <Text
+            text="{path:'ActualDeliveryDate', formatter : 'handler.changeDateFormate'}"
+            visible="{= !${updateDetails>/isEditable} }"
+        />
+    </HBox>
+	<!-- <Button core:require="{ handler: 'com/apollo/asn/asn/ext/fragment/UpdateDeliveryDate'}" text="UpdateDeliveryDate" press="handler.onPress" /> -->
+</core:FragmentDefinition>

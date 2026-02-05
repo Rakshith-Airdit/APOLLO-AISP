@@ -1,0 +1,1726 @@
+@server=http://localhost:4004
+@username=alice
+@password=
+
+
+### ConfirmedASNHeaders
+# @name ConfirmedASNHeaders_GET
+GET {{server}}/odata/v4/asn/ConfirmedASNHeaders
+Authorization: Basic {{username}}:{{password}}
+
+
+### ConfirmedASNHeaders
+# @name ConfirmedASNHeaders_POST
+POST {{server}}/odata/v4/asn/ConfirmedASNHeaders
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PONumber": "rs-4460544",
+  "ASNNumber": "edASNHeaders-4460544",
+  "PurchasingDocumentCategory": "4",
+  "PurchaseContract": "ct-4460544",
+  "CompanyCode": "0544",
+  "CompanyCodeName": "CompanyCodeName-4460544",
+  "Country": "544",
+  "CreatedByUser": "User-4460544",
+  "Supplier": "er-4460544",
+  "SupplierName": "SupplierName-4460544",
+  "SupplierAccountGroup": "0544",
+  "AccountGroupName": "AccountGroupName-4460544",
+  "EmailAddress": "EmailAddress-4460544",
+  "BuyerEmail": "BuyerEmail-4460544",
+  "Plant": "0544",
+  "PlantName": "PlantName-4460544",
+  "PurchasingOrganization": "0544",
+  "PurchasingGroup": "544",
+  "POAmount": 5936673933.188,
+  "DocumentCurrency": "60544",
+  "PurchasingDocumentOrderDate": "2003-09-10",
+  "InvoicingParty": "ty-4460544",
+  "Language": "44",
+  "IncotermsClassification": "544",
+  "IncotermsClassificationName": "ermsClassificationName-4460544",
+  "IncotermsTransferLocation": "ermsTransferLocation-4460544",
+  "PaymentTerms": "0544",
+  "PaymentTermsDescription": "PaymentTermsDescription-4460544",
+  "Status": "s-4460544",
+  "to_asnItems": [
+    {
+      "PONumber": "ms-9893255",
+      "ASNNumber": "rmedASNItems-9893255",
+      "PurchasingDocumentItem": "93255",
+      "PurchasingDocumentCategory": "mentCategory-9893255",
+      "ItemType": "-9893255",
+      "Material": "Material-9893255",
+      "MaterialDescription": "MaterialDescription-9893255",
+      "CompanyCode": "3255",
+      "Plant": "3255",
+      "PlantName": "PlantName-9893255",
+      "ConfirmedQty": 2577698994.017,
+      "CreatedASNQty": 7720443238.563,
+      "PendingQuantity": 8057744483.203,
+      "NetPrice": 77221240.438,
+      "OrderPriceUnit": "255",
+      "NetAmount": 1492117278.752,
+      "StorageLocation": "3255",
+      "MaterialGroup": "p-9893255",
+      "OrderQuantityUnit": "255",
+      "ProductType": "55",
+      "MaterialType": "3255",
+      "IncotermsClassification": "255",
+      "IncotermsClassificationName": "ermsClassificationName-9893255",
+      "IncotermsTransferLocation": "ermsTransferLocation-9893255",
+      "DocumentCurrency": "93255",
+      "OrderQuantity": 3234377968.3,
+      "Asnstatus": "Asnstatus-9893255"
+    },
+    {
+      "PONumber": "ms-9893256",
+      "ASNNumber": "rmedASNItems-9893256",
+      "PurchasingDocumentItem": "93256",
+      "PurchasingDocumentCategory": "mentCategory-9893256",
+      "ItemType": "-9893256",
+      "Material": "Material-9893256",
+      "MaterialDescription": "MaterialDescription-9893256",
+      "CompanyCode": "3256",
+      "Plant": "3256",
+      "PlantName": "PlantName-9893256",
+      "ConfirmedQty": 1173078804.043,
+      "CreatedASNQty": 9100760483.522,
+      "PendingQuantity": 3068263885.554,
+      "NetPrice": 2605407.721,
+      "OrderPriceUnit": "256",
+      "NetAmount": 1382549462.933,
+      "StorageLocation": "3256",
+      "MaterialGroup": "p-9893256",
+      "OrderQuantityUnit": "256",
+      "ProductType": "56",
+      "MaterialType": "3256",
+      "IncotermsClassification": "256",
+      "IncotermsClassificationName": "ermsClassificationName-9893256",
+      "IncotermsTransferLocation": "ermsTransferLocation-9893256",
+      "DocumentCurrency": "93256",
+      "OrderQuantity": 8485459522.791,
+      "Asnstatus": "Asnstatus-9893256"
+    }
+  ],
+  "to_deliveryDetail": [
+    {
+      "Vbeln": "s-26216072",
+      "ebeln": "s-26216072",
+      "ebelp": "16072",
+      "to_shipmentDetails": [
+        {
+          "Vbeln": "a-15063047",
+          "ebeln": "a-15063047",
+          "ebelp": "63047",
+          "trackingNumber": "trackingNumber-15063047",
+          "originLocation": "originLocation-15063047",
+          "destinationLocation": "destinationLocation-15063047",
+          "scheduledDate": "2012-06-04",
+          "expectedDate": "2016-08-16",
+          "shipmentWeight": 29,
+          "measurementText": "measurementText-15063047"
+        }
+      ],
+      "to_transportDetails": [
+        {
+          "Vbeln": "ls-7111933",
+          "ebeln": "ls-7111933",
+          "ebelp": "11933",
+          "carrierName": "carrierName-7111933",
+          "transportMode": "transportMode-7111933",
+          "driverName": "driverName-7111933",
+          "driverWhatsappNumber": "driverWhatsappNumber-7111933",
+          "vehicleNumber": "vehicleNumber-7111933"
+        }
+      ],
+      "createdAt": "2014-07-04T00:00:00.000Z",
+      "createdBy": "createdBy.flwg8@example.org",
+      "modifiedAt": "2021-06-20T00:00:00.000Z",
+      "modifiedBy": "modifiedBy.flwg8@example.org"
+    }
+  ]
+}
+
+
+### ConfirmedASNHeaders
+# @name ConfirmedASNHeaders_PATCH
+PATCH {{server}}/odata/v4/asn/ConfirmedASNHeaders(PONumber='rs-4460544',ASNNumber='edASNHeaders-4460544')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PONumber": "rs-4460544",
+  "ASNNumber": "edASNHeaders-4460544",
+  "PurchasingDocumentCategory": "4",
+  "PurchaseContract": "ct-4460544",
+  "CompanyCode": "0544",
+  "CompanyCodeName": "CompanyCodeName-4460544",
+  "Country": "544",
+  "CreatedByUser": "User-4460544",
+  "Supplier": "er-4460544",
+  "SupplierName": "SupplierName-4460544",
+  "SupplierAccountGroup": "0544",
+  "AccountGroupName": "AccountGroupName-4460544",
+  "EmailAddress": "EmailAddress-4460544",
+  "BuyerEmail": "BuyerEmail-4460544",
+  "Plant": "0544",
+  "PlantName": "PlantName-4460544",
+  "PurchasingOrganization": "0544",
+  "PurchasingGroup": "544",
+  "POAmount": 5936673933.188,
+  "DocumentCurrency": "60544",
+  "PurchasingDocumentOrderDate": "2003-09-10",
+  "InvoicingParty": "ty-4460544",
+  "Language": "44",
+  "IncotermsClassification": "544",
+  "IncotermsClassificationName": "ermsClassificationName-4460544",
+  "IncotermsTransferLocation": "ermsTransferLocation-4460544",
+  "PaymentTerms": "0544",
+  "PaymentTermsDescription": "PaymentTermsDescription-4460544",
+  "Status": "s-4460544",
+  "to_asnItems": [
+    {
+      "PONumber": "ms-9893255",
+      "ASNNumber": "rmedASNItems-9893255",
+      "PurchasingDocumentItem": "93255",
+      "PurchasingDocumentCategory": "mentCategory-9893255",
+      "ItemType": "-9893255",
+      "Material": "Material-9893255",
+      "MaterialDescription": "MaterialDescription-9893255",
+      "CompanyCode": "3255",
+      "Plant": "3255",
+      "PlantName": "PlantName-9893255",
+      "ConfirmedQty": 2577698994.017,
+      "CreatedASNQty": 7720443238.563,
+      "PendingQuantity": 8057744483.203,
+      "NetPrice": 77221240.438,
+      "OrderPriceUnit": "255",
+      "NetAmount": 1492117278.752,
+      "StorageLocation": "3255",
+      "MaterialGroup": "p-9893255",
+      "OrderQuantityUnit": "255",
+      "ProductType": "55",
+      "MaterialType": "3255",
+      "IncotermsClassification": "255",
+      "IncotermsClassificationName": "ermsClassificationName-9893255",
+      "IncotermsTransferLocation": "ermsTransferLocation-9893255",
+      "DocumentCurrency": "93255",
+      "OrderQuantity": 3234377968.3,
+      "Asnstatus": "Asnstatus-9893255"
+    },
+    {
+      "PONumber": "ms-9893256",
+      "ASNNumber": "rmedASNItems-9893256",
+      "PurchasingDocumentItem": "93256",
+      "PurchasingDocumentCategory": "mentCategory-9893256",
+      "ItemType": "-9893256",
+      "Material": "Material-9893256",
+      "MaterialDescription": "MaterialDescription-9893256",
+      "CompanyCode": "3256",
+      "Plant": "3256",
+      "PlantName": "PlantName-9893256",
+      "ConfirmedQty": 1173078804.043,
+      "CreatedASNQty": 9100760483.522,
+      "PendingQuantity": 3068263885.554,
+      "NetPrice": 2605407.721,
+      "OrderPriceUnit": "256",
+      "NetAmount": 1382549462.933,
+      "StorageLocation": "3256",
+      "MaterialGroup": "p-9893256",
+      "OrderQuantityUnit": "256",
+      "ProductType": "56",
+      "MaterialType": "3256",
+      "IncotermsClassification": "256",
+      "IncotermsClassificationName": "ermsClassificationName-9893256",
+      "IncotermsTransferLocation": "ermsTransferLocation-9893256",
+      "DocumentCurrency": "93256",
+      "OrderQuantity": 8485459522.791,
+      "Asnstatus": "Asnstatus-9893256"
+    }
+  ],
+  "to_deliveryDetail": [
+    {
+      "Vbeln": "s-26216072",
+      "ebeln": "s-26216072",
+      "ebelp": "16072",
+      "to_shipmentDetails": [
+        {
+          "Vbeln": "a-15063047",
+          "ebeln": "a-15063047",
+          "ebelp": "63047",
+          "trackingNumber": "trackingNumber-15063047",
+          "originLocation": "originLocation-15063047",
+          "destinationLocation": "destinationLocation-15063047",
+          "scheduledDate": "2012-06-04",
+          "expectedDate": "2016-08-16",
+          "shipmentWeight": 29,
+          "measurementText": "measurementText-15063047"
+        }
+      ],
+      "to_transportDetails": [
+        {
+          "Vbeln": "ls-7111933",
+          "ebeln": "ls-7111933",
+          "ebelp": "11933",
+          "carrierName": "carrierName-7111933",
+          "transportMode": "transportMode-7111933",
+          "driverName": "driverName-7111933",
+          "driverWhatsappNumber": "driverWhatsappNumber-7111933",
+          "vehicleNumber": "vehicleNumber-7111933"
+        }
+      ],
+      "createdAt": "2014-07-04T00:00:00.000Z",
+      "createdBy": "createdBy.flwg8@example.org",
+      "modifiedAt": "2021-06-20T00:00:00.000Z",
+      "modifiedBy": "modifiedBy.flwg8@example.org"
+    }
+  ]
+}
+
+
+### ConfirmedASNHeaders
+# @name ConfirmedASNHeaders_DELETE
+DELETE {{server}}/odata/v4/asn/ConfirmedASNHeaders(PONumber='rs-4460544',ASNNumber='edASNHeaders-4460544')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### ConfirmedASNItems
+# @name ConfirmedASNItems_GET
+GET {{server}}/odata/v4/asn/ConfirmedASNItems
+Authorization: Basic {{username}}:{{password}}
+
+
+### ConfirmedASNItems
+# @name ConfirmedASNItems_POST
+POST {{server}}/odata/v4/asn/ConfirmedASNItems
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PONumber": "ms-9893255",
+  "ASNNumber": "rmedASNItems-9893255",
+  "PurchasingDocumentItem": "93255",
+  "PurchasingDocumentCategory": "mentCategory-9893255",
+  "ItemType": "-9893255",
+  "Material": "Material-9893255",
+  "MaterialDescription": "MaterialDescription-9893255",
+  "CompanyCode": "3255",
+  "Plant": "3255",
+  "PlantName": "PlantName-9893255",
+  "ConfirmedQty": 2577698994.017,
+  "CreatedASNQty": 7720443238.563,
+  "PendingQuantity": 8057744483.203,
+  "NetPrice": 77221240.438,
+  "OrderPriceUnit": "255",
+  "NetAmount": 1492117278.752,
+  "StorageLocation": "3255",
+  "MaterialGroup": "p-9893255",
+  "OrderQuantityUnit": "255",
+  "ProductType": "55",
+  "MaterialType": "3255",
+  "IncotermsClassification": "255",
+  "IncotermsClassificationName": "ermsClassificationName-9893255",
+  "IncotermsTransferLocation": "ermsTransferLocation-9893255",
+  "DocumentCurrency": "93255",
+  "OrderQuantity": 3234377968.3,
+  "Asnstatus": "Asnstatus-9893255"
+}
+
+
+### ConfirmedASNItems
+# @name ConfirmedASNItems_PATCH
+PATCH {{server}}/odata/v4/asn/ConfirmedASNItems(PONumber='ms-9893255',ASNNumber='rmedASNItems-9893255',PurchasingDocumentItem='93255')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PONumber": "ms-9893255",
+  "ASNNumber": "rmedASNItems-9893255",
+  "PurchasingDocumentItem": "93255",
+  "PurchasingDocumentCategory": "mentCategory-9893255",
+  "ItemType": "-9893255",
+  "Material": "Material-9893255",
+  "MaterialDescription": "MaterialDescription-9893255",
+  "CompanyCode": "3255",
+  "Plant": "3255",
+  "PlantName": "PlantName-9893255",
+  "ConfirmedQty": 2577698994.017,
+  "CreatedASNQty": 7720443238.563,
+  "PendingQuantity": 8057744483.203,
+  "NetPrice": 77221240.438,
+  "OrderPriceUnit": "255",
+  "NetAmount": 1492117278.752,
+  "StorageLocation": "3255",
+  "MaterialGroup": "p-9893255",
+  "OrderQuantityUnit": "255",
+  "ProductType": "55",
+  "MaterialType": "3255",
+  "IncotermsClassification": "255",
+  "IncotermsClassificationName": "ermsClassificationName-9893255",
+  "IncotermsTransferLocation": "ermsTransferLocation-9893255",
+  "DocumentCurrency": "93255",
+  "OrderQuantity": 3234377968.3,
+  "Asnstatus": "Asnstatus-9893255"
+}
+
+
+### ConfirmedASNItems
+# @name ConfirmedASNItems_DELETE
+DELETE {{server}}/odata/v4/asn/ConfirmedASNItems(PONumber='ms-9893255',ASNNumber='rmedASNItems-9893255',PurchasingDocumentItem='93255')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### DeliveryDetails
+# @name DeliveryDetails_GET
+GET {{server}}/odata/v4/asn/DeliveryDetails
+Authorization: Basic {{username}}:{{password}}
+
+
+### DeliveryDetails
+# @name DeliveryDetails_POST
+POST {{server}}/odata/v4/asn/DeliveryDetails
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Vbeln": "s-26216072",
+  "ebeln": "s-26216072",
+  "ebelp": "16072",
+  "to_shipmentDetails": [
+    {
+      "Vbeln": "a-15063047",
+      "ebeln": "a-15063047",
+      "ebelp": "63047",
+      "trackingNumber": "trackingNumber-15063047",
+      "originLocation": "originLocation-15063047",
+      "destinationLocation": "destinationLocation-15063047",
+      "scheduledDate": "2012-06-04",
+      "expectedDate": "2016-08-16",
+      "shipmentWeight": 29,
+      "measurementText": "measurementText-15063047"
+    }
+  ],
+  "to_transportDetails": [
+    {
+      "Vbeln": "ls-7111933",
+      "ebeln": "ls-7111933",
+      "ebelp": "11933",
+      "carrierName": "carrierName-7111933",
+      "transportMode": "transportMode-7111933",
+      "driverName": "driverName-7111933",
+      "driverWhatsappNumber": "driverWhatsappNumber-7111933",
+      "vehicleNumber": "vehicleNumber-7111933"
+    }
+  ],
+  "createdAt": "2014-07-04T00:00:00.000Z",
+  "createdBy": "createdBy.flwg8@example.org",
+  "modifiedAt": "2021-06-20T00:00:00.000Z",
+  "modifiedBy": "modifiedBy.flwg8@example.org"
+}
+
+
+### DeliveryDetails
+# @name DeliveryDetails_PATCH
+PATCH {{server}}/odata/v4/asn/DeliveryDetails(Vbeln='s-26216072',ebeln='s-26216072',ebelp='16072')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Vbeln": "s-26216072",
+  "ebeln": "s-26216072",
+  "ebelp": "16072",
+  "to_shipmentDetails": [
+    {
+      "Vbeln": "a-15063047",
+      "ebeln": "a-15063047",
+      "ebelp": "63047",
+      "trackingNumber": "trackingNumber-15063047",
+      "originLocation": "originLocation-15063047",
+      "destinationLocation": "destinationLocation-15063047",
+      "scheduledDate": "2012-06-04",
+      "expectedDate": "2016-08-16",
+      "shipmentWeight": 29,
+      "measurementText": "measurementText-15063047"
+    }
+  ],
+  "to_transportDetails": [
+    {
+      "Vbeln": "ls-7111933",
+      "ebeln": "ls-7111933",
+      "ebelp": "11933",
+      "carrierName": "carrierName-7111933",
+      "transportMode": "transportMode-7111933",
+      "driverName": "driverName-7111933",
+      "driverWhatsappNumber": "driverWhatsappNumber-7111933",
+      "vehicleNumber": "vehicleNumber-7111933"
+    }
+  ],
+  "createdAt": "2014-07-04T00:00:00.000Z",
+  "createdBy": "createdBy.flwg8@example.org",
+  "modifiedAt": "2021-06-20T00:00:00.000Z",
+  "modifiedBy": "modifiedBy.flwg8@example.org"
+}
+
+
+### DeliveryDetails
+# @name DeliveryDetails_DELETE
+DELETE {{server}}/odata/v4/asn/DeliveryDetails(Vbeln='s-26216072',ebeln='s-26216072',ebelp='16072')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### ShippingData
+# @name ShippingData_GET
+GET {{server}}/odata/v4/asn/ShippingData
+Authorization: Basic {{username}}:{{password}}
+
+
+### ShippingData
+# @name ShippingData_POST
+POST {{server}}/odata/v4/asn/ShippingData
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Vbeln": "a-15063047",
+  "ebeln": "a-15063047",
+  "ebelp": "63047",
+  "trackingNumber": "trackingNumber-15063047",
+  "originLocation": "originLocation-15063047",
+  "destinationLocation": "destinationLocation-15063047",
+  "scheduledDate": "2012-06-04",
+  "expectedDate": "2016-08-16",
+  "shipmentWeight": 29,
+  "measurementText": "measurementText-15063047"
+}
+
+
+### ShippingData
+# @name ShippingData_PATCH
+PATCH {{server}}/odata/v4/asn/ShippingData(Vbeln='a-15063047',ebeln='a-15063047',ebelp='63047')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Vbeln": "a-15063047",
+  "ebeln": "a-15063047",
+  "ebelp": "63047",
+  "trackingNumber": "trackingNumber-15063047",
+  "originLocation": "originLocation-15063047",
+  "destinationLocation": "destinationLocation-15063047",
+  "scheduledDate": "2012-06-04",
+  "expectedDate": "2016-08-16",
+  "shipmentWeight": 29,
+  "measurementText": "measurementText-15063047"
+}
+
+
+### ShippingData
+# @name ShippingData_DELETE
+DELETE {{server}}/odata/v4/asn/ShippingData(Vbeln='a-15063047',ebeln='a-15063047',ebelp='63047')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### TransportDetails
+# @name TransportDetails_GET
+GET {{server}}/odata/v4/asn/TransportDetails
+Authorization: Basic {{username}}:{{password}}
+
+
+### TransportDetails
+# @name TransportDetails_POST
+POST {{server}}/odata/v4/asn/TransportDetails
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Vbeln": "ls-7111933",
+  "ebeln": "ls-7111933",
+  "ebelp": "11933",
+  "carrierName": "carrierName-7111933",
+  "transportMode": "transportMode-7111933",
+  "driverName": "driverName-7111933",
+  "driverWhatsappNumber": "driverWhatsappNumber-7111933",
+  "vehicleNumber": "vehicleNumber-7111933"
+}
+
+
+### TransportDetails
+# @name TransportDetails_PATCH
+PATCH {{server}}/odata/v4/asn/TransportDetails(Vbeln='ls-7111933',ebeln='ls-7111933',ebelp='11933')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Vbeln": "ls-7111933",
+  "ebeln": "ls-7111933",
+  "ebelp": "11933",
+  "carrierName": "carrierName-7111933",
+  "transportMode": "transportMode-7111933",
+  "driverName": "driverName-7111933",
+  "driverWhatsappNumber": "driverWhatsappNumber-7111933",
+  "vehicleNumber": "vehicleNumber-7111933"
+}
+
+
+### TransportDetails
+# @name TransportDetails_DELETE
+DELETE {{server}}/odata/v4/asn/TransportDetails(Vbeln='ls-7111933',ebeln='ls-7111933',ebelp='11933')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### ItemPrice
+# @name ItemPrice_GET
+GET {{server}}/odata/v4/asn/ItemPrice
+Authorization: Basic {{username}}:{{password}}
+
+
+### ItemPrice
+# @name ItemPrice_POST
+POST {{server}}/odata/v4/asn/ItemPrice
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Ebelp": "e-13526807",
+  "Ebeln": "e-13526807",
+  "price": 57.29,
+  "createdAt": "2017-04-14T00:00:00.000Z",
+  "createdBy": "createdBy.81xcn@example.com",
+  "modifiedAt": "2014-09-24T00:00:00.000Z",
+  "modifiedBy": "modifiedBy.81xcn@example.org"
+}
+
+
+### ItemPrice
+# @name ItemPrice_PATCH
+PATCH {{server}}/odata/v4/asn/ItemPrice(Ebelp='e-13526807',Ebeln='e-13526807')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Ebelp": "e-13526807",
+  "Ebeln": "e-13526807",
+  "price": 57.29,
+  "createdAt": "2017-04-14T00:00:00.000Z",
+  "createdBy": "createdBy.81xcn@example.com",
+  "modifiedAt": "2014-09-24T00:00:00.000Z",
+  "modifiedBy": "modifiedBy.81xcn@example.org"
+}
+
+
+### ItemPrice
+# @name ItemPrice_DELETE
+DELETE {{server}}/odata/v4/asn/ItemPrice(Ebelp='e-13526807',Ebeln='e-13526807')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### UnitOfMeasures
+# @name UnitOfMeasures_GET
+GET {{server}}/odata/v4/asn/UnitOfMeasures
+Authorization: Basic {{username}}:{{password}}
+
+
+### UnitOfMeasures
+# @name UnitOfMeasures_POST
+POST {{server}}/odata/v4/asn/UnitOfMeasures
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "UnitCode": "781",
+  "ISOCode": "781",
+  "ExternalCode": "781",
+  "Text": "Text-7597781",
+  "DecimalPlaces": 18
+}
+
+
+### UnitOfMeasures
+# @name UnitOfMeasures_PATCH
+PATCH {{server}}/odata/v4/asn/UnitOfMeasures/781
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "UnitCode": "781",
+  "ISOCode": "781",
+  "ExternalCode": "781",
+  "Text": "Text-7597781",
+  "DecimalPlaces": 18
+}
+
+
+### UnitOfMeasures
+# @name UnitOfMeasures_DELETE
+DELETE {{server}}/odata/v4/asn/UnitOfMeasures/781
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### ASNHeaders
+# @name ASNHeaders_GET
+GET {{server}}/odata/v4/asn/ASNHeaders
+Authorization: Basic {{username}}:{{password}}
+
+
+### ASNHeaders
+# @name ASNHeaders_POST
+POST {{server}}/odata/v4/asn/ASNHeaders
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingDocument": "s-17942774",
+  "PurchasingDocumentCategory": "4",
+  "PurchaseContract": "t-17942774",
+  "CompanyCode": "2774",
+  "CompanyCodeName": "CompanyCodeName-17942774",
+  "Country": "774",
+  "CreatedByUser": "ser-17942774",
+  "Supplier": "r-17942774",
+  "SupplierName": "SupplierName-17942774",
+  "SupplierAccountGroup": "2774",
+  "AccountGroupName": "AccountGroupName-17942774",
+  "EmailAddress": "EmailAddress-17942774",
+  "BuyerEmail": "BuyerEmail-17942774",
+  "Plant": "2774",
+  "PlantName": "PlantName-17942774",
+  "PurchasingOrganization": "2774",
+  "PurchasingGroup": "774",
+  "POAmount": 7491646727.36,
+  "DocumentCurrency": "42774",
+  "PurchasingDocumentOrderDate": "2011-09-14",
+  "InvoicingParty": "y-17942774",
+  "Language": "74",
+  "IncotermsClassification": "774",
+  "IncotermsClassificationName": "rmsClassificationName-17942774",
+  "IncotermsTransferLocation": "rmsTransferLocation-17942774",
+  "PaymentTerms": "2774",
+  "PaymentTermsDescription": "PaymentTermsDescription-17942774",
+  "Status": "-17942774",
+  "to_asnitem": [
+    {
+      "PurchasingDocument": "s-11204185",
+      "PurchasingDocumentItem": "04185",
+      "PurchasingDocumentCategory": "entCategory-11204185",
+      "ItemType": "11204185",
+      "Material": "Material-11204185",
+      "MaterialDescription": "MaterialDescription-11204185",
+      "CompanyCode": "4185",
+      "Plant": "4185",
+      "PlantName": "PlantName-11204185",
+      "ConfirmedQty": 2242044297.529,
+      "CreatedASNQty": 991681912.455,
+      "NetPrice": 8501990.017,
+      "OrderPriceUnit": "185",
+      "NetAmount": 5429713743.538,
+      "StorageLocation": "4185",
+      "MaterialGroup": "-11204185",
+      "OrderQuantityUnit": "185",
+      "ProductType": "85",
+      "MaterialType": "4185",
+      "IncotermsClassification": "185",
+      "IncotermsClassificationName": "rmsClassificationName-11204185",
+      "IncotermsTransferLocation": "rmsTransferLocation-11204185",
+      "DocumentCurrency": "04185",
+      "OrderQuantity": 1195577848.042,
+      "Asnstatus": "Asnstatus-11204185",
+      "to_asnitem": {
+        "PurchasingDocument": "s-17942774"
+      }
+    },
+    {
+      "PurchasingDocument": "s-11204186",
+      "PurchasingDocumentItem": "04186",
+      "PurchasingDocumentCategory": "entCategory-11204186",
+      "ItemType": "11204186",
+      "Material": "Material-11204186",
+      "MaterialDescription": "MaterialDescription-11204186",
+      "CompanyCode": "4186",
+      "Plant": "4186",
+      "PlantName": "PlantName-11204186",
+      "ConfirmedQty": 5814620740.566,
+      "CreatedASNQty": 3719255156.906,
+      "NetPrice": 99956507.011,
+      "OrderPriceUnit": "186",
+      "NetAmount": 5935815097.186,
+      "StorageLocation": "4186",
+      "MaterialGroup": "-11204186",
+      "OrderQuantityUnit": "186",
+      "ProductType": "86",
+      "MaterialType": "4186",
+      "IncotermsClassification": "186",
+      "IncotermsClassificationName": "rmsClassificationName-11204186",
+      "IncotermsTransferLocation": "rmsTransferLocation-11204186",
+      "DocumentCurrency": "04186",
+      "OrderQuantity": 2935313013.052,
+      "Asnstatus": "Asnstatus-11204186",
+      "to_asnitem": {
+        "PurchasingDocument": "s-17942774"
+      }
+    }
+  ]
+}
+
+
+### ASNHeaders
+# @name ASNHeaders_PATCH
+PATCH {{server}}/odata/v4/asn/ASNHeaders/s-17942774
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingDocument": "s-17942774",
+  "PurchasingDocumentCategory": "4",
+  "PurchaseContract": "t-17942774",
+  "CompanyCode": "2774",
+  "CompanyCodeName": "CompanyCodeName-17942774",
+  "Country": "774",
+  "CreatedByUser": "ser-17942774",
+  "Supplier": "r-17942774",
+  "SupplierName": "SupplierName-17942774",
+  "SupplierAccountGroup": "2774",
+  "AccountGroupName": "AccountGroupName-17942774",
+  "EmailAddress": "EmailAddress-17942774",
+  "BuyerEmail": "BuyerEmail-17942774",
+  "Plant": "2774",
+  "PlantName": "PlantName-17942774",
+  "PurchasingOrganization": "2774",
+  "PurchasingGroup": "774",
+  "POAmount": 7491646727.36,
+  "DocumentCurrency": "42774",
+  "PurchasingDocumentOrderDate": "2011-09-14",
+  "InvoicingParty": "y-17942774",
+  "Language": "74",
+  "IncotermsClassification": "774",
+  "IncotermsClassificationName": "rmsClassificationName-17942774",
+  "IncotermsTransferLocation": "rmsTransferLocation-17942774",
+  "PaymentTerms": "2774",
+  "PaymentTermsDescription": "PaymentTermsDescription-17942774",
+  "Status": "-17942774",
+  "to_asnitem": [
+    {
+      "PurchasingDocument": "s-11204185",
+      "PurchasingDocumentItem": "04185",
+      "PurchasingDocumentCategory": "entCategory-11204185",
+      "ItemType": "11204185",
+      "Material": "Material-11204185",
+      "MaterialDescription": "MaterialDescription-11204185",
+      "CompanyCode": "4185",
+      "Plant": "4185",
+      "PlantName": "PlantName-11204185",
+      "ConfirmedQty": 2242044297.529,
+      "CreatedASNQty": 991681912.455,
+      "NetPrice": 8501990.017,
+      "OrderPriceUnit": "185",
+      "NetAmount": 5429713743.538,
+      "StorageLocation": "4185",
+      "MaterialGroup": "-11204185",
+      "OrderQuantityUnit": "185",
+      "ProductType": "85",
+      "MaterialType": "4185",
+      "IncotermsClassification": "185",
+      "IncotermsClassificationName": "rmsClassificationName-11204185",
+      "IncotermsTransferLocation": "rmsTransferLocation-11204185",
+      "DocumentCurrency": "04185",
+      "OrderQuantity": 1195577848.042,
+      "Asnstatus": "Asnstatus-11204185",
+      "to_asnitem": {
+        "PurchasingDocument": "s-17942774"
+      }
+    },
+    {
+      "PurchasingDocument": "s-11204186",
+      "PurchasingDocumentItem": "04186",
+      "PurchasingDocumentCategory": "entCategory-11204186",
+      "ItemType": "11204186",
+      "Material": "Material-11204186",
+      "MaterialDescription": "MaterialDescription-11204186",
+      "CompanyCode": "4186",
+      "Plant": "4186",
+      "PlantName": "PlantName-11204186",
+      "ConfirmedQty": 5814620740.566,
+      "CreatedASNQty": 3719255156.906,
+      "NetPrice": 99956507.011,
+      "OrderPriceUnit": "186",
+      "NetAmount": 5935815097.186,
+      "StorageLocation": "4186",
+      "MaterialGroup": "-11204186",
+      "OrderQuantityUnit": "186",
+      "ProductType": "86",
+      "MaterialType": "4186",
+      "IncotermsClassification": "186",
+      "IncotermsClassificationName": "rmsClassificationName-11204186",
+      "IncotermsTransferLocation": "rmsTransferLocation-11204186",
+      "DocumentCurrency": "04186",
+      "OrderQuantity": 2935313013.052,
+      "Asnstatus": "Asnstatus-11204186",
+      "to_asnitem": {
+        "PurchasingDocument": "s-17942774"
+      }
+    }
+  ]
+}
+
+
+### ASNHeaders
+# @name ASNHeaders_DELETE
+DELETE {{server}}/odata/v4/asn/ASNHeaders/s-17942774
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### ASNItems
+# @name ASNItems_GET
+GET {{server}}/odata/v4/asn/ASNItems
+Authorization: Basic {{username}}:{{password}}
+
+
+### ASNItems
+# @name ASNItems_POST
+POST {{server}}/odata/v4/asn/ASNItems
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingDocument": "s-11204185",
+  "PurchasingDocumentItem": "04185",
+  "PurchasingDocumentCategory": "entCategory-11204185",
+  "ItemType": "11204185",
+  "Material": "Material-11204185",
+  "MaterialDescription": "MaterialDescription-11204185",
+  "CompanyCode": "4185",
+  "Plant": "4185",
+  "PlantName": "PlantName-11204185",
+  "ConfirmedQty": 2242044297.529,
+  "CreatedASNQty": 991681912.455,
+  "NetPrice": 8501990.017,
+  "OrderPriceUnit": "185",
+  "NetAmount": 5429713743.538,
+  "StorageLocation": "4185",
+  "MaterialGroup": "-11204185",
+  "OrderQuantityUnit": "185",
+  "ProductType": "85",
+  "MaterialType": "4185",
+  "IncotermsClassification": "185",
+  "IncotermsClassificationName": "rmsClassificationName-11204185",
+  "IncotermsTransferLocation": "rmsTransferLocation-11204185",
+  "DocumentCurrency": "04185",
+  "OrderQuantity": 1195577848.042,
+  "Asnstatus": "Asnstatus-11204185",
+  "to_asnitem": {
+    "PurchasingDocument": "s-17942774"
+  }
+}
+
+
+### ASNItems
+# @name ASNItems_PATCH
+PATCH {{server}}/odata/v4/asn/ASNItems(PurchasingDocument='s-11204185',PurchasingDocumentItem='04185')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingDocument": "s-11204185",
+  "PurchasingDocumentItem": "04185",
+  "PurchasingDocumentCategory": "entCategory-11204185",
+  "ItemType": "11204185",
+  "Material": "Material-11204185",
+  "MaterialDescription": "MaterialDescription-11204185",
+  "CompanyCode": "4185",
+  "Plant": "4185",
+  "PlantName": "PlantName-11204185",
+  "ConfirmedQty": 2242044297.529,
+  "CreatedASNQty": 991681912.455,
+  "NetPrice": 8501990.017,
+  "OrderPriceUnit": "185",
+  "NetAmount": 5429713743.538,
+  "StorageLocation": "4185",
+  "MaterialGroup": "-11204185",
+  "OrderQuantityUnit": "185",
+  "ProductType": "85",
+  "MaterialType": "4185",
+  "IncotermsClassification": "185",
+  "IncotermsClassificationName": "rmsClassificationName-11204185",
+  "IncotermsTransferLocation": "rmsTransferLocation-11204185",
+  "DocumentCurrency": "04185",
+  "OrderQuantity": 1195577848.042,
+  "Asnstatus": "Asnstatus-11204185",
+  "to_asnitem": {
+    "PurchasingDocument": "s-17942774"
+  }
+}
+
+
+### ASNItems
+# @name ASNItems_DELETE
+DELETE {{server}}/odata/v4/asn/ASNItems(PurchasingDocument='s-11204185',PurchasingDocumentItem='04185')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### BuyerVH
+# @name BuyerVH_GET
+GET {{server}}/odata/v4/asn/BuyerVH
+Authorization: Basic {{username}}:{{password}}
+
+
+### BuyerVH
+# @name BuyerVH_POST
+POST {{server}}/odata/v4/asn/BuyerVH
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "UserName": "rVH-28658524",
+  "UserNameTxt": "UserNameTxt-28658524",
+  "Department": "Department-28658524",
+  "Function": "Function-28658524",
+  "Country": "524",
+  "BuyerEmail": "BuyerEmail-28658524"
+}
+
+
+### BuyerVH
+# @name BuyerVH_PATCH
+PATCH {{server}}/odata/v4/asn/BuyerVH/rVH-28658524
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "UserName": "rVH-28658524",
+  "UserNameTxt": "UserNameTxt-28658524",
+  "Department": "Department-28658524",
+  "Function": "Function-28658524",
+  "Country": "524",
+  "BuyerEmail": "BuyerEmail-28658524"
+}
+
+
+### BuyerVH
+# @name BuyerVH_DELETE
+DELETE {{server}}/odata/v4/asn/BuyerVH/rVH-28658524
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### IntcotermVH
+# @name IntcotermVH_GET
+GET {{server}}/odata/v4/asn/IntcotermVH
+Authorization: Basic {{username}}:{{password}}
+
+
+### IntcotermVH
+# @name IntcotermVH_POST
+POST {{server}}/odata/v4/asn/IntcotermVH
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "IncotermsClassification": "764",
+  "IncotermsClassificationName": "ermsClassificationName-9287764"
+}
+
+
+### IntcotermVH
+# @name IntcotermVH_PATCH
+PATCH {{server}}/odata/v4/asn/IntcotermVH/764
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "IncotermsClassification": "764",
+  "IncotermsClassificationName": "ermsClassificationName-9287764"
+}
+
+
+### IntcotermVH
+# @name IntcotermVH_DELETE
+DELETE {{server}}/odata/v4/asn/IntcotermVH/764
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### ASNStandardHeaders
+# @name ASNStandardHeaders_GET
+GET {{server}}/odata/v4/asn/ASNStandardHeaders
+Authorization: Basic {{username}}:{{password}}
+
+
+### ASNStandardHeaders
+# @name ASNStandardHeaders_POST
+POST {{server}}/odata/v4/asn/ASNStandardHeaders
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "DeliveryDocument": "s-13971384",
+  "ReceivingLocationTimeZone": "971384",
+  "ActualDeliveryRoute": "971384",
+  "ActualGoodsMovementDate": "2019-06-14T00:00:00.000Z",
+  "ActualGoodsMovementTime": "22:59:53",
+  "BillingDocumentDate": "2002-05-29T00:00:00.000Z",
+  "BillOfLading": "BillOfLading-13971384",
+  "CompleteDeliveryIsDefined": true,
+  "ConfirmationTime": "22:59:53",
+  "CreatedByUser": "ser-13971384",
+  "CreationDate": "2022-08-08T00:00:00.000Z",
+  "CreationTime": "22:59:53",
+  "CustomerGroup": "84",
+  "DeliveryBlockReason": "84",
+  "DeliveryDate": "2017-10-20T00:00:00.000Z",
+  "DeliveryDocumentBySupplier": "DeliveryDocumentBySupplier-13971384",
+  "DeliveryDocumentType": "1384",
+  "DeliveryIsInPlant": true,
+  "DeliveryPriority": "84",
+  "DeliveryTime": "22:59:53",
+  "DeliveryVersion": "1384",
+  "DepreciationPercentage": 312.74,
+  "DistrStatusByDecentralizedWrhs": "4",
+  "DocumentDate": "2013-11-12T00:00:00.000Z",
+  "ExternalIdentificationType": "4",
+  "ExternalTransportSystem": "71384",
+  "FactoryCalendarByCustomer": "84",
+  "GoodsIssueOrReceiptSlipNumber": "r-13971384",
+  "GoodsIssueTime": "22:59:53",
+  "HandlingUnitInStock": "4",
+  "HdrGeneralIncompletionStatus": "4",
+  "HdrGoodsMvtIncompletionStatus": "4",
+  "HeaderBillgIncompletionStatus": "4",
+  "HeaderBillingBlockReason": "84",
+  "HeaderDelivIncompletionStatus": "4",
+  "HeaderGrossWeight": 919296684887.251,
+  "HeaderNetWeight": 336274166834.586,
+  "HeaderPackingIncompletionSts": "4",
+  "HeaderPickgIncompletionStatus": "4",
+  "HeaderVolume": 229263787918.891,
+  "HeaderVolumeUnit": "384",
+  "HeaderWeightUnit": "384",
+  "IncotermsClassification": "384",
+  "IncotermsTransferLocation": "rmsTransferLocation-13971384",
+  "IntercompanyBillingDate": "2021-07-04T00:00:00.000Z",
+  "InternalFinancialDocument": "t-13971384",
+  "IsDeliveryForSingleWarehouse": "4",
+  "IsExportDelivery": "4",
+  "LastChangeDate": "2016-08-22T00:00:00.000Z",
+  "LastChangedByUser": "ser-13971384",
+  "LoadingDate": "2016-11-10T00:00:00.000Z",
+  "LoadingPoint": "84",
+  "LoadingTime": "22:59:53",
+  "MeansOfTransport": "OfTransport-13971384",
+  "MeansOfTransportRefMaterial": "MeansOfTransportRefMaterial-13971384",
+  "MeansOfTransportType": "1384",
+  "OrderCombinationIsAllowed": true,
+  "OrderID": "rID-13971384",
+  "OverallDelivConfStatus": "4",
+  "OverallDelivReltdBillgStatus": "4",
+  "OverallGoodsMovementStatus": "4",
+  "OverallIntcoBillingStatus": "4",
+  "OverallPackingStatus": "4",
+  "OverallPickingConfStatus": "4",
+  "OverallPickingStatus": "4",
+  "OverallProofOfDeliveryStatus": "4",
+  "OverallSDProcessStatus": "4",
+  "OverallWarehouseActivityStatus": "4",
+  "OvrlItmDelivIncompletionSts": "4",
+  "OvrlItmGdsMvtIncompletionSts": "4",
+  "OvrlItmGeneralIncompletionSts": "4",
+  "OvrlItmPackingIncompletionSts": "4",
+  "OvrlItmPickingIncompletionSts": "4",
+  "PaymentGuaranteeProcedure": "971384",
+  "PickedItemsLocation": "emsLocation-13971384",
+  "PickingDate": "2023-12-08T00:00:00.000Z",
+  "PickingTime": "22:59:53",
+  "PlannedGoodsIssueDate": "2004-07-27T00:00:00.000Z",
+  "ProofOfDeliveryDate": "2002-06-09T00:00:00.000Z",
+  "ProposedDeliveryRoute": "971384",
+  "ReceivingPlant": "1384",
+  "RouteSchedule": "e-13971384",
+  "SalesDistrict": "971384",
+  "SalesOffice": "1384",
+  "SalesOrganization": "1384",
+  "SDDocumentCategory": "1384",
+  "ShipmentBlockReason": "84",
+  "ShippingCondition": "84",
+  "ShippingPoint": "1384",
+  "ShippingType": "84",
+  "ShipToParty": "y-13971384",
+  "SoldToParty": "y-13971384",
+  "SpecialProcessingCode": "1384",
+  "StatisticsCurrency": "71384",
+  "Supplier": "r-13971384",
+  "TotalBlockStatus": "4",
+  "TotalCreditCheckStatus": "4",
+  "TotalNumberOfPackage": "71384",
+  "TransactionCurrency": "71384",
+  "TransportationGroup": "1384",
+  "TransportationPlanningDate": "2020-06-16T00:00:00.000Z",
+  "TransportationPlanningStatus": "4",
+  "TransportationPlanningTime": "22:59:53",
+  "UnloadingPointName": "loadingPointName-13971384",
+  "Warehouse": "384",
+  "WarehouseGate": "384",
+  "WarehouseStagingArea": "a-13971384"
+}
+
+
+### ASNStandardHeaders
+# @name ASNStandardHeaders_PATCH
+PATCH {{server}}/odata/v4/asn/ASNStandardHeaders/s-13971384
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "DeliveryDocument": "s-13971384",
+  "ReceivingLocationTimeZone": "971384",
+  "ActualDeliveryRoute": "971384",
+  "ActualGoodsMovementDate": "2019-06-14T00:00:00.000Z",
+  "ActualGoodsMovementTime": "22:59:53",
+  "BillingDocumentDate": "2002-05-29T00:00:00.000Z",
+  "BillOfLading": "BillOfLading-13971384",
+  "CompleteDeliveryIsDefined": true,
+  "ConfirmationTime": "22:59:53",
+  "CreatedByUser": "ser-13971384",
+  "CreationDate": "2022-08-08T00:00:00.000Z",
+  "CreationTime": "22:59:53",
+  "CustomerGroup": "84",
+  "DeliveryBlockReason": "84",
+  "DeliveryDate": "2017-10-20T00:00:00.000Z",
+  "DeliveryDocumentBySupplier": "DeliveryDocumentBySupplier-13971384",
+  "DeliveryDocumentType": "1384",
+  "DeliveryIsInPlant": true,
+  "DeliveryPriority": "84",
+  "DeliveryTime": "22:59:53",
+  "DeliveryVersion": "1384",
+  "DepreciationPercentage": 312.74,
+  "DistrStatusByDecentralizedWrhs": "4",
+  "DocumentDate": "2013-11-12T00:00:00.000Z",
+  "ExternalIdentificationType": "4",
+  "ExternalTransportSystem": "71384",
+  "FactoryCalendarByCustomer": "84",
+  "GoodsIssueOrReceiptSlipNumber": "r-13971384",
+  "GoodsIssueTime": "22:59:53",
+  "HandlingUnitInStock": "4",
+  "HdrGeneralIncompletionStatus": "4",
+  "HdrGoodsMvtIncompletionStatus": "4",
+  "HeaderBillgIncompletionStatus": "4",
+  "HeaderBillingBlockReason": "84",
+  "HeaderDelivIncompletionStatus": "4",
+  "HeaderGrossWeight": 919296684887.251,
+  "HeaderNetWeight": 336274166834.586,
+  "HeaderPackingIncompletionSts": "4",
+  "HeaderPickgIncompletionStatus": "4",
+  "HeaderVolume": 229263787918.891,
+  "HeaderVolumeUnit": "384",
+  "HeaderWeightUnit": "384",
+  "IncotermsClassification": "384",
+  "IncotermsTransferLocation": "rmsTransferLocation-13971384",
+  "IntercompanyBillingDate": "2021-07-04T00:00:00.000Z",
+  "InternalFinancialDocument": "t-13971384",
+  "IsDeliveryForSingleWarehouse": "4",
+  "IsExportDelivery": "4",
+  "LastChangeDate": "2016-08-22T00:00:00.000Z",
+  "LastChangedByUser": "ser-13971384",
+  "LoadingDate": "2016-11-10T00:00:00.000Z",
+  "LoadingPoint": "84",
+  "LoadingTime": "22:59:53",
+  "MeansOfTransport": "OfTransport-13971384",
+  "MeansOfTransportRefMaterial": "MeansOfTransportRefMaterial-13971384",
+  "MeansOfTransportType": "1384",
+  "OrderCombinationIsAllowed": true,
+  "OrderID": "rID-13971384",
+  "OverallDelivConfStatus": "4",
+  "OverallDelivReltdBillgStatus": "4",
+  "OverallGoodsMovementStatus": "4",
+  "OverallIntcoBillingStatus": "4",
+  "OverallPackingStatus": "4",
+  "OverallPickingConfStatus": "4",
+  "OverallPickingStatus": "4",
+  "OverallProofOfDeliveryStatus": "4",
+  "OverallSDProcessStatus": "4",
+  "OverallWarehouseActivityStatus": "4",
+  "OvrlItmDelivIncompletionSts": "4",
+  "OvrlItmGdsMvtIncompletionSts": "4",
+  "OvrlItmGeneralIncompletionSts": "4",
+  "OvrlItmPackingIncompletionSts": "4",
+  "OvrlItmPickingIncompletionSts": "4",
+  "PaymentGuaranteeProcedure": "971384",
+  "PickedItemsLocation": "emsLocation-13971384",
+  "PickingDate": "2023-12-08T00:00:00.000Z",
+  "PickingTime": "22:59:53",
+  "PlannedGoodsIssueDate": "2004-07-27T00:00:00.000Z",
+  "ProofOfDeliveryDate": "2002-06-09T00:00:00.000Z",
+  "ProposedDeliveryRoute": "971384",
+  "ReceivingPlant": "1384",
+  "RouteSchedule": "e-13971384",
+  "SalesDistrict": "971384",
+  "SalesOffice": "1384",
+  "SalesOrganization": "1384",
+  "SDDocumentCategory": "1384",
+  "ShipmentBlockReason": "84",
+  "ShippingCondition": "84",
+  "ShippingPoint": "1384",
+  "ShippingType": "84",
+  "ShipToParty": "y-13971384",
+  "SoldToParty": "y-13971384",
+  "SpecialProcessingCode": "1384",
+  "StatisticsCurrency": "71384",
+  "Supplier": "r-13971384",
+  "TotalBlockStatus": "4",
+  "TotalCreditCheckStatus": "4",
+  "TotalNumberOfPackage": "71384",
+  "TransactionCurrency": "71384",
+  "TransportationGroup": "1384",
+  "TransportationPlanningDate": "2020-06-16T00:00:00.000Z",
+  "TransportationPlanningStatus": "4",
+  "TransportationPlanningTime": "22:59:53",
+  "UnloadingPointName": "loadingPointName-13971384",
+  "Warehouse": "384",
+  "WarehouseGate": "384",
+  "WarehouseStagingArea": "a-13971384"
+}
+
+
+### ASNStandardHeaders
+# @name ASNStandardHeaders_DELETE
+DELETE {{server}}/odata/v4/asn/ASNStandardHeaders/s-13971384
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### ASNStandardItems
+# @name ASNStandardItems_GET
+GET {{server}}/odata/v4/asn/ASNStandardItems
+Authorization: Basic {{username}}:{{password}}
+
+
+### ASNStandardItems
+# @name ASNStandardItems_POST
+POST {{server}}/odata/v4/asn/ASNStandardItems
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "DeliveryDocument": "ms-3594414",
+  "DeliveryDocumentItem": "594414",
+  "ActualDeliveredQtyInBaseUnit": 7206624321.739,
+  "ActualDeliveryQuantity": 5108486796.528,
+  "AdditionalCustomerGroup1": "414",
+  "AdditionalCustomerGroup2": "414",
+  "AdditionalCustomerGroup3": "414",
+  "AdditionalCustomerGroup4": "414",
+  "AdditionalCustomerGroup5": "414",
+  "AdditionalMaterialGroup1": "414",
+  "AdditionalMaterialGroup2": "414",
+  "AdditionalMaterialGroup3": "414",
+  "AdditionalMaterialGroup4": "414",
+  "AdditionalMaterialGroup5": "414",
+  "AlternateProductNumber": "AlternateProductNumber-3594414",
+  "BaseUnit": "414",
+  "Batch": "ch-3594414",
+  "BatchBySupplier": "upplier-3594414",
+  "BatchClassification": "sification-3594414",
+  "BOMExplosion": "-3594414",
+  "BusinessArea": "4414",
+  "ConsumptionPosting": "4",
+  "ControllingArea": "4414",
+  "CostCenter": "er-3594414",
+  "CreatedByUser": "User-3594414",
+  "CreationDate": "2008-06-26T00:00:00.000Z",
+  "CreationTime": "22:59:53",
+  "CustEngineeringChgStatus": "ChgStatus-3594414",
+  "DeliveryDocumentItemCategory": "4414",
+  "DeliveryDocumentItemText": "DeliveryDocumentItemText-3594414",
+  "DeliveryGroup": "414",
+  "DeliveryQuantityUnit": "414",
+  "DeliveryRelatedBillingStatus": "4",
+  "DeliveryToBaseQuantityDnmntr": 55176,
+  "DeliveryToBaseQuantityNmrtr": 18733,
+  "DepartmentClassificationByCust": "4414",
+  "DistributionChannel": "14",
+  "Division": "14",
+  "FixedShipgProcgDurationInDays": 522.57,
+  "GLAccount": "nt-3594414",
+  "GoodsMovementReasonCode": "4414",
+  "GoodsMovementStatus": "4",
+  "GoodsMovementType": "414",
+  "HigherLevelItem": "594414",
+  "InspectionLot": "nLot-3594414",
+  "InspectionPartialLot": "594414",
+  "IntercompanyBillingStatus": "4",
+  "InternationalArticleNumber": "icleNumber-3594414",
+  "InventorySpecialStockType": "4",
+  "InventoryValuationType": "pe-3594414",
+  "IsCompletelyDelivered": true,
+  "IsNotGoodsMovementsRelevant": "4",
+  "IsSeparateValuation": true,
+  "IssgOrRcvgBatch": "ch-3594414",
+  "IssgOrRcvgMaterial": "IssgOrRcvgMaterial-3594414",
+  "IssgOrRcvgSpclStockInd": "4",
+  "IssgOrRcvgStockCategory": "4",
+  "IssgOrRcvgValuationType": "pe-3594414",
+  "IssuingOrReceivingPlant": "4414",
+  "IssuingOrReceivingStorageLoc": "4414",
+  "ItemBillingBlockReason": "14",
+  "ItemBillingIncompletionStatus": "4",
+  "ItemDeliveryIncompletionStatus": "4",
+  "ItemGdsMvtIncompletionSts": "4",
+  "ItemGeneralIncompletionStatus": "4",
+  "ItemGrossWeight": 313276594989.237,
+  "ItemIsBillingRelevant": "4",
+  "ItemNetWeight": 655648024211.346,
+  "ItemPackingIncompletionStatus": "4",
+  "ItemPickingIncompletionStatus": "4",
+  "ItemVolume": 270589810310.621,
+  "ItemVolumeUnit": "414",
+  "ItemWeightUnit": "414",
+  "LastChangeDate": "2020-05-04T00:00:00.000Z",
+  "LoadingGroup": "4414",
+  "ManufactureDate": "2001-09-08T00:00:00.000Z",
+  "Material": "Material-3594414",
+  "MaterialByCustomer": "MaterialByCustomer-3594414",
+  "MaterialFreightGroup": "-3594414",
+  "MaterialGroup": "p-3594414",
+  "MaterialIsBatchManaged": true,
+  "MaterialIsIntBatchManaged": true,
+  "NumberOfSerialNumbers": 63,
+  "OrderID": "erID-3594414",
+  "OrderItem": "4414",
+  "OriginalDeliveryQuantity": 1613285199.333,
+  "OriginallyRequestedMaterial": "OriginallyRequestedMaterial-3594414",
+  "OverdelivTolrtdLmtRatioInPct": 93.7,
+  "PackingStatus": "4",
+  "PartialDeliveryIsAllowed": "4",
+  "PaymentGuaranteeForm": "14",
+  "PickingConfirmationStatus": "4",
+  "PickingControl": "4",
+  "PickingStatus": "4",
+  "Plant": "4414",
+  "PrimaryPostingSwitch": "4",
+  "ProductAvailabilityDate": "2000-02-13T00:00:00.000Z",
+  "ProductAvailabilityTime": "22:59:53",
+  "ProductConfiguration": "figuration-3594414",
+  "ProductHierarchyNode": "rarchyNode-3594414",
+  "ProfitabilitySegment": "nt-3594414",
+  "ProfitCenter": "er-3594414",
+  "ProofOfDeliveryRelevanceCode": "4",
+  "ProofOfDeliveryStatus": "4",
+  "QuantityIsFixed": true,
+  "ReceivingPoint": "ReceivingPoint-3594414",
+  "ReferenceDocumentLogicalSystem": "em-3594414",
+  "ReferenceSDDocument": "nt-3594414",
+  "ReferenceSDDocumentCategory": "4414",
+  "ReferenceSDDocumentItem": "594414",
+  "DeliveryDocumentItemBySupplier": "594414",
+  "RetailPromotion": "on-3594414",
+  "SalesDocumentItemType": "4",
+  "SalesGroup": "414",
+  "SalesOffice": "4414",
+  "SDDocumentCategory": "4414",
+  "SDProcessStatus": "4",
+  "ShelfLifeExpirationDate": "2014-02-21T00:00:00.000Z",
+  "StatisticsDate": "2017-12-12T00:00:00.000Z",
+  "StockType": "4",
+  "StorageBin": "in-3594414",
+  "StorageLocation": "4414",
+  "StorageType": "414",
+  "SubsequentMovementType": "414",
+  "TransportationGroup": "4414",
+  "UnderdelivTolrtdLmtRatioInPct": 3.9,
+  "UnlimitedOverdeliveryIsAllowed": true,
+  "VarblShipgProcgDurationInDays": 234.84,
+  "Warehouse": "414",
+  "WarehouseActivityStatus": "4",
+  "WarehouseStagingArea": "ea-3594414",
+  "DeliveryVersion": "4414",
+  "WarehouseStockCategory": "4",
+  "WarehouseStorageBin": "in-3594414",
+  "StockSegment": "StockSegment-3594414",
+  "RequirementSegment": "RequirementSegment-3594414",
+  "to_SerialDeliveryItem": {
+    "MaintenanceItemObjectList": 10313798
+  }
+}
+
+
+### ASNStandardItems
+# @name ASNStandardItems_PATCH
+PATCH {{server}}/odata/v4/asn/ASNStandardItems(DeliveryDocument='ms-3594414',DeliveryDocumentItem='594414')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "DeliveryDocument": "ms-3594414",
+  "DeliveryDocumentItem": "594414",
+  "ActualDeliveredQtyInBaseUnit": 7206624321.739,
+  "ActualDeliveryQuantity": 5108486796.528,
+  "AdditionalCustomerGroup1": "414",
+  "AdditionalCustomerGroup2": "414",
+  "AdditionalCustomerGroup3": "414",
+  "AdditionalCustomerGroup4": "414",
+  "AdditionalCustomerGroup5": "414",
+  "AdditionalMaterialGroup1": "414",
+  "AdditionalMaterialGroup2": "414",
+  "AdditionalMaterialGroup3": "414",
+  "AdditionalMaterialGroup4": "414",
+  "AdditionalMaterialGroup5": "414",
+  "AlternateProductNumber": "AlternateProductNumber-3594414",
+  "BaseUnit": "414",
+  "Batch": "ch-3594414",
+  "BatchBySupplier": "upplier-3594414",
+  "BatchClassification": "sification-3594414",
+  "BOMExplosion": "-3594414",
+  "BusinessArea": "4414",
+  "ConsumptionPosting": "4",
+  "ControllingArea": "4414",
+  "CostCenter": "er-3594414",
+  "CreatedByUser": "User-3594414",
+  "CreationDate": "2008-06-26T00:00:00.000Z",
+  "CreationTime": "22:59:53",
+  "CustEngineeringChgStatus": "ChgStatus-3594414",
+  "DeliveryDocumentItemCategory": "4414",
+  "DeliveryDocumentItemText": "DeliveryDocumentItemText-3594414",
+  "DeliveryGroup": "414",
+  "DeliveryQuantityUnit": "414",
+  "DeliveryRelatedBillingStatus": "4",
+  "DeliveryToBaseQuantityDnmntr": 55176,
+  "DeliveryToBaseQuantityNmrtr": 18733,
+  "DepartmentClassificationByCust": "4414",
+  "DistributionChannel": "14",
+  "Division": "14",
+  "FixedShipgProcgDurationInDays": 522.57,
+  "GLAccount": "nt-3594414",
+  "GoodsMovementReasonCode": "4414",
+  "GoodsMovementStatus": "4",
+  "GoodsMovementType": "414",
+  "HigherLevelItem": "594414",
+  "InspectionLot": "nLot-3594414",
+  "InspectionPartialLot": "594414",
+  "IntercompanyBillingStatus": "4",
+  "InternationalArticleNumber": "icleNumber-3594414",
+  "InventorySpecialStockType": "4",
+  "InventoryValuationType": "pe-3594414",
+  "IsCompletelyDelivered": true,
+  "IsNotGoodsMovementsRelevant": "4",
+  "IsSeparateValuation": true,
+  "IssgOrRcvgBatch": "ch-3594414",
+  "IssgOrRcvgMaterial": "IssgOrRcvgMaterial-3594414",
+  "IssgOrRcvgSpclStockInd": "4",
+  "IssgOrRcvgStockCategory": "4",
+  "IssgOrRcvgValuationType": "pe-3594414",
+  "IssuingOrReceivingPlant": "4414",
+  "IssuingOrReceivingStorageLoc": "4414",
+  "ItemBillingBlockReason": "14",
+  "ItemBillingIncompletionStatus": "4",
+  "ItemDeliveryIncompletionStatus": "4",
+  "ItemGdsMvtIncompletionSts": "4",
+  "ItemGeneralIncompletionStatus": "4",
+  "ItemGrossWeight": 313276594989.237,
+  "ItemIsBillingRelevant": "4",
+  "ItemNetWeight": 655648024211.346,
+  "ItemPackingIncompletionStatus": "4",
+  "ItemPickingIncompletionStatus": "4",
+  "ItemVolume": 270589810310.621,
+  "ItemVolumeUnit": "414",
+  "ItemWeightUnit": "414",
+  "LastChangeDate": "2020-05-04T00:00:00.000Z",
+  "LoadingGroup": "4414",
+  "ManufactureDate": "2001-09-08T00:00:00.000Z",
+  "Material": "Material-3594414",
+  "MaterialByCustomer": "MaterialByCustomer-3594414",
+  "MaterialFreightGroup": "-3594414",
+  "MaterialGroup": "p-3594414",
+  "MaterialIsBatchManaged": true,
+  "MaterialIsIntBatchManaged": true,
+  "NumberOfSerialNumbers": 63,
+  "OrderID": "erID-3594414",
+  "OrderItem": "4414",
+  "OriginalDeliveryQuantity": 1613285199.333,
+  "OriginallyRequestedMaterial": "OriginallyRequestedMaterial-3594414",
+  "OverdelivTolrtdLmtRatioInPct": 93.7,
+  "PackingStatus": "4",
+  "PartialDeliveryIsAllowed": "4",
+  "PaymentGuaranteeForm": "14",
+  "PickingConfirmationStatus": "4",
+  "PickingControl": "4",
+  "PickingStatus": "4",
+  "Plant": "4414",
+  "PrimaryPostingSwitch": "4",
+  "ProductAvailabilityDate": "2000-02-13T00:00:00.000Z",
+  "ProductAvailabilityTime": "22:59:53",
+  "ProductConfiguration": "figuration-3594414",
+  "ProductHierarchyNode": "rarchyNode-3594414",
+  "ProfitabilitySegment": "nt-3594414",
+  "ProfitCenter": "er-3594414",
+  "ProofOfDeliveryRelevanceCode": "4",
+  "ProofOfDeliveryStatus": "4",
+  "QuantityIsFixed": true,
+  "ReceivingPoint": "ReceivingPoint-3594414",
+  "ReferenceDocumentLogicalSystem": "em-3594414",
+  "ReferenceSDDocument": "nt-3594414",
+  "ReferenceSDDocumentCategory": "4414",
+  "ReferenceSDDocumentItem": "594414",
+  "DeliveryDocumentItemBySupplier": "594414",
+  "RetailPromotion": "on-3594414",
+  "SalesDocumentItemType": "4",
+  "SalesGroup": "414",
+  "SalesOffice": "4414",
+  "SDDocumentCategory": "4414",
+  "SDProcessStatus": "4",
+  "ShelfLifeExpirationDate": "2014-02-21T00:00:00.000Z",
+  "StatisticsDate": "2017-12-12T00:00:00.000Z",
+  "StockType": "4",
+  "StorageBin": "in-3594414",
+  "StorageLocation": "4414",
+  "StorageType": "414",
+  "SubsequentMovementType": "414",
+  "TransportationGroup": "4414",
+  "UnderdelivTolrtdLmtRatioInPct": 3.9,
+  "UnlimitedOverdeliveryIsAllowed": true,
+  "VarblShipgProcgDurationInDays": 234.84,
+  "Warehouse": "414",
+  "WarehouseActivityStatus": "4",
+  "WarehouseStagingArea": "ea-3594414",
+  "DeliveryVersion": "4414",
+  "WarehouseStockCategory": "4",
+  "WarehouseStorageBin": "in-3594414",
+  "StockSegment": "StockSegment-3594414",
+  "RequirementSegment": "RequirementSegment-3594414",
+  "to_SerialDeliveryItem": {
+    "MaintenanceItemObjectList": 10313798
+  }
+}
+
+
+### ASNStandardItems
+# @name ASNStandardItems_DELETE
+DELETE {{server}}/odata/v4/asn/ASNStandardItems(DeliveryDocument='ms-3594414',DeliveryDocumentItem='594414')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### createASN
+# @name createASN_POST
+POST {{server}}/odata/v4/asn/createASN
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PONumber": "1500000206",
+  "Items": [
+    {
+      "PurchasingDocumentItem": "00010",
+      "CreatedASNQty": 100
+    }
+  ],
+  "DeliveryDetails": {
+    "to_shipmentDetails": {
+      "trackingNumber": "trackingNumber-20825480",
+      "originLocation": "originLocation-20825480",
+      "destinationLocation": "destinationLocation-20825480",
+      "scheduledDate": "2017-07-03",
+      "expectedDate": "2013-11-24",
+      "shipmentWeight": 4012434142.646,
+      "measurementText": "measurementText-20825480"
+    },
+    "to_transportDetails": {
+      "carrierName": "carrierName-20825480",
+      "transportMode": "transportMode-20825480",
+      "driverName": "driverName-20825480",
+      "driverWhatsappNumber": "driverWhatsappNumber-20825480",
+      "vehicleNumber": "vehicleNumber-20825480"
+    }
+  }
+}
+
+
+### getASN
+# @name getASN_POST
+POST {{server}}/odata/v4/asn/getASN
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "poNumber": "poNumber-18314179"
+}
+
+
+### updateASN
+# @name updateASN_POST
+POST {{server}}/odata/v4/asn/updateASN
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "deliveryDocument": "deliveryDocument-26230296",
+  "items": [
+    {
+      "Ebeln": "n-26230296",
+      "Ebelp": "230296",
+      "Deliveryqty": 5373359762.068,
+      "price": 1289712109.288
+    }
+  ],
+  "deliveryDetails": [
+    {
+      "to_shipmentDetails": {
+        "trackingNumber": "trackingNumber-26230296",
+        "originLocation": "originLocation-26230296",
+        "destinationLocation": "destinationLocation-26230296",
+        "scheduledDate": "2004-01-10",
+        "expectedDate": "2003-09-25",
+        "shipmentWeight": 9516539938.292,
+        "measurementText": "measurementText-26230296"
+      },
+      "to_transportDetails": {
+        "carrierName": "carrierName-26230296",
+        "transportMode": "transportMode-26230296",
+        "driverName": "driverName-26230296",
+        "driverWhatsappNumber": "driverWhatsappNumber-26230296",
+        "vehicleNumber": "vehicleNumber-26230296"
+      }
+    }
+  ],
+  "deliveryDate": "2014-11-25"
+}
+
+
+### deleteASN
+# @name deleteASN_POST
+POST {{server}}/odata/v4/asn/deleteASN
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "asnNos": [
+    "String-5869888"
+  ]
+}
+
+
+### deleteASNItems
+# @name deleteASNItems_POST
+POST {{server}}/odata/v4/asn/deleteASNItems
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "asnNo": "asnNo-28530151",
+  "items": [
+    {
+      "Ebeln": "n-28530151",
+      "Ebelp": "530151",
+      "Deliveryqty": 6120756850.288,
+      "price": 6518980681.081
+    }
+  ]
+}

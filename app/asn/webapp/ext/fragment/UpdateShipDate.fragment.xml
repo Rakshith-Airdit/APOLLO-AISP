@@ -1,0 +1,106 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:macros="sap.fe.macros">
+	<!-- <VBox core:require="{ handler: 'com/apollo/asn/asn/ext/fragment/UpdateShipDate'}">
+		<Button text="UpdateShipDate" press="handler.onPress" />
+	</VBox> -->
+
+    <VBox core:require="{ handler: 'com/apollo/asn/asn/ext/fragment/UpdateShipDate'}" width="100%">
+        
+        <HBox justifyContent="SpaceBetween" width="100%"> 
+            <VBox width="45%">
+                <Label text="Tracking Number"  />
+                <Input
+                    value="{updateDetails>/trackingNumber}"
+                    visible="{updateDetails>/isEditable}"
+                    width="100%" 
+                    type="Number"
+                    />
+                <Text
+                    text="{path: 'to_deliveryDetail/to_shipmentDetails/trackingNumber', formatter: 'handler.notEmptyField'}"
+                    visible="{= !${updateDetails>/isEditable} }" />
+
+                <Label text="Shipment Weight"  class="sapUiSmallMarginTop" />
+                <Input
+                    type="Number"
+                    value="{updateDetails>/shipmentWeight}"
+                    placeholder="Enter shipment weight"
+                    visible="{updateDetails>/isEditable}"
+                    width="100%" />
+                <Text
+                    text="{path: 'to_deliveryDetail/to_shipmentDetails/shipmentWeight', formatter: 'handler.notEmptyField'}"
+                    visible="{= !${updateDetails>/isEditable} }" />
+
+                <Label text="Unit"  class="sapUiSmallMarginTop" />
+                <Input
+                    showValueHelp="true"
+                    valueHelpRequest="handler.openUnitHelp"
+                    placeholder="Unit"
+                    value="{to_deliveryDetail/to_shipmentDetails/measurementText}"
+                    visible="{updateDetails>/isEditable}"
+                    width="100%" />
+                <Text
+                    text="{path: 'to_deliveryDetail/to_shipmentDetails/measurementText', formatter: 'handler.notEmptyField'}"
+                    visible="{= !${updateDetails>/isEditable} }" />
+
+                <Label text="Carrier Name"  class="sapUiSmallMarginTop" />
+                <Input 
+                    value="{updateDetails>/carrierName}" 
+                    visible="{updateDetails>/isEditable}"
+                    width="100%"/>
+                <Text
+                    text="{path: 'to_deliveryDetail/to_transportDetails/carrierName', formatter: 'handler.notEmptyField'}"
+                    visible="{= !${updateDetails>/isEditable} }" />
+            </VBox>
+
+            <VBox width="45%">
+                <Label text="Transport Mode" />
+                <Input 
+                    value="{updateDetails>/transportMode}" 
+                    visible="{updateDetails>/isEditable}"
+                    width="100%"/>
+                <Text
+                    text="{path: 'to_deliveryDetail/to_transportDetails/transportMode', formatter: 'handler.notEmptyField'}"
+                    visible="{= !${updateDetails>/isEditable} }" />
+
+                <Label text="Driver Name"  class="sapUiSmallMarginTop" />
+                <Input 
+                    value="{updateDetails>/driverName}" 
+                    visible="{updateDetails>/isEditable}"
+                    width="100%"/>
+                <Text
+                    text="{path: 'to_deliveryDetail/to_transportDetails/driverName', formatter: 'handler.notEmptyField'}"
+                    visible="{= !${updateDetails>/isEditable} }" />
+
+                <Label text="Driver WhatsApp Number"  class="sapUiSmallMarginTop" />
+                <MaskInput
+                    mask="999-999-9999"
+                    placeholderSymbol="_"
+                    value="{updateDetails>/driverWhatsappNumber}"
+                    visible="{updateDetails>/isEditable}"
+                    width="100%">
+                    <rules>
+                        <MaskInputRule maskFormatSymbol="9" regex="[0-9]" />
+                    </rules>
+                </MaskInput>
+                <Text
+                    text="{path: 'to_deliveryDetail/to_transportDetails/driverWhatsappNumber', formatter: 'handler.notEmptyField'}"
+                    visible="{= !${updateDetails>/isEditable} }" />
+
+                <Label text="Vehicle Number"  class="sapUiSmallMarginTop" />
+                <MaskInput
+                    mask="aa 99 aa 9999"
+                    placeholderSymbol="_"
+                    value="{updateDetails>/vehicleNumber}"
+                    visible="{updateDetails>/isEditable}"
+                    width="100%">
+                    <rules>
+                        <MaskInputRule maskFormatSymbol="9" regex="[0-9]" />
+                        <MaskInputRule maskFormatSymbol="a" regex="[A-Z a-z]" />
+                    </rules>
+                </MaskInput>
+                <Text
+                    text="{path: 'to_deliveryDetail/to_transportDetails/vehicleNumber', formatter: 'handler.notEmptyField'}"
+                    visible="{= !${updateDetails>/isEditable} }" />
+            </VBox>
+        </HBox>
+    </VBox>
+</core:FragmentDefinition>

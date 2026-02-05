@@ -1,0 +1,20 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m"   xmlns:layout="sap.ui.layout">
+    <VBox
+        core:require="{ handler: 'com/apollo/asn/asn/ext/fragment/CreateHeaderStatus'}"
+        width="100%"
+    >
+
+                                <layout:VerticalLayout width="100%">
+                            <ObjectStatus
+                                 text="{Status}"
+                                inverted="true"
+                                active="true"
+                                state="{path: 'Status', formatter: 'handler.statusToState'}"
+                                reactiveAreaMode="Overlay"
+                            />
+                        </layout:VerticalLayout>
+
+        <!-- <Text text="he"></Text> -->
+    </VBox>
+	<!-- <Button core:require="{ handler: 'com/apollo/asn/asn/ext/fragment/CreateHeaderStatus'}" text="Sample Text" press="handler.onPress" /> -->
+</core:FragmentDefinition>

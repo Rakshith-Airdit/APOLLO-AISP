@@ -1,0 +1,99 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:macros="sap.fe.macros">
+	<!-- <VBox core:require="{ handler: 'com/apollo/asn/asn/ext/fragment/CreateShipData'}">
+		<Button text="CreateShipData" press="handler.onPress" />
+	</VBox> -->
+	        <HBox  core:require="{ handler: 'com/apollo/asn/asn/ext/fragment/CreateShipData'}" justifyContent="SpaceBetween" width="100%"> 
+            <VBox id="shipmentDetailsVBox" width="90%">
+                <Label
+                    text="Tracking Number"
+                    required="true"
+                />
+                <Input value="{deliveryDetails>/trackingNumber}" type="Number" width="90%"/>
+
+                <Label
+                    text="Shipment Weight"
+                    required="true"
+                />
+                <Input
+                    type="Number"
+                    value="{deliveryDetails>/shipmentWeight}"
+                    placeholder="Enter shipment weight"
+                    width="90%"
+                />
+
+                <Label
+                    text="Unit"
+                    required="true"
+                />
+                <Input
+                    showValueHelp="true"
+                    valueHelpRequest="handler.openUnitHelp"
+                    placeholder="Unit"
+                    width="90%"
+                />
+
+                
+
+                <Label
+                    text="Carrier Name"
+                    required="true"
+                />
+                <Input value="{deliveryDetails>/carrierName}" width="90%"/>
+
+               
+            </VBox>
+            <VBox width="90%" >
+                     <Label
+                    text="Transport Mode"
+                    required="true"
+                />
+                <Input value="{deliveryDetails>/transportMode}" width="90%"/>
+
+                <Label
+                    text="Driver Name"
+                    required="true"
+                />
+                <Input value="{deliveryDetails>/driverName}" width="90%"/>
+
+                <Label
+                    text="Driver WhatsApp Number"
+                    required="true"
+                />
+                <MaskInput
+                    mask="999-999-9999"
+                    placeholderSymbol="_"
+                    value="{deliveryDetails>/driverWhatsappNumber}"
+                    width="90%"
+                >
+                    <rules>
+                        <MaskInputRule
+                            maskFormatSymbol="9"
+                            regex="[0-9]"
+                        />
+                    </rules>
+                </MaskInput>
+
+                <Label
+                    text="Vehicle Number"
+                    required="true"
+                />
+                <MaskInput
+                    mask="aa 99 aa 9999"
+                    placeholderSymbol="_"
+                    value="{deliveryDetails>/vehicleNumber}"
+                    width="90%"
+                >
+                    <rules>
+                        <MaskInputRule
+                            maskFormatSymbol="9"
+                            regex="[0-9]"
+                        />
+                        <MaskInputRule
+                            maskFormatSymbol="a"
+                            regex="[A-Z a-z]"
+                        />
+                    </rules>
+                </MaskInput>
+            </VBox>
+        </HBox>
+</core:FragmentDefinition>

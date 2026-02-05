@@ -1,0 +1,1969 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Capabilities.V1.xml">
+    <edmx:Include Alias="Capabilities" Namespace="Org.OData.Capabilities.V1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+    <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+    <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/HTML5.xml">
+    <edmx:Include Alias="HTML5" Namespace="com.sap.vocabularies.HTML5.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+    <edmx:Include Alias="UI" Namespace="com.sap.vocabularies.UI.v1"/>
+  </edmx:Reference>
+  <edmx:DataServices>
+    <Schema Namespace="AISP.srv.POConfirmationService.POConfirmationService" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <Annotation Term="Core.Links">
+        <Collection>
+          <Record>
+            <PropertyValue Property="rel" String="author"/>
+            <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+          </Record>
+        </Collection>
+      </Annotation>
+      <EntityContainer Name="EntityContainer">
+        <EntitySet Name="POHeaders" EntityType="AISP.srv.POConfirmationService.POConfirmationService.POHeaders">
+          <NavigationPropertyBinding Path="to_Item" Target="POItems"/>
+          <NavigationPropertyBinding Path="to_reports" Target="POConfirmationHeader"/>
+        </EntitySet>
+        <EntitySet Name="POItems" EntityType="AISP.srv.POConfirmationService.POConfirmationService.POItems">
+          <NavigationPropertyBinding Path="to_header" Target="POHeaders"/>
+          <NavigationPropertyBinding Path="to_Schedule" Target="POScheduleItems"/>
+        </EntitySet>
+        <EntitySet Name="POScheduleItems" EntityType="AISP.srv.POConfirmationService.POConfirmationService.POScheduleItems">
+          <NavigationPropertyBinding Path="to_poitem" Target="POItems"/>
+          <NavigationPropertyBinding Path="to_poheader" Target="POHeaders"/>
+        </EntitySet>
+        <EntitySet Name="POConfirmationHeader" EntityType="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationHeader">
+          <NavigationPropertyBinding Path="to_poheader" Target="POHeaders"/>
+          <NavigationPropertyBinding Path="Items" Target="POConfirmationItems"/>
+        </EntitySet>
+        <EntitySet Name="POConfirmationItems" EntityType="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationItems">
+          <NavigationPropertyBinding Path="parent" Target="POConfirmationHeader"/>
+        </EntitySet>
+        <EntitySet Name="VHCompanyCodes" EntityType="AISP.srv.POConfirmationService.POConfirmationService.VHCompanyCodes"/>
+        <EntitySet Name="VHCountryRegions" EntityType="AISP.srv.POConfirmationService.POConfirmationService.VHCountryRegions"/>
+        <EntitySet Name="VHCurrencies" EntityType="AISP.srv.POConfirmationService.POConfirmationService.VHCurrencies"/>
+        <EntitySet Name="VHPurchaseContractItems" EntityType="AISP.srv.POConfirmationService.POConfirmationService.VHPurchaseContractItems"/>
+        <EntitySet Name="VHPaymentTerms" EntityType="AISP.srv.POConfirmationService.POConfirmationService.VHPaymentTerms"/>
+        <EntitySet Name="VHIncotermsClassifications" EntityType="AISP.srv.POConfirmationService.POConfirmationService.VHIncotermsClassifications"/>
+        <EntitySet Name="VHPurchasingGroups" EntityType="AISP.srv.POConfirmationService.POConfirmationService.VHPurchasingGroups"/>
+        <EntitySet Name="VHSuppliers" EntityType="AISP.srv.POConfirmationService.POConfirmationService.VHSuppliers"/>
+        <EntitySet Name="VHBuyer" EntityType="AISP.srv.POConfirmationService.POConfirmationService.VHBuyer"/>
+        <EntitySet Name="VHPurchasingOrganizations" EntityType="AISP.srv.POConfirmationService.POConfirmationService.VHPurchasingOrganizations"/>
+        <EntitySet Name="Status" EntityType="AISP.srv.POConfirmationService.POConfirmationService.Status"/>
+        <EntitySet Name="purchaseCategoryType" EntityType="AISP.srv.POConfirmationService.POConfirmationService.purchaseCategoryType"/>
+        <ActionImport Name="confirmAll" Action="AISP.srv.POConfirmationService.POConfirmationService.confirmAll"/>
+        <ActionImport Name="rejectItems" Action="AISP.srv.POConfirmationService.POConfirmationService.rejectItems"/>
+        <ActionImport Name="confirmAllSchedule" Action="AISP.srv.POConfirmationService.POConfirmationService.confirmAllSchedule"/>
+        <ActionImport Name="updateConfirmation" Action="AISP.srv.POConfirmationService.POConfirmationService.updateConfirmation"/>
+        <ActionImport Name="updateFlags" Action="AISP.srv.POConfirmationService.POConfirmationService.updateFlags"/>
+      </EntityContainer>
+      <EntityType Name="POHeaders">
+        <Key>
+          <PropertyRef Name="PurchasingDocument"/>
+        </Key>
+        <Property Name="PurchasingDocument" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="confirm_ac" Type="Edm.Boolean"/>
+        <Property Name="Delete_mc" Type="Edm.Boolean"/>
+        <Property Name="Update_mc" Type="Edm.Boolean"/>
+        <Property Name="to_Item_oc" Type="Edm.Boolean"/>
+        <Property Name="PurchasingDocumentCategory" Type="Edm.String" MaxLength="20"/>
+        <Property Name="PurchasingDocumentType" Type="Edm.String" MaxLength="4"/>
+        <Property Name="CompanyCode" Type="Edm.String" MaxLength="4"/>
+        <Property Name="CompanyCodeName" Type="Edm.String" MaxLength="25"/>
+        <Property Name="Country" Type="Edm.String" MaxLength="3"/>
+        <Property Name="ContractType" Type="Edm.String" MaxLength="17"/>
+        <Property Name="TotalPoAmount" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="Status" Type="Edm.String" MaxLength="9"/>
+        <Property Name="RejectionCount" Type="Edm.Byte"/>
+        <Property Name="CreatedByUser" Type="Edm.String" MaxLength="12"/>
+        <Property Name="BuyerEmail" Type="Edm.String" MaxLength="241"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10"/>
+        <Property Name="SupplierName" Type="Edm.String" MaxLength="80"/>
+        <Property Name="EmailAddress" Type="Edm.String" MaxLength="241"/>
+        <Property Name="SupplierAccountGroup" Type="Edm.String" MaxLength="4"/>
+        <Property Name="AccountGroupName" Type="Edm.String" MaxLength="30"/>
+        <Property Name="PurchasingOrganization" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PurchasingGroup" Type="Edm.String" MaxLength="3"/>
+        <Property Name="DocumentCurrency" Type="Edm.String" MaxLength="5"/>
+        <Property Name="PurchasingDocumentOrderDate" Type="Edm.Date"/>
+        <Property Name="PurchaseContract" Type="Edm.String" MaxLength="10"/>
+        <Property Name="Incoterm" Type="Edm.String" MaxLength="3"/>
+        <Property Name="IncotermText" Type="Edm.String" MaxLength="30"/>
+        <Property Name="IncotermLocation" Type="Edm.String" MaxLength="28"/>
+        <Property Name="PaymentTerms" Type="Edm.String" MaxLength="4"/>
+        <NavigationProperty Name="to_Item" Type="Collection(AISP.srv.POConfirmationService.POConfirmationService.POItems)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <Property Name="flag" Type="Edm.String"/>
+        <NavigationProperty Name="to_reports" Type="Collection(AISP.srv.POConfirmationService.POConfirmationService.POConfirmationHeader)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+      </EntityType>
+      <EntityType Name="POItems">
+        <Key>
+          <PropertyRef Name="PurchasingDocument"/>
+          <PropertyRef Name="PurchasingDocumentItem"/>
+        </Key>
+        <Property Name="PurchasingDocument" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PurchasingDocumentItem" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="confirm_sch_ac" Type="Edm.Boolean"/>
+        <Property Name="Delete_mc" Type="Edm.Boolean"/>
+        <Property Name="Update_mc" Type="Edm.Boolean"/>
+        <Property Name="to_Schedule_oc" Type="Edm.Boolean"/>
+        <Property Name="PurchasingDocumentDeletionCode" Type="Edm.String" MaxLength="1"/>
+        <Property Name="IsCompletelyDelivered" Type="Edm.Boolean"/>
+        <Property Name="ItemType" Type="Edm.String" MaxLength="8"/>
+        <Property Name="MaterialCode" Type="Edm.String" MaxLength="18"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PlantName" Type="Edm.String" MaxLength="30"/>
+        <Property Name="ItemDescription" Type="Edm.String" MaxLength="40"/>
+        <Property Name="UOM" Type="Edm.String" MaxLength="3"/>
+        <Property Name="OrderedQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="ConfirmedQty" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="TargetQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="RemainingQty" Type="Edm.Decimal" Precision="14" Scale="3"/>
+        <Property Name="DocumentCurrency" Type="Edm.String" MaxLength="5"/>
+        <Property Name="DeliveryDate" Type="Edm.Date"/>
+        <Property Name="NetPrice" Type="Edm.Decimal" Precision="11" Scale="3"/>
+        <Property Name="Status" Type="Edm.String" MaxLength="9"/>
+        <Property Name="ItemTotalAmount" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="TaxCode" Type="Edm.String" MaxLength="2"/>
+        <Property Name="ProductType" Type="Edm.String" MaxLength="2"/>
+        <NavigationProperty Name="to_header" Type="AISP.srv.POConfirmationService.POConfirmationService.POHeaders"/>
+        <NavigationProperty Name="to_Schedule" Type="Collection(AISP.srv.POConfirmationService.POConfirmationService.POScheduleItems)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <Property Name="isConfirmed" Type="Edm.Boolean"/>
+        <Property Name="isPartial" Type="Edm.Boolean"/>
+        <Property Name="isMaterial" Type="Edm.Boolean"/>
+        <Property Name="DeliveryDateTo" Type="Edm.Date"/>
+        <Property Name="DeliverQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="DeliverDate" Type="Edm.Date"/>
+        <Property Name="ServicePeriodEndDt" Type="Edm.Date"/>
+        <Property Name="ServicePeriodStartDt" Type="Edm.Date"/>
+        <Property Name="isRejected" Type="Edm.Boolean"/>
+      </EntityType>
+      <EntityType Name="POScheduleItems">
+        <Key>
+          <PropertyRef Name="PurchasingDocument"/>
+          <PropertyRef Name="PurchasingDocumentItem"/>
+          <PropertyRef Name="ScheduleLine"/>
+        </Key>
+        <Property Name="PurchasingDocument" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PurchasingDocumentItem" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="ScheduleLine" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="Delete_mc" Type="Edm.Boolean"/>
+        <Property Name="Update_mc" Type="Edm.Boolean"/>
+        <Property Name="PurchasingDocumentCategory" Type="Edm.String" MaxLength="20"/>
+        <Property Name="ItemType" Type="Edm.String" MaxLength="8"/>
+        <Property Name="Material" Type="Edm.String" MaxLength="18"/>
+        <Property Name="MaterialName" Type="Edm.String" MaxLength="40"/>
+        <Property Name="MaterialBaseUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="TargetQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="OrderQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="ConfirmedQty" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="RemainingQty" Type="Edm.Decimal" Precision="14" Scale="3"/>
+        <Property Name="ConfirmationId" Type="Edm.String" MaxLength="10"/>
+        <Property Name="DocumentCurrency" Type="Edm.String" MaxLength="5"/>
+        <Property Name="NetPriceAmount" Type="Edm.Decimal" Precision="11" Scale="3"/>
+        <Property Name="Status" Type="Edm.String" MaxLength="9"/>
+        <Property Name="SlItemAmount" Type="Edm.Decimal" Precision="12" Scale="2"/>
+        <Property Name="TaxCode" Type="Edm.String" MaxLength="2"/>
+        <Property Name="ProductType" Type="Edm.String" MaxLength="2"/>
+        <Property Name="ScheduleLineDeliveryDate" Type="Edm.Date"/>
+        <Property Name="ScheduleQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="UnitOfMeasure" Type="Edm.String" MaxLength="3"/>
+        <NavigationProperty Name="to_poitem" Type="AISP.srv.POConfirmationService.POConfirmationService.POItems"/>
+        <NavigationProperty Name="to_poheader" Type="AISP.srv.POConfirmationService.POConfirmationService.POHeaders"/>
+        <Property Name="isConfirmed" Type="Edm.Boolean"/>
+        <Property Name="isPartial" Type="Edm.Boolean"/>
+        <Property Name="isMaterial" Type="Edm.Boolean"/>
+        <Property Name="DeliverDate" Type="Edm.Date"/>
+        <Property Name="DeliverQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="isRejected" Type="Edm.Boolean"/>
+      </EntityType>
+      <EntityType Name="POConfirmationHeader">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="PurchasingDocument" Type="Edm.String" MaxLength="10"/>
+        <Property Name="ConfirmationID" Type="Edm.String" MaxLength="10"/>
+        <Property Name="Status" Type="Edm.String" MaxLength="20"/>
+        <Property Name="PurchasingDocumentType" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PurchasingDocumentCategory" Type="Edm.String" MaxLength="20"/>
+        <Property Name="CompanyCode" Type="Edm.String" MaxLength="4"/>
+        <Property Name="CompanyCodeName" Type="Edm.String" MaxLength="25"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10"/>
+        <Property Name="SupplierName" Type="Edm.String" MaxLength="80"/>
+        <Property Name="DocumentCurrency" Type="Edm.String" MaxLength="5"/>
+        <Property Name="TotalPoAmount" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="PurchasingOrganization" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PurchasingGroup" Type="Edm.String" MaxLength="3"/>
+        <Property Name="PurchasingDocumentOrderDate" Type="Edm.Date"/>
+        <Property Name="CreatedByUser" Type="Edm.String" MaxLength="12"/>
+        <Property Name="Incoterm" Type="Edm.String" MaxLength="3"/>
+        <Property Name="IncotermText" Type="Edm.String" MaxLength="30"/>
+        <Property Name="IncotermLocation" Type="Edm.String" MaxLength="28"/>
+        <Property Name="ContractType" Type="Edm.String" MaxLength="17"/>
+        <NavigationProperty Name="to_poheader" Type="AISP.srv.POConfirmationService.POConfirmationService.POHeaders">
+          <ReferentialConstraint Property="PurchasingDocument" ReferencedProperty="PurchasingDocument"/>
+        </NavigationProperty>
+        <NavigationProperty Name="Items" Type="Collection(AISP.srv.POConfirmationService.POConfirmationService.POConfirmationItems)" Partner="parent">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+      </EntityType>
+      <EntityType Name="POConfirmationItems">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <NavigationProperty Name="parent" Type="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationHeader" Partner="Items">
+          <ReferentialConstraint Property="parent_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="parent_ID" Type="Edm.Guid"/>
+        <Property Name="PurchasingDocument" Type="Edm.String" MaxLength="10"/>
+        <Property Name="PurchasingDocumentItem" Type="Edm.String" MaxLength="5"/>
+        <Property Name="DeliverQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="OrderedQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="DeliveryDate" Type="Edm.Date"/>
+        <Property Name="MaterialCode" Type="Edm.String" MaxLength="18"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PlantName" Type="Edm.String" MaxLength="30"/>
+        <Property Name="ItemType" Type="Edm.String" MaxLength="40"/>
+        <Property Name="UOM" Type="Edm.String" MaxLength="3"/>
+        <Property Name="ProductType" Type="Edm.String" MaxLength="2"/>
+        <Property Name="ScheduleLine" Type="Edm.String"/>
+        <Property Name="ServicePeriodEndDt" Type="Edm.Date"/>
+        <Property Name="ServicePeriodStartDt" Type="Edm.Date"/>
+        <Property Name="Comments" Type="Edm.String" MaxLength="1000" DefaultValue=""/>
+        <Property Name="isService" Type="Edm.Boolean"/>
+        <Property Name="isSchedule" Type="Edm.Boolean"/>
+        <Property Name="toDate" Type="Edm.Date"/>
+        <Property Name="fromDate" Type="Edm.Date"/>
+        <Property Name="DeliverDate" Type="Edm.Date"/>
+        <Property Name="isAsnCreated" Type="Edm.Boolean" DefaultValue="false"/>
+      </EntityType>
+      <EntityType Name="VHCompanyCodes">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.String" Nullable="false"/>
+        <Property Name="CompanyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="CompanyCodeName" Type="Edm.String" MaxLength="25" Nullable="false"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="Cnt" Type="Edm.Int32" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHCountryRegions">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.String" Nullable="false"/>
+        <Property Name="AddressCountry" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="AddressRegion" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="AddressCountryName" Type="Edm.String" MaxLength="15" Nullable="false"/>
+        <Property Name="AddressRegionName" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="Cnt" Type="Edm.Int32" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHCurrencies">
+        <Key>
+          <PropertyRef Name="Currency"/>
+        </Key>
+        <Property Name="Currency" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="CurrencyName" Type="Edm.String" MaxLength="40" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHPurchaseContractItems">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.String" Nullable="false"/>
+        <Property Name="PurchaseContract" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PurchaseContractItem" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="SupplierName" Type="Edm.String" MaxLength="80" Nullable="false"/>
+        <Property Name="Material" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="MaterialName" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="PlantName" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="PurchaseContractItemText" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="CreationDate" Type="Edm.DateTimeOffset" Precision="7" Nullable="false"/>
+        <Property Name="Cnt" Type="Edm.Int32" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHPaymentTerms">
+        <Key>
+          <PropertyRef Name="PaymentTerms"/>
+          <PropertyRef Name="PaymentTermsValidityMonthDay"/>
+        </Key>
+        <Property Name="PaymentTerms" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="PaymentTermsValidityMonthDay" Type="Edm.String" MaxLength="2" Nullable="false"/>
+        <Property Name="DaysFromBaselineDateForPayt1" Type="Edm.Decimal" Precision="3" Scale="0" Nullable="false"/>
+        <Property Name="DaysFromBaselineDateForPayt2" Type="Edm.Decimal" Precision="3" Scale="0" Nullable="false"/>
+        <Property Name="DaysFromBaselineDateForPayt3" Type="Edm.Decimal" Precision="3" Scale="0" Nullable="false"/>
+        <Property Name="CashDiscountPercentageRate1" Type="Edm.Decimal" Precision="5" Scale="3" Nullable="false"/>
+        <Property Name="CashDiscountPercentageRate2" Type="Edm.Decimal" Precision="5" Scale="3" Nullable="false"/>
+        <Property Name="PaymentTermsName" Type="Edm.String" MaxLength="1333" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHIncotermsClassifications">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.String" Nullable="false"/>
+        <Property Name="IncotermsClassification" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="IncotermsVersion" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="LocationIsMandatory" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="IncotermsClassificationName" Type="Edm.String" MaxLength="30" Nullable="false"/>
+        <Property Name="Cnt" Type="Edm.Int32" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHPurchasingGroups">
+        <Key>
+          <PropertyRef Name="PurchasingGroup"/>
+        </Key>
+        <Property Name="PurchasingGroup" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="PurchasingGroupName" Type="Edm.String" MaxLength="18" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHSuppliers">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.String" Nullable="false"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="SupplierName" Type="Edm.String" MaxLength="80" Nullable="false"/>
+        <Property Name="CountryKey" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="CountryName" Type="Edm.String" MaxLength="50" Nullable="false"/>
+        <Property Name="City" Type="Edm.String" MaxLength="40" Nullable="false"/>
+        <Property Name="PostalCode" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="Region" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="RegionName" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="CompanyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="Cnt" Type="Edm.Int32" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="VHBuyer">
+        <Key>
+          <PropertyRef Name="UserName"/>
+        </Key>
+        <Property Name="UserName" Type="Edm.String" MaxLength="12" Nullable="false"/>
+        <Property Name="UserNameTxt" Type="Edm.String" MaxLength="80"/>
+        <Property Name="Department" Type="Edm.String" MaxLength="40"/>
+        <Property Name="Function" Type="Edm.String" MaxLength="40"/>
+        <Property Name="Country" Type="Edm.String" MaxLength="3"/>
+        <Property Name="BuyerEmail" Type="Edm.String" MaxLength="241"/>
+      </EntityType>
+      <EntityType Name="VHPurchasingOrganizations">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.String" Nullable="false"/>
+        <Property Name="PurchasingOrganization" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="PurchasingOrganizationName" Type="Edm.String" MaxLength="20" Nullable="false"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="CompanyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="Cnt" Type="Edm.Int32" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="Status">
+        <Key>
+          <PropertyRef Name="Status"/>
+        </Key>
+        <Property Name="Status" Type="Edm.String" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="purchaseCategoryType">
+        <Key>
+          <PropertyRef Name="type"/>
+        </Key>
+        <Property Name="type" Type="Edm.String" Nullable="false"/>
+      </EntityType>
+      <ComplexType Name="POItem">
+        <Property Name="PurchasingDocumentItem" Type="Edm.String" MaxLength="5"/>
+        <Property Name="ScheduleLine" Type="Edm.String" MaxLength="5"/>
+        <Property Name="DeliverQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="DeliveryDate" Type="Edm.Date"/>
+        <Property Name="ServicePeriodEndDt" Type="Edm.Date"/>
+        <Property Name="ServicePeriodStartDt" Type="Edm.Date"/>
+        <Property Name="MaterialCode" Type="Edm.String" MaxLength="18"/>
+        <Property Name="ItemType" Type="Edm.String" MaxLength="40"/>
+        <Property Name="UOM" Type="Edm.String" MaxLength="3"/>
+        <Property Name="OrderedQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="ProductType" Type="Edm.String" MaxLength="2"/>
+      </ComplexType>
+      <ComplexType Name="ScheduleItem">
+        <Property Name="PurchasingDocumentItem" Type="Edm.String" MaxLength="5"/>
+        <Property Name="ScheduleLine" Type="Edm.String" MaxLength="5"/>
+        <Property Name="DeliverQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="DeliveryDate" Type="Edm.Date"/>
+        <Property Name="MaterialCode" Type="Edm.String" MaxLength="18"/>
+        <Property Name="ItemType" Type="Edm.String" MaxLength="40"/>
+        <Property Name="UOM" Type="Edm.String" MaxLength="3"/>
+        <Property Name="OrderedQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="ProductType" Type="Edm.String" MaxLength="2"/>
+        <Property Name="ServicePeriodEndDt" Type="Edm.Date"/>
+        <Property Name="ServicePeriodStartDt" Type="Edm.Date"/>
+      </ComplexType>
+      <ComplexType Name="POScheduledItems">
+        <Property Name="PurchasingDocumentItem" Type="Edm.String" MaxLength="5"/>
+        <Property Name="ScheduleLine" Type="Edm.String" MaxLength="5"/>
+        <Property Name="DeliverQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="DeliveryDate" Type="Edm.Date"/>
+        <Property Name="ServicePeriodEndDt" Type="Edm.Date"/>
+        <Property Name="ProductType" Type="Edm.String" MaxLength="2"/>
+        <Property Name="ServicePeriodStartDt" Type="Edm.Date"/>
+        <Property Name="MaterialCode" Type="Edm.String" MaxLength="18"/>
+        <Property Name="Confirmationid" Type="Edm.String" MaxLength="4"/>
+      </ComplexType>
+      <ComplexType Name="rejectionItems">
+        <Property Name="PurchasingDocumentItem" Type="Edm.String" MaxLength="5"/>
+        <Property Name="ScheduleLine" Type="Edm.String" MaxLength="5"/>
+        <Property Name="DeliverQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="DeliveryDate" Type="Edm.Date"/>
+        <Property Name="ServicePeriodEndDt" Type="Edm.Date"/>
+        <Property Name="ServicePeriodStartDt" Type="Edm.Date"/>
+        <Property Name="MaterialCode" Type="Edm.String" MaxLength="18"/>
+        <Property Name="ItemType" Type="Edm.String" MaxLength="40"/>
+        <Property Name="UOM" Type="Edm.String" MaxLength="3"/>
+        <Property Name="OrderedQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="ProductType" Type="Edm.String" MaxLength="2"/>
+        <Property Name="Comments" Type="Edm.String" MaxLength="100"/>
+      </ComplexType>
+      <ComplexType Name="return_AISP_srv_POConfirmationService_POConfirmationService_confirmAll">
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.String"/>
+      </ComplexType>
+      <ComplexType Name="return_AISP_srv_POConfirmationService_POConfirmationService_rejectItems">
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.String"/>
+      </ComplexType>
+      <ComplexType Name="return_AISP_srv_POConfirmationService_POConfirmationService_confirmAllSchedule">
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.String"/>
+      </ComplexType>
+      <ComplexType Name="return_AISP_srv_POConfirmationService_POConfirmationService_updateConfirmation">
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.String"/>
+      </ComplexType>
+      <Action Name="confirmAll" IsBound="false">
+        <Parameter Name="PurchasingDocument" Type="Edm.String" MaxLength="10"/>
+        <Parameter Name="Items" Type="Collection(AISP.srv.POConfirmationService.POConfirmationService.POItem)" Nullable="true"/>
+        <ReturnType Type="AISP.srv.POConfirmationService.POConfirmationService.return_AISP_srv_POConfirmationService_POConfirmationService_confirmAll"/>
+      </Action>
+      <Action Name="rejectItems" IsBound="false">
+        <Parameter Name="PurchasingDocument" Type="Edm.String" MaxLength="10"/>
+        <Parameter Name="Items" Type="Collection(AISP.srv.POConfirmationService.POConfirmationService.rejectionItems)" Nullable="true"/>
+        <ReturnType Type="AISP.srv.POConfirmationService.POConfirmationService.return_AISP_srv_POConfirmationService_POConfirmationService_rejectItems"/>
+      </Action>
+      <Action Name="confirmAllSchedule" IsBound="false">
+        <Parameter Name="PurchasingDocument" Type="Edm.String" MaxLength="10"/>
+        <Parameter Name="Items" Type="Collection(AISP.srv.POConfirmationService.POConfirmationService.ScheduleItem)" Nullable="true"/>
+        <ReturnType Type="AISP.srv.POConfirmationService.POConfirmationService.return_AISP_srv_POConfirmationService_POConfirmationService_confirmAllSchedule"/>
+      </Action>
+      <Action Name="updateConfirmation" IsBound="false">
+        <Parameter Name="PurchasingDocument" Type="Edm.String" MaxLength="10"/>
+        <Parameter Name="Items" Type="Collection(AISP.srv.POConfirmationService.POConfirmationService.POScheduledItems)" Nullable="true"/>
+        <ReturnType Type="AISP.srv.POConfirmationService.POConfirmationService.return_AISP_srv_POConfirmationService_POConfirmationService_updateConfirmation"/>
+      </Action>
+      <Action Name="updateFlags" IsBound="false">
+        <Parameter Name="a" Type="Edm.String" MaxLength="10"/>
+        <ReturnType Type="Edm.String"/>
+      </Action>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders">
+        <Annotation Term="UI.FieldGroup" Qualifier="GeneratedGroup">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="PurchasingDocument"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.PurchasingDocument}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="confirm_ac"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.confirm_ac}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="Delete_mc"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.Delete_mc}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="Update_mc"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.Update_mc}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="to_Item_oc"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.to_Item_oc}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="PurchasingDocumentCategory"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.PurchasingDocumentCategory}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="PurchasingDocumentType"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.PurchasingDocumentType}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="CompanyCode"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.CompanyCode}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="CompanyCodeName"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.CompanyCodeName}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="Country"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.Country}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="ContractType"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.ContractType}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="TotalPoAmount"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.TotalPoAmount}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="Status"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.Status}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="CreatedByUser"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.CreatedByUser}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="Supplier"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.Supplier}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="SupplierName"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.SupplierName}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="EmailAddress"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.EmailAddress}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="SupplierAccountGroup"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.SupplierAccountGroup}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="AccountGroupName"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.AccountGroupName}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="PurchasingOrganization"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.PurchasingOrganization}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="PurchasingGroup"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.PurchasingGroup}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="DocumentCurrency"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.DocumentCurrency}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="PurchasingDocumentOrderDate"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.PurchasingDocumentOrderDate}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="PurchaseContract"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.PurchaseContract}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="Incoterm"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.Incoterm}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="IncotermLocation"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.IncotermLocation}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="PaymentTerms"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.PaymentTerms}"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.Facets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Label" String="Items"/>
+              <PropertyValue Property="ID" String="Items"/>
+              <PropertyValue Property="Target" AnnotationPath="to_Item/@UI.LineItem#Items"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PurchasingDocument"/>
+              <PropertyValue Property="Label" String="{i18n>POConfirmation.PurchasingDocument}"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="CompanyCode"/>
+              <PropertyValue Property="Label" String="{i18n>POConfirmation.CompanyCode}"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="CompanyCodeName"/>
+              <PropertyValue Property="Label" String="{i18n>POConfirmation.CompanyCodeName}"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PurchasingDocumentCategory"/>
+              <PropertyValue Property="Label" String="{i18n>POConfirmation.PurchasingDocumentCategory}"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PurchasingDocumentOrderDate"/>
+              <PropertyValue Property="Label" String="{i18n>POConfirmation.PurchasingDocumentOrderDate}"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PurchasingOrganization"/>
+              <PropertyValue Property="Label" String="{i18n>POConfirmation.PurchasingOrganization}"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="TotalPoAmount"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="Country"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="RejectionCount"/>
+              <PropertyValue Property="Label" String="Rejection Count"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.SelectionFields">
+          <Collection>
+            <PropertyPath>PurchasingDocument</PropertyPath>
+            <PropertyPath>CompanyCode</PropertyPath>
+            <PropertyPath>Status</PropertyPath>
+            <PropertyPath>Country</PropertyPath>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.HeaderFacets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="A"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#A"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="B"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#B"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="C"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#C"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="D"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#D"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="A">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="PurchasingDocumentType"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="ContractType"/>
+                  <PropertyValue Property="Label" String="ContractType"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="PurchasingDocumentOrderDate"/>
+                  <PropertyValue Property="Label" String="PurchasingDocumentOrderDate"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="B">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="TotalPoAmount"/>
+                  <PropertyValue Property="Label" String="TotalPoAmount"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="CreatedByUser"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="Incoterm"/>
+                  <PropertyValue Property="Label" String="Incoterm"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="C">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="CompanyCodeName"/>
+                  <PropertyValue Property="Label" String="CompanyCodeName"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="CompanyCode"/>
+                  <PropertyValue Property="Label" String="CompanyCode"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="D">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection/>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="PurchasingDocument"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="TypeName" String="{i18n>POConfirmation.PurchaseOrder}"/>
+            <PropertyValue Property="TypeNamePlural" String="{i18n>POConfirmation.PurchaseOrders}"/>
+            <PropertyValue Property="TypeImageUrl" String="sap-icon://receipt"/>
+            <PropertyValue Property="ImageUrl" Path="PurchasingDocument"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.SelectionPresentationVariant" Qualifier="tableView">
+          <Record Type="UI.SelectionPresentationVariantType">
+            <PropertyValue Property="PresentationVariant">
+              <Record Type="UI.PresentationVariantType">
+                <PropertyValue Property="Visualizations">
+                  <Collection>
+                    <AnnotationPath>@UI.LineItem</AnnotationPath>
+                  </Collection>
+                </PropertyValue>
+                <PropertyValue Property="SortOrder">
+                  <Collection>
+                    <Record Type="Common.SortOrderType">
+                      <PropertyValue Property="Property" PropertyPath="PurchasingDocumentOrderDate"/>
+                      <PropertyValue Property="Descending" Bool="true"/>
+                    </Record>
+                  </Collection>
+                </PropertyValue>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="SelectionVariant">
+              <Record Type="UI.SelectionVariantType">
+                <PropertyValue Property="SelectOptions">
+                  <Collection/>
+                </PropertyValue>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Text" String="{i18n>POConfirmation.PurchasingDocument}"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.EntityContainer/POHeaders">
+        <Annotation Term="UI.SelectionPresentationVariant" Qualifier="tableView">
+          <Record Type="UI.SelectionPresentationVariantType">
+            <PropertyValue Property="PresentationVariant">
+              <Record Type="UI.PresentationVariantType">
+                <PropertyValue Property="Visualizations">
+                  <Collection>
+                    <AnnotationPath>@UI.LineItem</AnnotationPath>
+                  </Collection>
+                </PropertyValue>
+                <PropertyValue Property="SortOrder">
+                  <Collection>
+                    <Record Type="Common.SortOrderType">
+                      <PropertyValue Property="Property" PropertyPath="PurchasingDocumentOrderDate"/>
+                      <PropertyValue Property="Descending" Bool="true"/>
+                    </Record>
+                  </Collection>
+                </PropertyValue>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="SelectionVariant">
+              <Record Type="UI.SelectionVariantType">
+                <PropertyValue Property="SelectOptions">
+                  <Collection/>
+                </PropertyValue>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Text" String="{i18n>POConfirmation.PurchasingDocument}"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/PurchasingDocument">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.PurchasingDocument}"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="POHeaders"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="PurchasingDocument"/>
+                  <PropertyValue Property="ValueListProperty" String="PurchasingDocument"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Label" String="Purchasing Document"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.ValueListWithFixedValues" Bool="false"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/confirm_ac">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.confirm_ac}"/>
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/Delete_mc">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.Delete_mc}"/>
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/Update_mc">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.Update_mc}"/>
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/to_Item_oc">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.to_Item_oc}"/>
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/PurchasingDocumentCategory">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.PurchasingDocumentCategory}"/>
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/PurchasingDocumentType">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.PurchasingDocumentType}"/>
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/CompanyCode">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.CompanyCode}"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="VHCompanyCodes"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="CompanyCode"/>
+                  <PropertyValue Property="ValueListProperty" String="CompanyCode"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="CompanyCodeName"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Label" String="Company Code"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.ValueListWithFixedValues" Bool="false"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/CompanyCodeName">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.CompanyCodeName}"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="VHCompanyCodes"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="CompanyCodeName"/>
+                  <PropertyValue Property="ValueListProperty" String="CompanyCodeName"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="CompanyCode"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Label" String="Company Name"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.ValueListWithFixedValues" Bool="false"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/Country">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.Country}"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="VHCountryRegions"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="Country"/>
+                  <PropertyValue Property="ValueListProperty" String="AddressCountry"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="AddressRegion"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="AddressRegionName"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="AddressCountryName"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Label" String="Countryr"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.ValueListWithFixedValues" Bool="false"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/ContractType">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.ContractType}"/>
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/TotalPoAmount">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.TotalPoAmount}"/>
+        <Annotation Term="Common.Text" Path="DocumentCurrency">
+          <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextLast"/>
+        </Annotation>
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/Status">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.Status}"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="Status"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="Status"/>
+                  <PropertyValue Property="ValueListProperty" String="Status"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Label" String="Status"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.ValueListWithFixedValues" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/RejectionCount">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/CreatedByUser">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.CreatedByUser}"/>
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/BuyerEmail">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/Supplier">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.Supplier}"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="VHSuppliers"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="Supplier"/>
+                  <PropertyValue Property="ValueListProperty" String="Supplier"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="SupplierName"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Label" String="Supplier"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.ValueListWithFixedValues" Bool="false"/>
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/SupplierName">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.SupplierName}"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="VHSuppliers"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="SupplierName"/>
+                  <PropertyValue Property="ValueListProperty" String="SupplierName"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="Supplier"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Label" String="Supplier Name"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.ValueListWithFixedValues" Bool="false"/>
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/EmailAddress">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.EmailAddress}"/>
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/SupplierAccountGroup">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.SupplierAccountGroup}"/>
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/AccountGroupName">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.AccountGroupName}"/>
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/PurchasingOrganization">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.PurchasingOrganization}"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="VHPurchasingOrganizations"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="PurchasingOrganization"/>
+                  <PropertyValue Property="ValueListProperty" String="PurchasingOrganization"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="PurchasingOrganizationName"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Label" String="Purchasing Organization"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.ValueListWithFixedValues" Bool="false"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/PurchasingGroup">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.PurchasingGroup}"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="VHPurchasingGroups"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="PurchasingOrganization"/>
+                  <PropertyValue Property="ValueListProperty" String="PurchasingGroup"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="PurchasingGroupName"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Label" String="Purchasing Group"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.ValueListWithFixedValues" Bool="false"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/DocumentCurrency">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.DocumentCurrency}"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="VHCurrencies"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="DocumentCurrency"/>
+                  <PropertyValue Property="ValueListProperty" String="Currency"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="CurrencyName"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Label" String="Currency"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.ValueListWithFixedValues" Bool="false"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/PurchasingDocumentOrderDate">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.PurchasingDocumentOrderDate}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/PurchaseContract">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.PurchaseContract}"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="VHPurchaseContractItems"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="PurchaseContract"/>
+                  <PropertyValue Property="ValueListProperty" String="PurchaseContract"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="PurchaseContractItemText"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Label" String="Purchase Contract"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.ValueListWithFixedValues" Bool="false"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/Incoterm">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.Incoterm}"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="VHIncotermsClassifications"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="Incoterm"/>
+                  <PropertyValue Property="ValueListProperty" String="IncotermsClassification"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="IncotermsClassificationName"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Label" String="Inco Term"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.ValueListWithFixedValues" Bool="false"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/IncotermText">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.IncotermText}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/IncotermLocation">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.IncotermLocation}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/PaymentTerms">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.PaymentTerms}"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="VHPaymentTerms"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="PaymentTerms"/>
+                  <PropertyValue Property="ValueListProperty" String="PaymentTerms"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="PaymentTermsName"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Label" String="Payment Terms"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.ValueListWithFixedValues" Bool="false"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POHeaders/flag">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="UI.IsImageURL" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.Flag}"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems">
+        <Annotation Term="UI.LineItem" Qualifier="Items">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PurchasingDocumentItem"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="10em"/>
+                </Record>
+              </Annotation>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="MaterialCode"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="UOM"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Medium"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="5em"/>
+                </Record>
+              </Annotation>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="OrderedQuantity"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="6em"/>
+                </Record>
+              </Annotation>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ConfirmedQty"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="6em"/>
+                </Record>
+              </Annotation>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="RemainingQty"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="6em"/>
+                </Record>
+              </Annotation>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="DeliveryDate"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="7em"/>
+                </Record>
+              </Annotation>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="NetPrice"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="TaxCode"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ItemTotalAmount"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ProductType"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="DocumentCurrency"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ItemDescription"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ItemType"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="Plant"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PlantName"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.Facets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Label" String="Schedules"/>
+              <PropertyValue Property="ID" String="Schedules"/>
+              <PropertyValue Property="Target" AnnotationPath="to_Schedule/@UI.LineItem#Schedules"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.HeaderFacets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="A"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#A"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="A">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="MaterialCode"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="PurchasingDocument"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="PurchasingDocumentItem"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="RemainingQty"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="OrderedQuantity"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="NetPrice"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.LineItem" Qualifier="tableMacro">
+          <Collection/>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/PurchasingDocumentItem">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.PurchasingDocumentItem}"/>
+        <Annotation Term="Common.Text" Path="ItemType">
+          <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextLast"/>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/confirm_sch_ac">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.confirm_sch_ac}"/>
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/Delete_mc">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.Delete_mc}"/>
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/Update_mc">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.Update_mc}"/>
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/to_Schedule_oc">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.to_Schedule_oc}"/>
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/ItemType">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.ItemType}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/MaterialCode">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.MaterialCode}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/Plant">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.Plant}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/PlantName">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.PlantName}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/ItemDescription">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.ItemDescription}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/UOM">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.UOM}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/OrderedQuantity">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.OrderedQuantity}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/ConfirmedQty">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.ConfirmedQty}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/TargetQuantity">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.TargetQuantity}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/RemainingQty">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.RemainingQty}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/DocumentCurrency">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.DocumentCurrency}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/DeliveryDate">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.DeliveryDate}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/NetPrice">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.NetPrice}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/Status">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.Status}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/ItemTotalAmount">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.ItemTotalAmount}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/TaxCode">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.TaxCode}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/ProductType">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.ProductType}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/isConfirmed">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/isPartial">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/isMaterial">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/DeliveryDateTo">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/DeliverQuantity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/DeliverDate">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/ServicePeriodEndDt">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/ServicePeriodStartDt">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POItems/isRejected">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POScheduleItems">
+        <Annotation Term="UI.LineItem" Qualifier="Schedules">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PurchasingDocumentItem"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ScheduleLine"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ScheduleQuantity"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ConfirmedQty"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="RemainingQty"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ScheduleLineDeliveryDate"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="SlItemAmount"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ProductType"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="DocumentCurrency"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="MaterialName"/>
+              <PropertyValue Property="Label" String="Material Name"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="MaterialBaseUnit"/>
+              <PropertyValue Property="Label" String="Unit of Measure"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ItemType"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="NetPriceAmount"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PurchasingDocumentCategory"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="TaxCode"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="UnitOfMeasure"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POScheduleItems/PurchasingDocumentItem">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.PurchasingDocumentItem}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POScheduleItems/ScheduleLine">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.ScheduleLine}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POScheduleItems/Delete_mc">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.Delete_mc}"/>
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POScheduleItems/Update_mc">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.Update_mc}"/>
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POScheduleItems/PurchasingDocumentCategory">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.PurchasingDocumentCategory}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POScheduleItems/ItemType">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.ItemType}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POScheduleItems/TargetQuantity">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.TargetQuantity}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POScheduleItems/OrderQuantity">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.OrderQuantity}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POScheduleItems/ConfirmedQty">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.ConfirmedQty}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POScheduleItems/RemainingQty">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.RemainingQty}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POScheduleItems/ConfirmationId">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.ConfirmationId}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POScheduleItems/DocumentCurrency">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.DocumentCurrency}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POScheduleItems/NetPriceAmount">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.NetPriceAmount}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POScheduleItems/Status">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.Status}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POScheduleItems/SlItemAmount">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.SlItemAmount}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POScheduleItems/TaxCode">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.TaxCode}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POScheduleItems/ProductType">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.ProductType}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POScheduleItems/ScheduleLineDeliveryDate">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.ScheduleLineDeliveryDate}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POScheduleItems/ScheduleQuantity">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.ScheduleQuantity}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POScheduleItems/UnitOfMeasure">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.UnitOfMeasure}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POScheduleItems/isConfirmed">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POScheduleItems/isPartial">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POScheduleItems/isMaterial">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POScheduleItems/DeliverDate">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POScheduleItems/DeliverQuantity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POScheduleItems/isRejected">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationHeader">
+        <Annotation Term="UI.Facets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Label" String="{i18n>POConfirmation.ConfirmedItems}"/>
+              <PropertyValue Property="ID" String="Confirmed"/>
+              <PropertyValue Property="Target" AnnotationPath="Items/@UI.LineItem#Confirmed"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="PurchasingDocument"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="TypeName" String="PO Confirmation"/>
+            <PropertyValue Property="TypeNamePlural" String="PO Confirmation"/>
+            <PropertyValue Property="TypeImageUrl" String="sap-icon://receipt"/>
+            <PropertyValue Property="Description">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="ConfirmationID"/>
+              </Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.HeaderFacets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="reportA"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#reportA"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="reportB"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#reportB"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="reportA">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="PurchasingDocumentCategory"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.PurchasingDocumentCategory}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="PurchasingDocumentType"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.PurchasingDocumentType}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="PurchasingDocumentOrderDate"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.PurchasingDocumentOrderDate}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="CompanyCodeName"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.CompanyCodeName}"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="reportB">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="TotalPoAmount"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.TotalPoAmount}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="CreatedByUser"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.CreatedByUser}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="Incoterm"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.Incoterm}"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="IncotermLocation"/>
+                  <PropertyValue Property="Label" String="{i18n>POConfirmation.IncotermLocation}"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.Identification">
+          <Collection/>
+        </Annotation>
+        <Annotation Term="UI.LineItem" Qualifier="ConfirmedHeaders">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PurchasingDocument"/>
+              <PropertyValue Property="Label" String="{i18n>POConfirmation.PurchasingDocument}"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="Status"/>
+              <PropertyValue Property="Label" String="{i18n>POConfirmation.Status}"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ConfirmationID"/>
+              <PropertyValue Property="Label" String="{i18n>POConfirmation.ConfirmationID}"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="createdAt"/>
+              <PropertyValue Property="Label" String="{i18n>POConfirmation.CreatedAt}"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.EntityContainer/POConfirmationHeader">
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="true"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationHeader/createdAt">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.CreatedAt}"/>
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationHeader/createdBy">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.CreatedByUser}"/>
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationHeader/modifiedAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationHeader/modifiedBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationHeader/ID">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationHeader/PurchasingDocument">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.PurchasingDocument}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationHeader/ConfirmationID">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.ConfirmationID}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationHeader/Status">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.Status}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationHeader/PurchasingDocumentType">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.PurchasingDocumentType}"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationHeader/PurchasingDocumentCategory">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.PurchasingDocumentCategory}"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationHeader/CompanyCode">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.CompanyCode}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationHeader/CompanyCodeName">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.CompanyCodeName}"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationHeader/Supplier">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.Supplier}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationHeader/SupplierName">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.SupplierName}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationHeader/DocumentCurrency">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.DocumentCurrency}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationHeader/TotalPoAmount">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.TotalPoAmount}"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationHeader/PurchasingOrganization">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.PurchasingOrganization}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationHeader/PurchasingGroup">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.PurchasingGroup}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationHeader/PurchasingDocumentOrderDate">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.OrderDate}"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationHeader/CreatedByUser">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.CreatedByUser}"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationHeader/Incoterm">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.Incoterm}"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationHeader/IncotermText">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.IncotermText}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationHeader/IncotermLocation">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.IncotermLocation}"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationHeader/ContractType">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.ContractType}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationItems">
+        <Annotation Term="UI.LineItem" Qualifier="Confirmed">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PurchasingDocumentItem"/>
+              <PropertyValue Property="Label" String="{i18n>POConfirmation.PurchasingDocumentItem}"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="DeliveryDate"/>
+              <PropertyValue Property="Label" String="{i18n>POConfirmation.DeliveryDate}"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="MaterialCode"/>
+              <PropertyValue Property="Label" String="{i18n>POConfirmation.MaterialCode}"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ScheduleLine"/>
+              <PropertyValue Property="Label" String="{i18n>POConfirmation.ScheduleLine}"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="OrderedQuantity"/>
+              <PropertyValue Property="Label" String="{i18n>POConfirmation.OrderedQuantity}"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="UOM"/>
+              <PropertyValue Property="Label" String="{i18n>POConfirmation.UOM}"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ServicePeriodStartDt"/>
+              <PropertyValue Property="Label" String="{i18n>POConfirmation.StartDate}"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ServicePeriodEndDt"/>
+              <PropertyValue Property="Label" String="{i18n>POConfirmation.EndDate}"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="parent/createdBy"/>
+              <PropertyValue Property="Label" String="{i18n>POConfirmation.CreatedByUser}"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="parent/createdAt"/>
+              <PropertyValue Property="Label" String="{i18n>POConfirmation.CreatedAt}"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationItems/createdAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationItems/createdBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationItems/modifiedAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationItems/modifiedBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationItems/ID">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationItems/parent">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationItems/parent_ID">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationItems/PurchasingDocumentItem">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.ItemNumber}"/>
+        <Annotation Term="Common.Text" Path="ItemType">
+          <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextLast"/>
+        </Annotation>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationItems/DeliverQuantity">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.DeliverQuantity}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationItems/OrderedQuantity">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.OrderedQuantity}"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationItems/DeliveryDate">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.DeliveryDate}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationItems/MaterialCode">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.Material}"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationItems/Plant">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.Plant}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationItems/PlantName">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.PlantName}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationItems/ItemType">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.ItemType}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationItems/UOM">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.UOM}"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationItems/ProductType">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.ProductType}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationItems/ScheduleLine">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.ScheduleLine}"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationItems/ServicePeriodEndDt">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.EndDate}"/>
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationItems/ServicePeriodStartDt">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.StartDate}"/>
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationItems/isService">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationItems/isSchedule">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationItems/toDate">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.ToDate}"/>
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationItems/fromDate">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.FromDate}"/>
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationItems/DeliverDate">
+        <Annotation Term="Common.Label" String="{i18n>POConfirmation.DeliverDate}"/>
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.POConfirmationItems/isAsnCreated">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.POConfirmationService.POConfirmationService.EntityContainer/Status">
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

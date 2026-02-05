@@ -1,0 +1,12 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m">
+  <VBox core:require="{ handler: 'com/apollo/asn/asn/ext/fragment/ASNQuantityInput'}">
+           <Input
+        id="deliveryQuantity"
+        value="{CreatedASNQty}"
+        editable="true"
+        liveChange="handler.onLiveInput"
+
+    />
+    </VBox>
+	<!-- <Button core:require="{ handler: 'com/apollo/asn/asn/ext/fragment/ASNQuantityInput'}" text="Sample Text" press="handler.onPress" /> -->
+</core:FragmentDefinition>

@@ -1,0 +1,953 @@
+@server=http://localhost:4004
+@username=alice
+@password=
+
+
+### ZP_MM_SP_PO_ASN_HEAD
+# @name ZP_MM_SP_PO_ASN_HEAD_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/ZP_MM_SP_PO_ASN_HEAD
+Authorization: Basic {{username}}:{{password}}
+
+
+### ZP_MM_SP_PO_ASN_HEAD
+# @name ZP_MM_SP_PO_ASN_HEAD_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/ZP_MM_SP_PO_ASN_HEAD
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingDocument": "D-21905301",
+  "PurchasingDocumentCategory": "1",
+  "PurchaseContract": "t-21905301",
+  "CompanyCode": "5301",
+  "CompanyCodeName": "CompanyCodeName-21905301",
+  "Country": "301",
+  "CreatedByUser": "ser-21905301",
+  "Supplier": "r-21905301",
+  "SupplierName": "SupplierName-21905301",
+  "SupplierAccountGroup": "5301",
+  "AccountGroupName": "AccountGroupName-21905301",
+  "EmailAddress": "EmailAddress-21905301",
+  "BuyerEmail": "BuyerEmail-21905301",
+  "Plant": "5301",
+  "PlantName": "PlantName-21905301",
+  "PurchasingOrganization": "5301",
+  "PurchasingGroup": "301",
+  "POAmount": 4678367394.826,
+  "DocumentCurrency": "05301",
+  "PurchasingDocumentOrderDate": "2015-11-19",
+  "InvoicingParty": "y-21905301",
+  "Language": "01",
+  "IncotermsClassification": "301",
+  "IncotermsClassificationName": "rmsClassificationName-21905301",
+  "IncotermsTransferLocation": "rmsTransferLocation-21905301",
+  "PaymentTerms": "5301",
+  "PaymentTermsDescription": "PaymentTermsDescription-21905301",
+  "Status": "-21905301",
+  "to_asnitem": [
+    {
+      "PurchasingDocument": "EM-7861584",
+      "PurchasingDocumentItem": "61584",
+      "PurchasingDocumentCategory": "mentCategory-7861584",
+      "ItemType": "-7861584",
+      "Material": "Material-7861584",
+      "MaterialDescription": "MaterialDescription-7861584",
+      "CompanyCode": "1584",
+      "Plant": "1584",
+      "PlantName": "PlantName-7861584",
+      "ConfirmedQty": 8956972670.555,
+      "CreatedASNQty": 9252250124.86,
+      "NetPrice": 57879779.129,
+      "OrderPriceUnit": "584",
+      "NetAmount": 8852878242.258,
+      "StorageLocation": "1584",
+      "MaterialGroup": "p-7861584",
+      "OrderQuantityUnit": "584",
+      "ProductType": "84",
+      "MaterialType": "1584",
+      "IncotermsClassification": "584",
+      "IncotermsClassificationName": "ermsClassificationName-7861584",
+      "IncotermsTransferLocation": "ermsTransferLocation-7861584",
+      "DocumentCurrency": "61584",
+      "OrderQuantity": 3458772355.305,
+      "Asnstatus": "Asnstatus-7861584",
+      "to_asnitem": {
+        "PurchasingDocument": "D-21905301"
+      }
+    },
+    {
+      "PurchasingDocument": "EM-7861585",
+      "PurchasingDocumentItem": "61585",
+      "PurchasingDocumentCategory": "mentCategory-7861585",
+      "ItemType": "-7861585",
+      "Material": "Material-7861585",
+      "MaterialDescription": "MaterialDescription-7861585",
+      "CompanyCode": "1585",
+      "Plant": "1585",
+      "PlantName": "PlantName-7861585",
+      "ConfirmedQty": 9990281842.011,
+      "CreatedASNQty": 4105074489.74,
+      "NetPrice": 74777832.029,
+      "OrderPriceUnit": "585",
+      "NetAmount": 6090913800.461,
+      "StorageLocation": "1585",
+      "MaterialGroup": "p-7861585",
+      "OrderQuantityUnit": "585",
+      "ProductType": "85",
+      "MaterialType": "1585",
+      "IncotermsClassification": "585",
+      "IncotermsClassificationName": "ermsClassificationName-7861585",
+      "IncotermsTransferLocation": "ermsTransferLocation-7861585",
+      "DocumentCurrency": "61585",
+      "OrderQuantity": 156139124.701,
+      "Asnstatus": "Asnstatus-7861585",
+      "to_asnitem": {
+        "PurchasingDocument": "D-21905301"
+      }
+    }
+  ]
+}
+
+
+### ZP_MM_SP_PO_ASN_HEAD
+# @name ZP_MM_SP_PO_ASN_HEAD_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/ZP_MM_SP_PO_ASN_HEAD/D-21905301
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingDocument": "D-21905301",
+  "PurchasingDocumentCategory": "1",
+  "PurchaseContract": "t-21905301",
+  "CompanyCode": "5301",
+  "CompanyCodeName": "CompanyCodeName-21905301",
+  "Country": "301",
+  "CreatedByUser": "ser-21905301",
+  "Supplier": "r-21905301",
+  "SupplierName": "SupplierName-21905301",
+  "SupplierAccountGroup": "5301",
+  "AccountGroupName": "AccountGroupName-21905301",
+  "EmailAddress": "EmailAddress-21905301",
+  "BuyerEmail": "BuyerEmail-21905301",
+  "Plant": "5301",
+  "PlantName": "PlantName-21905301",
+  "PurchasingOrganization": "5301",
+  "PurchasingGroup": "301",
+  "POAmount": 4678367394.826,
+  "DocumentCurrency": "05301",
+  "PurchasingDocumentOrderDate": "2015-11-19",
+  "InvoicingParty": "y-21905301",
+  "Language": "01",
+  "IncotermsClassification": "301",
+  "IncotermsClassificationName": "rmsClassificationName-21905301",
+  "IncotermsTransferLocation": "rmsTransferLocation-21905301",
+  "PaymentTerms": "5301",
+  "PaymentTermsDescription": "PaymentTermsDescription-21905301",
+  "Status": "-21905301",
+  "to_asnitem": [
+    {
+      "PurchasingDocument": "EM-7861584",
+      "PurchasingDocumentItem": "61584",
+      "PurchasingDocumentCategory": "mentCategory-7861584",
+      "ItemType": "-7861584",
+      "Material": "Material-7861584",
+      "MaterialDescription": "MaterialDescription-7861584",
+      "CompanyCode": "1584",
+      "Plant": "1584",
+      "PlantName": "PlantName-7861584",
+      "ConfirmedQty": 8956972670.555,
+      "CreatedASNQty": 9252250124.86,
+      "NetPrice": 57879779.129,
+      "OrderPriceUnit": "584",
+      "NetAmount": 8852878242.258,
+      "StorageLocation": "1584",
+      "MaterialGroup": "p-7861584",
+      "OrderQuantityUnit": "584",
+      "ProductType": "84",
+      "MaterialType": "1584",
+      "IncotermsClassification": "584",
+      "IncotermsClassificationName": "ermsClassificationName-7861584",
+      "IncotermsTransferLocation": "ermsTransferLocation-7861584",
+      "DocumentCurrency": "61584",
+      "OrderQuantity": 3458772355.305,
+      "Asnstatus": "Asnstatus-7861584",
+      "to_asnitem": {
+        "PurchasingDocument": "D-21905301"
+      }
+    },
+    {
+      "PurchasingDocument": "EM-7861585",
+      "PurchasingDocumentItem": "61585",
+      "PurchasingDocumentCategory": "mentCategory-7861585",
+      "ItemType": "-7861585",
+      "Material": "Material-7861585",
+      "MaterialDescription": "MaterialDescription-7861585",
+      "CompanyCode": "1585",
+      "Plant": "1585",
+      "PlantName": "PlantName-7861585",
+      "ConfirmedQty": 9990281842.011,
+      "CreatedASNQty": 4105074489.74,
+      "NetPrice": 74777832.029,
+      "OrderPriceUnit": "585",
+      "NetAmount": 6090913800.461,
+      "StorageLocation": "1585",
+      "MaterialGroup": "p-7861585",
+      "OrderQuantityUnit": "585",
+      "ProductType": "85",
+      "MaterialType": "1585",
+      "IncotermsClassification": "585",
+      "IncotermsClassificationName": "ermsClassificationName-7861585",
+      "IncotermsTransferLocation": "ermsTransferLocation-7861585",
+      "DocumentCurrency": "61585",
+      "OrderQuantity": 156139124.701,
+      "Asnstatus": "Asnstatus-7861585",
+      "to_asnitem": {
+        "PurchasingDocument": "D-21905301"
+      }
+    }
+  ]
+}
+
+
+### ZP_MM_SP_PO_ASN_HEAD
+# @name ZP_MM_SP_PO_ASN_HEAD_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/ZP_MM_SP_PO_ASN_HEAD/D-21905301
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### ZP_MM_SP_PO_ASN_ITEM
+# @name ZP_MM_SP_PO_ASN_ITEM_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/ZP_MM_SP_PO_ASN_ITEM
+Authorization: Basic {{username}}:{{password}}
+
+
+### ZP_MM_SP_PO_ASN_ITEM
+# @name ZP_MM_SP_PO_ASN_ITEM_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/ZP_MM_SP_PO_ASN_ITEM
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingDocument": "EM-7861584",
+  "PurchasingDocumentItem": "61584",
+  "PurchasingDocumentCategory": "mentCategory-7861584",
+  "ItemType": "-7861584",
+  "Material": "Material-7861584",
+  "MaterialDescription": "MaterialDescription-7861584",
+  "CompanyCode": "1584",
+  "Plant": "1584",
+  "PlantName": "PlantName-7861584",
+  "ConfirmedQty": 8956972670.555,
+  "CreatedASNQty": 9252250124.86,
+  "NetPrice": 57879779.129,
+  "OrderPriceUnit": "584",
+  "NetAmount": 8852878242.258,
+  "StorageLocation": "1584",
+  "MaterialGroup": "p-7861584",
+  "OrderQuantityUnit": "584",
+  "ProductType": "84",
+  "MaterialType": "1584",
+  "IncotermsClassification": "584",
+  "IncotermsClassificationName": "ermsClassificationName-7861584",
+  "IncotermsTransferLocation": "ermsTransferLocation-7861584",
+  "DocumentCurrency": "61584",
+  "OrderQuantity": 3458772355.305,
+  "Asnstatus": "Asnstatus-7861584",
+  "to_asnitem": {
+    "PurchasingDocument": "D-21905301"
+  }
+}
+
+
+### ZP_MM_SP_PO_ASN_ITEM
+# @name ZP_MM_SP_PO_ASN_ITEM_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/ZP_MM_SP_PO_ASN_ITEM(PurchasingDocument='EM-7861584',PurchasingDocumentItem='61584')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PurchasingDocument": "EM-7861584",
+  "PurchasingDocumentItem": "61584",
+  "PurchasingDocumentCategory": "mentCategory-7861584",
+  "ItemType": "-7861584",
+  "Material": "Material-7861584",
+  "MaterialDescription": "MaterialDescription-7861584",
+  "CompanyCode": "1584",
+  "Plant": "1584",
+  "PlantName": "PlantName-7861584",
+  "ConfirmedQty": 8956972670.555,
+  "CreatedASNQty": 9252250124.86,
+  "NetPrice": 57879779.129,
+  "OrderPriceUnit": "584",
+  "NetAmount": 8852878242.258,
+  "StorageLocation": "1584",
+  "MaterialGroup": "p-7861584",
+  "OrderQuantityUnit": "584",
+  "ProductType": "84",
+  "MaterialType": "1584",
+  "IncotermsClassification": "584",
+  "IncotermsClassificationName": "ermsClassificationName-7861584",
+  "IncotermsTransferLocation": "ermsTransferLocation-7861584",
+  "DocumentCurrency": "61584",
+  "OrderQuantity": 3458772355.305,
+  "Asnstatus": "Asnstatus-7861584",
+  "to_asnitem": {
+    "PurchasingDocument": "D-21905301"
+  }
+}
+
+
+### ZP_MM_SP_PO_ASN_ITEM
+# @name ZP_MM_SP_PO_ASN_ITEM_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/ZP_MM_SP_PO_ASN_ITEM(PurchasingDocument='EM-7861584',PurchasingDocumentItem='61584')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### ZC_MM_SP_BUYER_VH
+# @name ZC_MM_SP_BUYER_VH_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/ZC_MM_SP_BUYER_VH
+Authorization: Basic {{username}}:{{password}}
+
+
+### ZC_MM_SP_BUYER_VH
+# @name ZC_MM_SP_BUYER_VH_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/ZC_MM_SP_BUYER_VH
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "UserName": "_VH-27214394",
+  "UserNameTxt": "UserNameTxt-27214394",
+  "Department": "Department-27214394",
+  "Function": "Function-27214394",
+  "Country": "394",
+  "BuyerEmail": "BuyerEmail-27214394"
+}
+
+
+### ZC_MM_SP_BUYER_VH
+# @name ZC_MM_SP_BUYER_VH_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/ZC_MM_SP_BUYER_VH/_VH-27214394
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "UserName": "_VH-27214394",
+  "UserNameTxt": "UserNameTxt-27214394",
+  "Department": "Department-27214394",
+  "Function": "Function-27214394",
+  "Country": "394",
+  "BuyerEmail": "BuyerEmail-27214394"
+}
+
+
+### ZC_MM_SP_BUYER_VH
+# @name ZC_MM_SP_BUYER_VH_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/ZC_MM_SP_BUYER_VH/_VH-27214394
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### ZC_MM_SP_INCOTERM_VH
+# @name ZC_MM_SP_INCOTERM_VH_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/ZC_MM_SP_INCOTERM_VH
+Authorization: Basic {{username}}:{{password}}
+
+
+### ZC_MM_SP_INCOTERM_VH
+# @name ZC_MM_SP_INCOTERM_VH_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/ZC_MM_SP_INCOTERM_VH
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "IncotermsClassification": "470",
+  "IncotermsClassificationName": "rmsClassificationName-28286470"
+}
+
+
+### ZC_MM_SP_INCOTERM_VH
+# @name ZC_MM_SP_INCOTERM_VH_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/ZC_MM_SP_INCOTERM_VH/470
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "IncotermsClassification": "470",
+  "IncotermsClassificationName": "rmsClassificationName-28286470"
+}
+
+
+### ZC_MM_SP_INCOTERM_VH
+# @name ZC_MM_SP_INCOTERM_VH_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/ZC_MM_SP_INCOTERM_VH/470
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__Currencies
+# @name SAP__Currencies_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__Currencies
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__Currencies
+# @name SAP__Currencies_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__Currencies
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "CurrencyCode": "92422",
+  "ISOCode": "422",
+  "Text": "Text-13992422",
+  "DecimalPlaces": 35
+}
+
+
+### SAP__Currencies
+# @name SAP__Currencies_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__Currencies/92422
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "CurrencyCode": "92422",
+  "ISOCode": "422",
+  "Text": "Text-13992422",
+  "DecimalPlaces": 35
+}
+
+
+### SAP__Currencies
+# @name SAP__Currencies_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__Currencies/92422
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__UnitsOfMeasure
+# @name SAP__UnitsOfMeasure_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__UnitsOfMeasure
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__UnitsOfMeasure
+# @name SAP__UnitsOfMeasure_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__UnitsOfMeasure
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "UnitCode": "557",
+  "ISOCode": "557",
+  "ExternalCode": "557",
+  "Text": "Text-16548557",
+  "DecimalPlaces": 42
+}
+
+
+### SAP__UnitsOfMeasure
+# @name SAP__UnitsOfMeasure_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__UnitsOfMeasure/557
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "UnitCode": "557",
+  "ISOCode": "557",
+  "ExternalCode": "557",
+  "Text": "Text-16548557",
+  "DecimalPlaces": 42
+}
+
+
+### SAP__UnitsOfMeasure
+# @name SAP__UnitsOfMeasure_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__UnitsOfMeasure/557
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__MyDocumentDescriptions
+# @name SAP__MyDocumentDescriptions_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__MyDocumentDescriptions
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__MyDocumentDescriptions
+# @name SAP__MyDocumentDescriptions_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__MyDocumentDescriptions
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "10888858-b6de-4496-8fb9-15ec9d063251",
+  "CreatedBy": "dBy-10888858",
+  "CreatedAt": "2016-12-07T00:00:00.000Z",
+  "FileName": "FileName-10888858",
+  "Title": "Title-10888858",
+  "Format": {
+    "Id": "14708735-346c-4494-944f-895c26ede23d"
+  },
+  "Signature": {
+    "Id": "30870919-5d38-433b-a89a-44779d9442ee"
+  },
+  "PDFStandard": {
+    "Id": "18977101-b4d7-4128-9a45-2fedfcdf9cf3"
+  },
+  "Hierarchy": {
+    "Id": "31009894-5c8a-45d8-a69e-e8cad6257390"
+  },
+  "Header": {
+    "Id": "5009191c-7599-431c-9a46-b8238019bebf"
+  },
+  "Footer": {
+    "Id": "1725826a-ea7c-4567-b7a6-fd30f587c069"
+  }
+}
+
+
+### SAP__MyDocumentDescriptions
+# @name SAP__MyDocumentDescriptions_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__MyDocumentDescriptions/10888858-b6de-4496-8fb9-15ec9d063251
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "10888858-b6de-4496-8fb9-15ec9d063251",
+  "CreatedBy": "dBy-10888858",
+  "CreatedAt": "2016-12-07T00:00:00.000Z",
+  "FileName": "FileName-10888858",
+  "Title": "Title-10888858",
+  "Format": {
+    "Id": "14708735-346c-4494-944f-895c26ede23d"
+  },
+  "Signature": {
+    "Id": "30870919-5d38-433b-a89a-44779d9442ee"
+  },
+  "PDFStandard": {
+    "Id": "18977101-b4d7-4128-9a45-2fedfcdf9cf3"
+  },
+  "Hierarchy": {
+    "Id": "31009894-5c8a-45d8-a69e-e8cad6257390"
+  },
+  "Header": {
+    "Id": "5009191c-7599-431c-9a46-b8238019bebf"
+  },
+  "Footer": {
+    "Id": "1725826a-ea7c-4567-b7a6-fd30f587c069"
+  }
+}
+
+
+### SAP__MyDocumentDescriptions
+# @name SAP__MyDocumentDescriptions_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__MyDocumentDescriptions/10888858-b6de-4496-8fb9-15ec9d063251
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__FormatSet
+# @name SAP__FormatSet_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__FormatSet
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__FormatSet
+# @name SAP__FormatSet_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__FormatSet
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "14708735-346c-4494-944f-895c26ede23d",
+  "FitToPage": {
+    "ErrorRecoveryBehavior": "14708735",
+    "IsEnabled": false,
+    "MinimumFontSize": 15
+  },
+  "FontSize": 85,
+  "Orientation": "n-14708735",
+  "PaperSize": "e-14708735",
+  "BorderSize": 78,
+  "MarginSize": 33,
+  "FontName": "FontName-14708735",
+  "Padding": 11
+}
+
+
+### SAP__FormatSet
+# @name SAP__FormatSet_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__FormatSet/14708735-346c-4494-944f-895c26ede23d
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "14708735-346c-4494-944f-895c26ede23d",
+  "FitToPage": {
+    "ErrorRecoveryBehavior": "14708735",
+    "IsEnabled": false,
+    "MinimumFontSize": 15
+  },
+  "FontSize": 85,
+  "Orientation": "n-14708735",
+  "PaperSize": "e-14708735",
+  "BorderSize": 78,
+  "MarginSize": 33,
+  "FontName": "FontName-14708735",
+  "Padding": 11
+}
+
+
+### SAP__FormatSet
+# @name SAP__FormatSet_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__FormatSet/14708735-346c-4494-944f-895c26ede23d
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__TableColumnsSet
+# @name SAP__TableColumnsSet_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__TableColumnsSet
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__TableColumnsSet
+# @name SAP__TableColumnsSet_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__TableColumnsSet
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "10834823-3246-4a0b-90de-e42777e52db1",
+  "Name": "SAP__TableColumnsSet-10834823",
+  "Header": "SAP__TableColumnsSet-10834823",
+  "HorizontalAlignment": "t-10834823"
+}
+
+
+### SAP__TableColumnsSet
+# @name SAP__TableColumnsSet_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__TableColumnsSet(Id=10834823-3246-4a0b-90de-e42777e52db1,Name='SAP__TableColumnsSet-10834823',Header='SAP__TableColumnsSet-10834823')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "10834823-3246-4a0b-90de-e42777e52db1",
+  "Name": "SAP__TableColumnsSet-10834823",
+  "Header": "SAP__TableColumnsSet-10834823",
+  "HorizontalAlignment": "t-10834823"
+}
+
+
+### SAP__TableColumnsSet
+# @name SAP__TableColumnsSet_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__TableColumnsSet(Id=10834823-3246-4a0b-90de-e42777e52db1,Name='SAP__TableColumnsSet-10834823',Header='SAP__TableColumnsSet-10834823')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__CoverPageSet
+# @name SAP__CoverPageSet_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__CoverPageSet
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__CoverPageSet
+# @name SAP__CoverPageSet_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__CoverPageSet
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Title": "SAP__CoverPageSet-28444760",
+  "Id": "28444760-6b54-4f81-a2c8-5366b9112a11",
+  "Name": "SAP__CoverPageSet-28444760",
+  "Value": "Value-28444760"
+}
+
+
+### SAP__CoverPageSet
+# @name SAP__CoverPageSet_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__CoverPageSet(Title='SAP__CoverPageSet-28444760',Id=28444760-6b54-4f81-a2c8-5366b9112a11,Name='SAP__CoverPageSet-28444760')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Title": "SAP__CoverPageSet-28444760",
+  "Id": "28444760-6b54-4f81-a2c8-5366b9112a11",
+  "Name": "SAP__CoverPageSet-28444760",
+  "Value": "Value-28444760"
+}
+
+
+### SAP__CoverPageSet
+# @name SAP__CoverPageSet_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__CoverPageSet(Title='SAP__CoverPageSet-28444760',Id=28444760-6b54-4f81-a2c8-5366b9112a11,Name='SAP__CoverPageSet-28444760')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__SignatureSet
+# @name SAP__SignatureSet_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__SignatureSet
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__SignatureSet
+# @name SAP__SignatureSet_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__SignatureSet
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "30870919-5d38-433b-a89a-44779d9442ee",
+  "DoSign": false,
+  "Reason": "Reason-30870919"
+}
+
+
+### SAP__SignatureSet
+# @name SAP__SignatureSet_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__SignatureSet/30870919-5d38-433b-a89a-44779d9442ee
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "30870919-5d38-433b-a89a-44779d9442ee",
+  "DoSign": false,
+  "Reason": "Reason-30870919"
+}
+
+
+### SAP__SignatureSet
+# @name SAP__SignatureSet_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__SignatureSet/30870919-5d38-433b-a89a-44779d9442ee
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__PDFStandardSet
+# @name SAP__PDFStandardSet_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__PDFStandardSet
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__PDFStandardSet
+# @name SAP__PDFStandardSet_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__PDFStandardSet
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "18977101-b4d7-4128-9a45-2fedfcdf9cf3",
+  "UsePDFAConformance": false,
+  "DoEnableAccessibility": false
+}
+
+
+### SAP__PDFStandardSet
+# @name SAP__PDFStandardSet_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__PDFStandardSet/18977101-b4d7-4128-9a45-2fedfcdf9cf3
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "18977101-b4d7-4128-9a45-2fedfcdf9cf3",
+  "UsePDFAConformance": false,
+  "DoEnableAccessibility": false
+}
+
+
+### SAP__PDFStandardSet
+# @name SAP__PDFStandardSet_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__PDFStandardSet/18977101-b4d7-4128-9a45-2fedfcdf9cf3
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__HierarchySet
+# @name SAP__HierarchySet_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__HierarchySet
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__HierarchySet
+# @name SAP__HierarchySet_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__HierarchySet
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "31009894-5c8a-45d8-a69e-e8cad6257390",
+  "DistanceFromRootElement": "DistanceFromRootElement-31009894",
+  "DrillStateElement": "DrillStateElement-31009894"
+}
+
+
+### SAP__HierarchySet
+# @name SAP__HierarchySet_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__HierarchySet/31009894-5c8a-45d8-a69e-e8cad6257390
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "31009894-5c8a-45d8-a69e-e8cad6257390",
+  "DistanceFromRootElement": "DistanceFromRootElement-31009894",
+  "DrillStateElement": "DrillStateElement-31009894"
+}
+
+
+### SAP__HierarchySet
+# @name SAP__HierarchySet_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__HierarchySet/31009894-5c8a-45d8-a69e-e8cad6257390
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__PDFHeaderSet
+# @name SAP__PDFHeaderSet_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__PDFHeaderSet
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__PDFHeaderSet
+# @name SAP__PDFHeaderSet_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__PDFHeaderSet
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "5009191c-7599-431c-9a46-b8238019bebf",
+  "Right": {
+    "Type": "Type-5009191"
+  },
+  "Left": {
+    "Type": "Type-5009191"
+  },
+  "Center": {
+    "Type": "Type-5009191"
+  }
+}
+
+
+### SAP__PDFHeaderSet
+# @name SAP__PDFHeaderSet_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__PDFHeaderSet/5009191c-7599-431c-9a46-b8238019bebf
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "5009191c-7599-431c-9a46-b8238019bebf",
+  "Right": {
+    "Type": "Type-5009191"
+  },
+  "Left": {
+    "Type": "Type-5009191"
+  },
+  "Center": {
+    "Type": "Type-5009191"
+  }
+}
+
+
+### SAP__PDFHeaderSet
+# @name SAP__PDFHeaderSet_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__PDFHeaderSet/5009191c-7599-431c-9a46-b8238019bebf
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__PDFFooterSet
+# @name SAP__PDFFooterSet_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__PDFFooterSet
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__PDFFooterSet
+# @name SAP__PDFFooterSet_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__PDFFooterSet
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "1725826a-ea7c-4567-b7a6-fd30f587c069",
+  "Right": {
+    "Type": "Type-172582"
+  },
+  "Left": {
+    "Type": "Type-172582"
+  },
+  "Center": {
+    "Type": "Type-172582"
+  }
+}
+
+
+### SAP__PDFFooterSet
+# @name SAP__PDFFooterSet_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__PDFFooterSet/1725826a-ea7c-4567-b7a6-fd30f587c069
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "Id": "1725826a-ea7c-4567-b7a6-fd30f587c069",
+  "Right": {
+    "Type": "Type-172582"
+  },
+  "Left": {
+    "Type": "Type-172582"
+  },
+  "Center": {
+    "Type": "Type-172582"
+  }
+}
+
+
+### SAP__PDFFooterSet
+# @name SAP__PDFFooterSet_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__PDFFooterSet/1725826a-ea7c-4567-b7a6-fd30f587c069
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__ValueHelpSet
+# @name SAP__ValueHelpSet_GET
+GET {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__ValueHelpSet
+Authorization: Basic {{username}}:{{password}}
+
+
+### SAP__ValueHelpSet
+# @name SAP__ValueHelpSet_POST
+POST {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__ValueHelpSet
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "VALUEHELP": "SAP__ValueHelpSet-1030311",
+  "FIELD_VALUE": "UE-1030311",
+  "DESCRIPTION": "DESCRIPTION-1030311"
+}
+
+
+### SAP__ValueHelpSet
+# @name SAP__ValueHelpSet_PATCH
+PATCH {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__ValueHelpSet/SAP__ValueHelpSet-1030311
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "VALUEHELP": "SAP__ValueHelpSet-1030311",
+  "FIELD_VALUE": "UE-1030311",
+  "DESCRIPTION": "DESCRIPTION-1030311"
+}
+
+
+### SAP__ValueHelpSet
+# @name SAP__ValueHelpSet_DELETE
+DELETE {{server}}/odata/v4/zp-mm-sp-po-asn-head-bnd/SAP__ValueHelpSet/SAP__ValueHelpSet-1030311
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}

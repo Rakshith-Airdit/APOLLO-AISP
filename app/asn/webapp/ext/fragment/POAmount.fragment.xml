@@ -1,0 +1,4 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m">
+<Text text="{= ${POAmount} + ' ' + ${DocumentCurrency} }" />
+	<!-- <Button core:require="{ handler: 'com/apollo/asn/asn/ext/fragment/POAmount'}" text="POAmount" press="handler.onPress" /> -->
+</core:FragmentDefinition>

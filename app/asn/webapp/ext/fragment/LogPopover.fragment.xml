@@ -1,0 +1,53 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Popover
+        title="Created ASN"
+        placement="Bottom"
+        showHeader="true"
+        contentMinWidth="10rem"
+        >
+
+        <!-- Wrap everything inside one VBox with core:require -->
+        <VBox
+            core:require="{ handler: 'com/apollo/asn/asn/ext/fragment/ShowLogs'}"
+            class="sapUiTinyMargin">
+
+            <!-- ASN List -->
+            <List
+                items="{asn>/asns}"
+                inset="false"
+                growing="true"
+                width="100%"
+                >
+                
+                <CustomListItem >
+                    <ObjectStatus
+                        text="{asn>asn}"
+                        active="true"
+                        inverted="true"
+                        state="Indication13"
+                        icon="sap-icon://shipping-status"
+                        press="handler.onAsnPress"
+                        class="sapUiTinyMarginBottom"
+                    />
+                </CustomListItem>
+
+            </List>
+
+            <!-- Footer -->
+            <!-- <Toolbar style="Clear">
+                <ToolbarSpacer />
+                <Button
+                    text="Close"
+                    press="handler.onCloseAsnDialog"
+                    type="Reject"
+                />
+            </Toolbar> -->
+            
+      
+        </VBox>
+        
+    </Popover>
+</core:FragmentDefinition>

@@ -1,0 +1,1257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Capabilities.V1.xml">
+    <edmx:Include Alias="Capabilities" Namespace="Org.OData.Capabilities.V1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+    <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+    <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/HTML5.xml">
+    <edmx:Include Alias="HTML5" Namespace="com.sap.vocabularies.HTML5.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+    <edmx:Include Alias="UI" Namespace="com.sap.vocabularies.UI.v1"/>
+  </edmx:Reference>
+  <edmx:DataServices>
+    <Schema Namespace="AISP.srv.SESCreationService.SESCreationService" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <Annotation Term="Core.Links">
+        <Collection>
+          <Record>
+            <PropertyValue Property="rel" String="author"/>
+            <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+          </Record>
+        </Collection>
+      </Annotation>
+      <EntityContainer Name="EntityContainer">
+        <EntitySet Name="SESHeaders" EntityType="AISP.srv.SESCreationService.SESCreationService.SESHeaders">
+          <NavigationPropertyBinding Path="to_sesitem" Target="SESItems"/>
+        </EntitySet>
+        <EntitySet Name="SESItems" EntityType="AISP.srv.SESCreationService.SESCreationService.SESItems">
+          <NavigationPropertyBinding Path="to_seshead" Target="SESHeaders"/>
+        </EntitySet>
+        <EntitySet Name="RejectionComments" EntityType="AISP.srv.SESCreationService.SESCreationService.RejectionComments"/>
+        <EntitySet Name="SESStatusValueHelp" EntityType="AISP.srv.SESCreationService.SESCreationService.SESStatusValueHelp"/>
+        <EntitySet Name="SESPOTypeValueHelp" EntityType="AISP.srv.SESCreationService.SESCreationService.SESPOTypeValueHelp"/>
+        <EntitySet Name="ServiceEntrySheet" EntityType="AISP.srv.SESCreationService.SESCreationService.ServiceEntrySheet">
+          <NavigationPropertyBinding Path="to_ServiceEntrySheetItem" Target="ServiceEntrySheetItem"/>
+        </EntitySet>
+        <EntitySet Name="ServiceEntrySheetItem" EntityType="AISP.srv.SESCreationService.SESCreationService.ServiceEntrySheetItem"/>
+        <EntitySet Name="SESCreatedHeaders" EntityType="AISP.srv.SESCreationService.SESCreationService.SESCreatedHeaders">
+          <NavigationPropertyBinding Path="to_sesitem" Target="SESCreatedItems"/>
+          <NavigationPropertyBinding Path="to_sescomments" Target="SESComments"/>
+          <NavigationPropertyBinding Path="to_seslogs" Target="SESCreationLogs"/>
+          <NavigationPropertyBinding Path="to_sesattachments" Target="SESAttachments"/>
+          <NavigationPropertyBinding Path="to_serviceEntrySheet" Target="ServiceEntrySheet"/>
+          <NavigationPropertyBinding Path="to_rejectedComments" Target="RejectionComments"/>
+        </EntitySet>
+        <EntitySet Name="SESCreatedItems" EntityType="AISP.srv.SESCreationService.SESCreationService.SESCreatedItems">
+          <NavigationPropertyBinding Path="to_seshead" Target="SESCreatedHeaders"/>
+        </EntitySet>
+        <EntitySet Name="SESComments" EntityType="AISP.srv.SESCreationService.SESCreationService.SESComments"/>
+        <EntitySet Name="SESAttachments" EntityType="AISP.srv.SESCreationService.SESCreationService.SESAttachments"/>
+        <EntitySet Name="SESCreationLogs" EntityType="AISP.srv.SESCreationService.SESCreationService.SESCreationLogs"/>
+        <ActionImport Name="createSES" Action="AISP.srv.SESCreationService.SESCreationService.createSES"/>
+        <ActionImport Name="updateSES" Action="AISP.srv.SESCreationService.SESCreationService.updateSES"/>
+        <ActionImport Name="uploadFile" Action="AISP.srv.SESCreationService.SESCreationService.uploadFile"/>
+      </EntityContainer>
+      <EntityType Name="SESHeaders">
+        <Key>
+          <PropertyRef Name="PurchasingDocument"/>
+        </Key>
+        <Property Name="PurchasingDocument" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PurchasingDocumentCategory" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PurchasingDocumentType" Type="Edm.String" MaxLength="4"/>
+        <Property Name="POType" Type="Edm.String" MaxLength="9"/>
+        <Property Name="TotalOrderQty" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="TotalServicedQty" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="Status" Type="Edm.String" MaxLength="9"/>
+        <Property Name="CompanyCode" Type="Edm.String" MaxLength="4"/>
+        <Property Name="CompanyCodeName" Type="Edm.String" MaxLength="25"/>
+        <Property Name="Country" Type="Edm.String" MaxLength="3"/>
+        <Property Name="TaxReturnCountry" Type="Edm.String" MaxLength="3"/>
+        <Property Name="CreationDate" Type="Edm.Date"/>
+        <Property Name="LastChangeDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="CreatedByUser" Type="Edm.String" MaxLength="12"/>
+        <Property Name="BuyerEmail" Type="Edm.String" MaxLength="241"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10"/>
+        <Property Name="SupplierFullName" Type="Edm.String" MaxLength="220"/>
+        <Property Name="SupplierAccountGroup" Type="Edm.String" MaxLength="4"/>
+        <Property Name="EmailAddress" Type="Edm.String" MaxLength="241"/>
+        <Property Name="PurchasingOrganization" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PurchasingGroup" Type="Edm.String" MaxLength="3"/>
+        <Property Name="DocumentCurrency" Type="Edm.String" MaxLength="5"/>
+        <Property Name="PODate" Type="Edm.Date"/>
+        <Property Name="Language" Type="Edm.String" MaxLength="2"/>
+        <Property Name="ValidityStartDate" Type="Edm.Date"/>
+        <Property Name="ValidityEndDate" Type="Edm.Date"/>
+        <Property Name="Incoterm" Type="Edm.String" MaxLength="3"/>
+        <Property Name="IncotermText" Type="Edm.String" MaxLength="30"/>
+        <Property Name="PurchasingProcessingStatus" Type="Edm.String" MaxLength="2"/>
+        <NavigationProperty Name="to_sesitem" Type="Collection(AISP.srv.SESCreationService.SESCreationService.SESItems)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <Property Name="ServicePeriodStartDate" Type="Edm.Date"/>
+        <Property Name="ServicePeriodEndDate" Type="Edm.Date"/>
+        <Property Name="QuantityRequestedForApproval" Type="Edm.Int32"/>
+        <Property Name="TotalServiceEntrySheetValue" Type="Edm.Decimal" Precision="13" Scale="3"/>
+      </EntityType>
+      <EntityType Name="SESItems">
+        <Key>
+          <PropertyRef Name="PurchasingDocument"/>
+          <PropertyRef Name="PurchasingDocumentItem"/>
+        </Key>
+        <Property Name="PurchasingDocument" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PurchasingDocumentItem" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="PurchasingDocumentCategory" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PurchasingDocumentDeletionCode" Type="Edm.String" MaxLength="1"/>
+        <Property Name="Material" Type="Edm.String" MaxLength="18"/>
+        <Property Name="MaterialName" Type="Edm.String" MaxLength="40"/>
+        <Property Name="CompanyCode" Type="Edm.String" MaxLength="4"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4"/>
+        <Property Name="ServiceType" Type="Edm.String" MaxLength="9"/>
+        <Property Name="ServicedQty" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="RemainingQty" Type="Edm.Decimal" Precision="14" Scale="3"/>
+        <Property Name="Status" Type="Edm.String" MaxLength="9"/>
+        <Property Name="StorageLocation" Type="Edm.String" MaxLength="4"/>
+        <Property Name="MaterialGroup" Type="Edm.String" MaxLength="9"/>
+        <Property Name="OrderQuantityUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="NetPriceQuantity" Type="Edm.Decimal" Precision="5" Scale="0"/>
+        <Property Name="DocumentCurrency" Type="Edm.String" MaxLength="5"/>
+        <Property Name="ProductType" Type="Edm.String" MaxLength="2"/>
+        <Property Name="MaterialType" Type="Edm.String" MaxLength="4"/>
+        <Property Name="IncotermsClassification" Type="Edm.String" MaxLength="3"/>
+        <Property Name="SupplierConfirmationControlKey" Type="Edm.String" MaxLength="4"/>
+        <Property Name="BaseUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="PerformancePeriodStartDate" Type="Edm.Date"/>
+        <Property Name="PerformancePeriodEndDate" Type="Edm.Date"/>
+        <Property Name="PurchasingDocumentItemCategory" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OverallLimitAmount" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="OrderPriceUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="AccountAssignmentCategory" Type="Edm.String" MaxLength="1"/>
+        <Property Name="NetAmount" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="OrderQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="ConfirmedQty" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="NetPriceAmount" Type="Edm.Decimal" Precision="11" Scale="3"/>
+        <Property Name="TargetAmount" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="IsOrderAcknRqd" Type="Edm.Boolean"/>
+        <Property Name="StockType" Type="Edm.String" MaxLength="1"/>
+        <Property Name="TaxCode" Type="Edm.String" MaxLength="2"/>
+        <Property Name="CostCenter" Type="Edm.String" MaxLength="10"/>
+        <Property Name="GLAccount" Type="Edm.String" MaxLength="10"/>
+        <Property Name="CreationTime" Type="Edm.TimeOfDay"/>
+        <Property Name="CreationDate" Type="Edm.Date"/>
+        <NavigationProperty Name="to_seshead" Type="AISP.srv.SESCreationService.SESCreationService.SESHeaders"/>
+      </EntityType>
+      <EntityType Name="RejectionComments">
+        <Key>
+          <PropertyRef Name="Serviceentrysheet"/>
+        </Key>
+        <Property Name="Serviceentrysheet" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="CreaDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="CreaUname" Type="Edm.String" MaxLength="12"/>
+        <Property Name="top_wi_id" Type="Edm.String" MaxLength="12"/>
+        <Property Name="Comments" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="SESStatusValueHelp">
+        <Key>
+          <PropertyRef Name="code"/>
+        </Key>
+        <Property Name="code" Type="Edm.String" Nullable="false"/>
+        <Property Name="description" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="SESPOTypeValueHelp">
+        <Key>
+          <PropertyRef Name="code"/>
+        </Key>
+        <Property Name="code" Type="Edm.String" Nullable="false"/>
+        <Property Name="description" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="ServiceEntrySheet">
+        <Key>
+          <PropertyRef Name="ServiceEntrySheet"/>
+        </Key>
+        <Property Name="ServiceEntrySheet" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="ApprovalDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="ApprovalStatus" Type="Edm.String" MaxLength="2"/>
+        <Property Name="SESWorkflowStatus" Type="Edm.String" MaxLength="2"/>
+        <Property Name="CreatedByUser" Type="Edm.String" MaxLength="12"/>
+        <Property Name="CreationDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="PurchasingOrganization" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PurchasingGroup" Type="Edm.String" MaxLength="3"/>
+        <Property Name="IsEndOfPurposeBlocked" Type="Edm.String" MaxLength="1"/>
+        <Property Name="Currency" Type="Edm.String" MaxLength="5"/>
+        <Property Name="IsDeleted" Type="Edm.String" MaxLength="1"/>
+        <Property Name="LastChangeDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="LastChangedByUser" Type="Edm.String" MaxLength="12"/>
+        <Property Name="MaterialDocument" Type="Edm.String" MaxLength="10"/>
+        <Property Name="MaterialDocumentYear" Type="Edm.String" MaxLength="4"/>
+        <Property Name="OriginObjectType" Type="Edm.String" MaxLength="2"/>
+        <Property Name="PurchaseOrder" Type="Edm.String" MaxLength="10"/>
+        <Property Name="ResponsiblePerson" Type="Edm.String" MaxLength="8"/>
+        <Property Name="ServiceEntrySheetName" Type="Edm.String" MaxLength="40"/>
+        <Property Name="ServiceEntrySheetUUID" Type="Edm.Guid"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10"/>
+        <Property Name="PurgDocExternalSystem" Type="Edm.String" MaxLength="60"/>
+        <Property Name="PurgDocExternalReference" Type="Edm.String" MaxLength="70"/>
+        <Property Name="ExternalRevisionDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="PostingDate" Type="Edm.Date"/>
+        <NavigationProperty Name="to_ServiceEntrySheetItem" Type="Collection(AISP.srv.SESCreationService.SESCreationService.ServiceEntrySheetItem)"/>
+      </EntityType>
+      <EntityType Name="ServiceEntrySheetItem">
+        <Key>
+          <PropertyRef Name="ServiceEntrySheet"/>
+          <PropertyRef Name="ServiceEntrySheetItem"/>
+        </Key>
+        <Property Name="ServiceEntrySheet" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="ServiceEntrySheetItem" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="AccountAssignmentCategory" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ConfirmedQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="CreatedByUser" Type="Edm.String" MaxLength="12"/>
+        <Property Name="CreationDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="PurchasingOrganization" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PurchasingGroup" Type="Edm.String" MaxLength="3"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4"/>
+        <Property Name="Currency" Type="Edm.String" MaxLength="5"/>
+        <Property Name="IsDeleted" Type="Edm.String" MaxLength="1"/>
+        <Property Name="LastChangeDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="LastChangedByUser" Type="Edm.String" MaxLength="12"/>
+        <Property Name="SESItemMaterialGroupIsInitial" Type="Edm.Boolean"/>
+        <Property Name="MaterialGroup" Type="Edm.String" MaxLength="9"/>
+        <Property Name="MultipleAcctAssgmtDistribution" Type="Edm.String" MaxLength="1"/>
+        <Property Name="NetAmount" Type="Edm.Decimal" Precision="14" Scale="3"/>
+        <Property Name="NetPriceAmount" Type="Edm.Decimal" Precision="14" Scale="3"/>
+        <Property Name="OriginObject" Type="Edm.String" MaxLength="12"/>
+        <Property Name="PurchaseOrder" Type="Edm.String" MaxLength="10"/>
+        <Property Name="PurchaseOrderItem" Type="Edm.String" MaxLength="5"/>
+        <Property Name="PurchaseContract" Type="Edm.String" MaxLength="10"/>
+        <Property Name="PurchaseContractItem" Type="Edm.String" MaxLength="5"/>
+        <Property Name="QuantityUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="Service" Type="Edm.String" MaxLength="40"/>
+        <Property Name="ServiceEntrySheetItemDesc" Type="Edm.String" MaxLength="40"/>
+        <Property Name="ServiceEntrySheetItemUUID" Type="Edm.Guid"/>
+        <Property Name="ServiceEntrySheetUUID" Type="Edm.Guid"/>
+        <Property Name="ServicePerformanceDate" Type="Edm.Date"/>
+        <Property Name="ServicePerformanceEndDate" Type="Edm.Date"/>
+        <Property Name="ServicePerformer" Type="Edm.String" MaxLength="10"/>
+        <Property Name="WorkItem" Type="Edm.String" MaxLength="10"/>
+        <Property Name="PurgDocItemExternalReference" Type="Edm.String" MaxLength="70"/>
+        <Property Name="SESItemIsFinalEntry" Type="Edm.Boolean"/>
+        <Property Name="SESItemTaxCodeIsInitial" Type="Edm.Boolean"/>
+        <Property Name="TaxCode" Type="Edm.String" MaxLength="2"/>
+        <Property Name="SESItemTaxCountryCodeIsInitial" Type="Edm.Boolean"/>
+        <Property Name="TaxCountry" Type="Edm.String" MaxLength="3"/>
+        <Property Name="SESItmTaxJurisdictionIsInitial" Type="Edm.Boolean"/>
+        <Property Name="TaxJurisdiction" Type="Edm.String" MaxLength="15"/>
+      </EntityType>
+      <EntityType Name="SESCreatedHeaders">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="PurchasingDocument" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PurchasingDocumentCategory" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PurchasingDocumentType" Type="Edm.String" MaxLength="4"/>
+        <Property Name="POType" Type="Edm.String" MaxLength="9"/>
+        <Property Name="TotalOrderQty" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="TotalServicedQty" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="Status" Type="Edm.String" MaxLength="9"/>
+        <Property Name="CompanyCode" Type="Edm.String" MaxLength="4"/>
+        <Property Name="CompanyCodeName" Type="Edm.String" MaxLength="25"/>
+        <Property Name="Country" Type="Edm.String" MaxLength="3"/>
+        <Property Name="TaxReturnCountry" Type="Edm.String" MaxLength="3"/>
+        <Property Name="CreationDate" Type="Edm.Date"/>
+        <Property Name="LastChangeDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="CreatedByUser" Type="Edm.String" MaxLength="12"/>
+        <Property Name="BuyerEmail" Type="Edm.String" MaxLength="241"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10"/>
+        <Property Name="SupplierFullName" Type="Edm.String" MaxLength="220"/>
+        <Property Name="SupplierAccountGroup" Type="Edm.String" MaxLength="4"/>
+        <Property Name="EmailAddress" Type="Edm.String" MaxLength="241"/>
+        <Property Name="PurchasingOrganization" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PurchasingGroup" Type="Edm.String" MaxLength="3"/>
+        <Property Name="DocumentCurrency" Type="Edm.String" MaxLength="5"/>
+        <Property Name="PODate" Type="Edm.Date"/>
+        <Property Name="Language" Type="Edm.String" MaxLength="2"/>
+        <Property Name="ValidityStartDate" Type="Edm.Date"/>
+        <Property Name="ValidityEndDate" Type="Edm.Date"/>
+        <Property Name="Incoterm" Type="Edm.String" MaxLength="3"/>
+        <Property Name="IncotermText" Type="Edm.String" MaxLength="30"/>
+        <Property Name="PurchasingProcessingStatus" Type="Edm.String" MaxLength="2"/>
+        <Property Name="TotalServiceEntrySheetValue" Type="Edm.Int32"/>
+        <Property Name="ServiceEntrySheet" Type="Edm.String"/>
+        <NavigationProperty Name="to_sesitem" Type="Collection(AISP.srv.SESCreationService.SESCreationService.SESCreatedItems)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="to_sescomments" Type="Collection(AISP.srv.SESCreationService.SESCreationService.SESComments)"/>
+        <NavigationProperty Name="to_seslogs" Type="Collection(AISP.srv.SESCreationService.SESCreationService.SESCreationLogs)"/>
+        <NavigationProperty Name="to_sesattachments" Type="Collection(AISP.srv.SESCreationService.SESCreationService.SESAttachments)"/>
+        <NavigationProperty Name="to_serviceEntrySheet" Type="AISP.srv.SESCreationService.SESCreationService.ServiceEntrySheet">
+          <ReferentialConstraint Property="ServiceEntrySheet" ReferencedProperty="ServiceEntrySheet"/>
+        </NavigationProperty>
+        <NavigationProperty Name="to_rejectedComments" Type="AISP.srv.SESCreationService.SESCreationService.RejectionComments">
+          <ReferentialConstraint Property="ServiceEntrySheet" ReferencedProperty="Serviceentrysheet"/>
+        </NavigationProperty>
+      </EntityType>
+      <EntityType Name="SESCreatedItems">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="SESHeaderID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="PurchasingDocument" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="PurchasingDocumentItem" Type="Edm.String" MaxLength="5" Nullable="false"/>
+        <Property Name="PurchasingDocumentCategory" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PurchasingDocumentDeletionCode" Type="Edm.String" MaxLength="1"/>
+        <Property Name="Material" Type="Edm.String" MaxLength="18"/>
+        <Property Name="MaterialName" Type="Edm.String" MaxLength="40"/>
+        <Property Name="CompanyCode" Type="Edm.String" MaxLength="4"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4"/>
+        <Property Name="ServiceType" Type="Edm.String" MaxLength="9"/>
+        <Property Name="ServicedQty" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="RemainingQty" Type="Edm.Decimal" Precision="14" Scale="3"/>
+        <Property Name="CurrentQuantity" Type="Edm.Int32"/>
+        <Property Name="Status" Type="Edm.String" MaxLength="9"/>
+        <Property Name="StorageLocation" Type="Edm.String" MaxLength="4"/>
+        <Property Name="MaterialGroup" Type="Edm.String" MaxLength="9"/>
+        <Property Name="OrderQuantityUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="NetPriceQuantity" Type="Edm.Decimal" Precision="5" Scale="0"/>
+        <Property Name="DocumentCurrency" Type="Edm.String" MaxLength="5"/>
+        <Property Name="ProductType" Type="Edm.String" MaxLength="2"/>
+        <Property Name="MaterialType" Type="Edm.String" MaxLength="4"/>
+        <Property Name="IncotermsClassification" Type="Edm.String" MaxLength="3"/>
+        <Property Name="SupplierConfirmationControlKey" Type="Edm.String" MaxLength="4"/>
+        <Property Name="BaseUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="PerformancePeriodStartDate" Type="Edm.Date"/>
+        <Property Name="PerformancePeriodEndDate" Type="Edm.Date"/>
+        <Property Name="PurchasingDocumentItemCategory" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OverallLimitAmount" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="OrderPriceUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="AccountAssignmentCategory" Type="Edm.String" MaxLength="1"/>
+        <Property Name="NetAmount" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="OrderQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="ConfirmedQty" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="NetPriceAmount" Type="Edm.Decimal" Precision="11" Scale="3"/>
+        <Property Name="TargetAmount" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="IsOrderAcknRqd" Type="Edm.Boolean"/>
+        <Property Name="StockType" Type="Edm.String" MaxLength="1"/>
+        <Property Name="TaxCode" Type="Edm.String" MaxLength="2"/>
+        <Property Name="CostCenter" Type="Edm.String" MaxLength="10"/>
+        <Property Name="GLAccount" Type="Edm.String" MaxLength="10"/>
+        <Property Name="CreationTime" Type="Edm.TimeOfDay"/>
+        <Property Name="CreationDate" Type="Edm.Date"/>
+        <Property Name="ServicePeriodStartDate" Type="Edm.Date"/>
+        <Property Name="ServicePeriodEndDate" Type="Edm.Date"/>
+        <Property Name="QuantityRequestedForApproval" Type="Edm.Int32"/>
+        <NavigationProperty Name="to_seshead" Type="AISP.srv.SESCreationService.SESCreationService.SESCreatedHeaders">
+          <ReferentialConstraint Property="SESHeaderID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+      </EntityType>
+      <EntityType Name="SESComments">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="SESHeaderID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="PurchasingDocument" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="CommentMessage" Type="Edm.String" MaxLength="200"/>
+      </EntityType>
+      <EntityType Name="SESAttachments">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="application" Type="Edm.String"/>
+        <Property Name="applicationPrimaryKey" Type="Edm.Guid"/>
+        <Property Name="url" Type="Edm.String"/>
+        <Property Name="filename" Type="Edm.String"/>
+        <Property Name="mimeType" Type="Edm.String" DefaultValue="application/octet-stream"/>
+        <Property Name="content" Type="Edm.Stream"/>
+        <Property Name="hash" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="SESCreationLogs">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="SESHeaderID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="PurchasingDocument" Type="Edm.String"/>
+        <Property Name="Action" Type="Edm.String"/>
+        <Property Name="Comment" Type="Edm.String"/>
+        <Property Name="Status" Type="Edm.String"/>
+        <Property Name="Amount" Type="Edm.Decimal" Precision="15" Scale="2"/>
+      </EntityType>
+      <ComplexType Name="SESResponse">
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.String"/>
+      </ComplexType>
+      <ComplexType Name="SESHeaderData">
+        <Property Name="PurchasingDocument" Type="Edm.String" MaxLength="10"/>
+        <Property Name="PurchasingDocumentCategory" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PurchasingDocumentType" Type="Edm.String" MaxLength="4"/>
+        <Property Name="POType" Type="Edm.String" MaxLength="9"/>
+        <Property Name="TotalOrderQty" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="TotalServicedQty" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="CompanyCode" Type="Edm.String" MaxLength="4"/>
+        <Property Name="CompanyCodeName" Type="Edm.String" MaxLength="200"/>
+        <Property Name="Country" Type="Edm.String" MaxLength="3"/>
+        <Property Name="TaxReturnCountry" Type="Edm.String" MaxLength="3"/>
+        <Property Name="BuyerEmail" Type="Edm.String" MaxLength="241"/>
+        <Property Name="Supplier" Type="Edm.String" MaxLength="10"/>
+        <Property Name="SupplierFullName" Type="Edm.String" MaxLength="220"/>
+        <Property Name="Language" Type="Edm.String" MaxLength="20"/>
+        <Property Name="SupplierAccountGroup" Type="Edm.String" MaxLength="4"/>
+        <Property Name="EmailAddress" Type="Edm.String" MaxLength="241"/>
+        <Property Name="PurchasingOrganization" Type="Edm.String" MaxLength="4"/>
+        <Property Name="PurchasingGroup" Type="Edm.String" MaxLength="3"/>
+        <Property Name="DocumentCurrency" Type="Edm.String" MaxLength="5"/>
+        <Property Name="PODate" Type="Edm.Date"/>
+        <Property Name="ValidityStartDate" Type="Edm.Date"/>
+        <Property Name="ValidityEndDate" Type="Edm.Date"/>
+        <Property Name="Incoterm" Type="Edm.String" MaxLength="3"/>
+        <Property Name="IncotermText" Type="Edm.String" MaxLength="30"/>
+        <Property Name="PurchasingProcessingStatus" Type="Edm.String" MaxLength="2"/>
+      </ComplexType>
+      <ComplexType Name="SESItemData">
+        <Property Name="PurchasingDocument" Type="Edm.String" MaxLength="10"/>
+        <Property Name="PurchasingDocumentItem" Type="Edm.String" MaxLength="5"/>
+        <Property Name="PurchasingDocumentCategory" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PurchasingDocumentDeletionCode" Type="Edm.String" MaxLength="1"/>
+        <Property Name="Material" Type="Edm.String" MaxLength="18"/>
+        <Property Name="MaterialName" Type="Edm.String" MaxLength="40"/>
+        <Property Name="CompanyCode" Type="Edm.String" MaxLength="4"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4"/>
+        <Property Name="ServiceType" Type="Edm.String" MaxLength="9"/>
+        <Property Name="ServicedQty" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="RemainingQty" Type="Edm.Decimal" Precision="14" Scale="3"/>
+        <Property Name="Status" Type="Edm.String" MaxLength="9"/>
+        <Property Name="StorageLocation" Type="Edm.String" MaxLength="4"/>
+        <Property Name="MaterialGroup" Type="Edm.String" MaxLength="9"/>
+        <Property Name="OrderQuantityUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="NetPriceQuantity" Type="Edm.Decimal" Precision="5" Scale="0"/>
+        <Property Name="DocumentCurrency" Type="Edm.String" MaxLength="5"/>
+        <Property Name="ProductType" Type="Edm.String" MaxLength="2"/>
+        <Property Name="MaterialType" Type="Edm.String" MaxLength="4"/>
+        <Property Name="IncotermsClassification" Type="Edm.String" MaxLength="3"/>
+        <Property Name="SupplierConfirmationControlKey" Type="Edm.String" MaxLength="4"/>
+        <Property Name="BaseUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="PurchasingDocumentItemCategory" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OverallLimitAmount" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="OrderPriceUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="AccountAssignmentCategory" Type="Edm.String" MaxLength="1"/>
+        <Property Name="NetAmount" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="OrderQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="ConfirmedQty" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="NetPriceAmount" Type="Edm.Decimal" Precision="11" Scale="3"/>
+        <Property Name="TargetAmount" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="IsOrderAcknRqd" Type="Edm.Boolean"/>
+        <Property Name="StockType" Type="Edm.String" MaxLength="1"/>
+        <Property Name="TaxCode" Type="Edm.String" MaxLength="2"/>
+        <Property Name="CostCenter" Type="Edm.String" MaxLength="10"/>
+        <Property Name="GLAccount" Type="Edm.String" MaxLength="10"/>
+        <Property Name="ServicePeriodStartDate" Type="Edm.Date"/>
+        <Property Name="ServicePeriodEndDate" Type="Edm.Date"/>
+        <Property Name="PerformancePeriodStartDate" Type="Edm.Date"/>
+        <Property Name="PerformancePeriodEndDate" Type="Edm.Date"/>
+        <Property Name="QuantityRequestedForApproval" Type="Edm.Int32"/>
+        <Property Name="CurrentQuantity" Type="Edm.Int32"/>
+      </ComplexType>
+      <ComplexType Name="SESAttachmentData">
+        <Property Name="attachmentID" Type="Edm.Guid"/>
+        <Property Name="application" Type="Edm.String"/>
+        <Property Name="applicationPrimaryKey" Type="Edm.Guid"/>
+        <Property Name="url" Type="Edm.String"/>
+        <Property Name="content" Type="Edm.Stream"/>
+        <Property Name="mimeType" Type="Edm.String" DefaultValue="application/octet-stream"/>
+        <Property Name="filename" Type="Edm.String"/>
+        <Property Name="hash" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.String"/>
+      </ComplexType>
+      <Action Name="createSES" IsBound="false">
+        <Parameter Name="header" Type="AISP.srv.SESCreationService.SESCreationService.SESHeaderData"/>
+        <Parameter Name="items" Type="Collection(AISP.srv.SESCreationService.SESCreationService.SESItemData)" Nullable="true"/>
+        <Parameter Name="attachments" Type="Collection(AISP.srv.SESCreationService.SESCreationService.SESAttachmentData)" Nullable="true"/>
+        <Parameter Name="comment" Type="Edm.String" MaxLength="200"/>
+        <ReturnType Type="AISP.srv.SESCreationService.SESCreationService.SESResponse"/>
+      </Action>
+      <Action Name="updateSES" IsBound="false">
+        <Parameter Name="header" Type="AISP.srv.SESCreationService.SESCreationService.SESHeaderData"/>
+        <Parameter Name="items" Type="Collection(AISP.srv.SESCreationService.SESCreationService.SESItemData)" Nullable="true"/>
+        <ReturnType Type="AISP.srv.SESCreationService.SESCreationService.SESResponse"/>
+      </Action>
+      <Action Name="uploadFile" IsBound="false">
+        <Parameter Name="content" Type="Edm.Stream"/>
+        <Parameter Name="mimeType" Type="Edm.String"/>
+        <Parameter Name="fileName" Type="Edm.String"/>
+        <Parameter Name="applicationPrimaryKey" Type="Edm.Guid"/>
+        <ReturnType Type="Edm.String"/>
+      </Action>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESAttachmentData/content">
+        <Annotation Term="Core.MediaType" Path="mimeType"/>
+        <Annotation Term="Core.ContentDisposition">
+          <Record Type="Core.ContentDispositionType">
+            <PropertyValue Property="Filename" Path="filename"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESAttachmentData/mimeType">
+        <Annotation Term="Core.IsMediaType" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESHeaders">
+        <Annotation Term="UI.SelectionFields">
+          <Collection>
+            <PropertyPath>PurchasingDocument</PropertyPath>
+            <PropertyPath>POType</PropertyPath>
+            <PropertyPath>PODate</PropertyPath>
+            <PropertyPath>CreatedByUser</PropertyPath>
+            <PropertyPath>Status</PropertyPath>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.SelectionPresentationVariant" Qualifier="tableView">
+          <Record Type="UI.SelectionPresentationVariantType">
+            <PropertyValue Property="PresentationVariant">
+              <Record Type="UI.PresentationVariantType">
+                <PropertyValue Property="Visualizations">
+                  <Collection>
+                    <AnnotationPath>@UI.LineItem</AnnotationPath>
+                  </Collection>
+                </PropertyValue>
+                <PropertyValue Property="SortOrder">
+                  <Collection>
+                    <Record Type="Common.SortOrderType">
+                      <PropertyValue Property="Property" PropertyPath="PurchasingDocument"/>
+                      <PropertyValue Property="Descending" Bool="true"/>
+                    </Record>
+                  </Collection>
+                </PropertyValue>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="SelectionVariant">
+              <Record Type="UI.SelectionVariantType">
+                <PropertyValue Property="SelectOptions">
+                  <Collection/>
+                </PropertyValue>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Text" String="Open Service PO"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="List of Purchase Order"/>
+            <PropertyValue Property="TypeNamePlural" String="List of Purchase Orders"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="PurchasingDocument"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Description">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="PurchasingDocumentType"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Initials" Path="PurchasingDocument"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.HeaderFacets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="SESHeaderSection1"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#SESHeaderSection1"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="SESHeaderSection2"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#SESHeaderSection2"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="SESHeaderSection1">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="POType"/>
+                  <PropertyValue Property="Label" String="Process Code"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="PurchasingDocumentType"/>
+                  <PropertyValue Property="Label" String="Document Type"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="PODate"/>
+                  <PropertyValue Property="Label" String="PO Date"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="SESHeaderSection2">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="CreatedByUser"/>
+                  <PropertyValue Property="Label" String="Created By"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="BuyerEmail"/>
+                  <PropertyValue Property="Label" String="Buyer"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="PODate"/>
+                  <PropertyValue Property="Label" String="PO Date"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PurchasingDocument"/>
+              <PropertyValue Property="Label" String="PurchasingDocument"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PODate"/>
+              <PropertyValue Property="Label" String="PODate"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="CreatedByUser"/>
+              <PropertyValue Property="Label" String="CreatedByUser"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.EntityContainer/SESHeaders">
+        <Annotation Term="UI.SelectionPresentationVariant" Qualifier="tableView">
+          <Record Type="UI.SelectionPresentationVariantType">
+            <PropertyValue Property="PresentationVariant">
+              <Record Type="UI.PresentationVariantType">
+                <PropertyValue Property="Visualizations">
+                  <Collection>
+                    <AnnotationPath>@UI.LineItem</AnnotationPath>
+                  </Collection>
+                </PropertyValue>
+                <PropertyValue Property="SortOrder">
+                  <Collection>
+                    <Record Type="Common.SortOrderType">
+                      <PropertyValue Property="Property" PropertyPath="PurchasingDocument"/>
+                      <PropertyValue Property="Descending" Bool="true"/>
+                    </Record>
+                  </Collection>
+                </PropertyValue>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="SelectionVariant">
+              <Record Type="UI.SelectionVariantType">
+                <PropertyValue Property="SelectOptions">
+                  <Collection/>
+                </PropertyValue>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Text" String="Open Service PO"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.FilterRestrictions">
+          <Record Type="Capabilities.FilterRestrictionsType">
+            <PropertyValue Property="FilterExpressionRestrictions">
+              <Collection>
+                <Record Type="Capabilities.FilterExpressionRestrictionType">
+                  <PropertyValue Property="Property" PropertyPath="PODate"/>
+                  <PropertyValue Property="AllowedExpressions" String="SingleRange"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESHeaders/PurchasingDocument">
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="SESHeaders"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="PurchasingDocument"/>
+                  <PropertyValue Property="ValueListProperty" String="PurchasingDocument"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESHeaders/POType">
+        <Annotation Term="Common.ValueListWithFixedValues" Bool="true"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="SESPOTypeValueHelp"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="POType"/>
+                  <PropertyValue Property="ValueListProperty" String="code"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="description"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESHeaders/Status">
+        <Annotation Term="Common.ValueListWithFixedValues" Bool="true"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="SESStatusValueHelp"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="Status"/>
+                  <PropertyValue Property="ValueListProperty" String="code"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="description"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESHeaders/CreatedByUser">
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="SESHeaders"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="CreatedByUser"/>
+                  <PropertyValue Property="ValueListProperty" String="CreatedByUser"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESHeaders/ServicePeriodStartDate">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESHeaders/ServicePeriodEndDate">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESHeaders/QuantityRequestedForApproval">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESHeaders/TotalServiceEntrySheetValue">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESCreatedHeaders">
+        <Annotation Term="UI.LineItem" Qualifier="tableView">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ID"/>
+              <PropertyValue Property="Label" String="ID"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PurchasingDocument"/>
+              <PropertyValue Property="Label" String="PurchasingDocument"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="TotalServiceEntrySheetValue"/>
+              <PropertyValue Property="Label" String="TotalServiceEntrySheetValue"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.SelectionPresentationVariant" Qualifier="tableView">
+          <Record Type="UI.SelectionPresentationVariantType">
+            <PropertyValue Property="PresentationVariant">
+              <Record Type="UI.PresentationVariantType">
+                <PropertyValue Property="Visualizations">
+                  <Collection>
+                    <AnnotationPath>@UI.LineItem#tableView</AnnotationPath>
+                  </Collection>
+                </PropertyValue>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="SelectionVariant">
+              <Record Type="UI.SelectionVariantType">
+                <PropertyValue Property="SelectOptions">
+                  <Collection/>
+                </PropertyValue>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Text" String="Service Entry Sheet"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="List of SES Request"/>
+            <PropertyValue Property="TypeNamePlural" String="List of SES Requests"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="PurchasingDocument"/>
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Description">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="PurchasingDocumentType"/>
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Initials" Path="PurchasingDocument"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.HeaderFacets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="SESCreatedHeaderSection1"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#SESCreatedHeaderSection1"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="SESCreatedHeaderSection2"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#SESCreatedHeaderSection2"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="SESCreatedHeaderSection1">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="PurchasingDocument"/>
+                  <PropertyValue Property="Label" String="PO No"/>
+                  <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="PODate"/>
+                  <PropertyValue Property="Label" String="PO Date"/>
+                  <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="SESCreatedHeaderSection2">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="CreatedByUser"/>
+                  <PropertyValue Property="Label" String="Created By"/>
+                  <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="BuyerEmail"/>
+                  <PropertyValue Property="Label" String="Buyer"/>
+                  <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="ServiceEntrySheet"/>
+                  <PropertyValue Property="Label" String="SES Number"/>
+                  <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.DataPoint" Qualifier="Status">
+          <Record Type="UI.DataPointType">
+            <PropertyValue Property="Value" Path="Status"/>
+            <PropertyValue Property="Title" String="Status"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.Facets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Label" String="Item Details - Planned Section"/>
+              <PropertyValue Property="ID" String="ItemDetailsPlannedSection"/>
+              <PropertyValue Property="Target" AnnotationPath="to_sesitem/@UI.LineItem#ItemDetailsPlannedSection"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Label" String="Item Details - UnPlanned Section"/>
+              <PropertyValue Property="ID" String="ItemDetailsUnPlannedSection"/>
+              <PropertyValue Property="Target" AnnotationPath="to_sesitem/@UI.LineItem#ItemDetailsUnPlannedSection"/>
+              <Annotation Term="UI.Hidden" Bool="true"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.EntityContainer/SESCreatedHeaders">
+        <Annotation Term="UI.SelectionPresentationVariant" Qualifier="tableView">
+          <Record Type="UI.SelectionPresentationVariantType">
+            <PropertyValue Property="PresentationVariant">
+              <Record Type="UI.PresentationVariantType">
+                <PropertyValue Property="Visualizations">
+                  <Collection>
+                    <AnnotationPath>@UI.LineItem#tableView</AnnotationPath>
+                  </Collection>
+                </PropertyValue>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="SelectionVariant">
+              <Record Type="UI.SelectionVariantType">
+                <PropertyValue Property="SelectOptions">
+                  <Collection/>
+                </PropertyValue>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Text" String="Service Entry Sheet"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESCreatedHeaders/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESCreatedHeaders/createdAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESCreatedHeaders/createdBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESCreatedHeaders/modifiedAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESCreatedHeaders/modifiedBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESCreatedItems">
+        <Annotation Term="UI.LineItem" Qualifier="ItemDetailsPlannedSection">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PurchasingDocumentItem"/>
+              <PropertyValue Property="Label" String="Item No"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="9%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="Material"/>
+              <PropertyValue Property="Label" String="Service Name"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="9%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="OrderQuantity"/>
+              <PropertyValue Property="Label" String="Ordered Quantity"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="9%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ServicedQty"/>
+              <PropertyValue Property="Label" String="Serviced Quantity"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="9%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="RemainingQty"/>
+              <PropertyValue Property="Label" String="Remaining Quantity"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="9%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="NetPriceAmount"/>
+              <PropertyValue Property="Label" String="Unit Price"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="9%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ConfirmedQty"/>
+              <PropertyValue Property="Label" String="Confirmed Quantity"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="9%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="QuantityRequestedForApproval"/>
+              <PropertyValue Property="Label" String="QuantityRequestedForApproval"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="9%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="NetAmount"/>
+              <PropertyValue Property="Label" String="Total Price"/>
+              <Annotation Term="HTML5.CssDefaults">
+                <Record Type="HTML5.CssDefaultsType">
+                  <PropertyValue Property="width" String="9%"/>
+                </Record>
+              </Annotation>
+              <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.LineItem" Qualifier="ItemDetailsUnPlannedSection">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PurchasingDocumentItem"/>
+              <PropertyValue Property="Label" String="PurchasingDocumentItem"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="Material"/>
+              <PropertyValue Property="Label" String="Material"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="OrderQuantity"/>
+              <PropertyValue Property="Label" String="OrderQuantity"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ConfirmedQty"/>
+              <PropertyValue Property="Label" String="ConfirmedQty"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ServicedQty"/>
+              <PropertyValue Property="Label" String="ServicedQty"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="NetPriceAmount"/>
+              <PropertyValue Property="Label" String="NetPriceAmount"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="QuantityRequestedForApproval"/>
+              <PropertyValue Property="Label" String="QuantityRequestedForApproval"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="NetAmount"/>
+              <PropertyValue Property="Label" String="NetAmount"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESCreatedItems/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESCreatedItems/createdAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESCreatedItems/createdBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESCreatedItems/modifiedAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESCreatedItems/modifiedBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESComments/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESComments/createdAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESComments/createdBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESComments/modifiedAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESComments/modifiedBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESAttachments/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESAttachments/createdAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESAttachments/createdBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESAttachments/modifiedAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESAttachments/modifiedBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESAttachments/mimeType">
+        <Annotation Term="Core.IsMediaType" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESAttachments/content">
+        <Annotation Term="Core.MediaType" Path="mimeType"/>
+        <Annotation Term="Core.ContentDisposition">
+          <Record Type="Core.ContentDispositionType">
+            <PropertyValue Property="Filename" Path="filename"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESCreationLogs">
+        <Annotation Term="UI.LineItem" Qualifier="SESHistory">
+          <Collection/>
+        </Annotation>
+        <Annotation Term="UI.LineItem" Qualifier="History">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="SESHeaderID"/>
+              <PropertyValue Property="Label" String="SESHeaderID"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PurchasingDocument"/>
+              <PropertyValue Property="Label" String="PurchasingDocument"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="Action"/>
+              <PropertyValue Property="Label" String="Action"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="Comment"/>
+              <PropertyValue Property="Label" String="Comment"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESCreationLogs/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESCreationLogs/createdAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESCreationLogs/createdBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESCreationLogs/modifiedAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.SESCreationLogs/modifiedBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.uploadFile()/content">
+        <Annotation Term="Core.MediaType" Path="mimeType"/>
+      </Annotations>
+      <Annotations Target="AISP.srv.SESCreationService.SESCreationService.uploadFile()/mimeType">
+        <Annotation Term="Core.IsMediaType" Bool="true"/>
+      </Annotations>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>
